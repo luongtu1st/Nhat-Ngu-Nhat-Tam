@@ -1,0 +1,18 @@
+{
+  "name": "Nhật Ngữ Nhất Tâm v2 - Cộng đồng, LMS & Phúc lợi",
+  "short_name": "Nhất Tâm LMS",
+  "description": "Nền tảng học tiếng Nhật thiện nguyện, quản lý lớp Teams, kho giáo án bảo mật, dịch thuật tại chỗ, luyện thi 社会福祉士 & ôn tập 介護福祉士.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#e11d48",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
