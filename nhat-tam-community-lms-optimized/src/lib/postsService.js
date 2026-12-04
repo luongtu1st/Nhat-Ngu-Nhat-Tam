@@ -2,6 +2,7 @@ import {
   collection,
   addDoc,
   deleteDoc,
+  getDocs,
   doc,
   updateDoc,
   arrayUnion,
@@ -192,4 +193,29 @@ export async function togglePinPostInFirestore(postId, nextPinned) {
     pinned: Boolean(nextPinned),
     pinnedAt: nextPinned ? Date.now() : 0
   });
+}
+
+export async function deleteAllPostsByAuthorInFirestore(authorId, authorUsername = '') {
+  if (!isFirebaseConfigured || !db) return;
+  if (!authorId && !authorUsername) return;
+  try {
+    const snap = await getDocs(collection(db, POSTS_COLLECTION));
+    const deletions = [];
+    snap.forEach((docSnap) => {
+      const data = docSnap.data() || {};
+      const matchById = Boolean(authorId) && data.authorId === authorId;
+      const matchByUsername =
+        Boolean(authorUsername) &&
+        Boolean(data.authorUsername) &&
+        data.authorUsername.toLowerCase() === authorUsername.toLowerCase();
+      if (matchById || matchByUsername) {
+        deletions.push(deleteDoc(doc(db, POSTS_COLLECTION, docSnap.id)));
+      }
+    });
+    if (deletions.length > 0) {
+      await Promise.allSettled(deletions);
+    }
+  } catch (err) {
+    console.error('[Firestore] Lỗi deleteAllPostsByAuthorInFirestore:', err);
+  }
 }

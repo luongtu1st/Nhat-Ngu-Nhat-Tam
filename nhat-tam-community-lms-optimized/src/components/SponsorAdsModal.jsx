@@ -1,60 +1,12 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { X, ArrowLeft, CheckCircle2, Play } from 'lucide-react';
-
-const DEFAULT_THIRD_PARTY_ADS = [
-  {
-    id: 'ad_partner_1',
-    sponsor: 'Partner Ad Network #1',
-    title: 'Quảng cáo tài trợ #1 — Học tập & Phát triển kỹ năng',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0&modestbranding=1'
-  },
-  {
-    id: 'ad_partner_2',
-    sponsor: 'Partner Ad Network #2',
-    title: 'Quảng cáo tài trợ #2 — Công nghệ & Cộng đồng',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/YE7VzlLtp-4?autoplay=1&rel=0&modestbranding=1'
-  },
-  {
-    id: 'ad_partner_3',
-    sponsor: 'Partner Ad Network #3',
-    title: 'Quảng cáo tài trợ #3 — Khám phá thiên nhiên & Văn hóa',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/LXb3EKWsInQ?autoplay=1&rel=0&modestbranding=1'
-  }
-];
-
-function getConfiguredThirdPartyAds() {
-  try {
-    const rawEnv = import.meta?.env?.VITE_AD_VIDEO_URLS;
-    if (rawEnv && typeof rawEnv === 'string') {
-      const urls = rawEnv
-        .split(',')
-        .map((u) => u.trim())
-        .filter(Boolean);
-      if (urls.length > 0) {
-        return urls.map((url, idx) => ({
-          id: `env_ad_${idx + 1}`,
-          sponsor: `Third-Party Ad #${idx + 1}`,
-          title: `Quảng cáo tài trợ #${idx + 1}`,
-          embedUrl: url
-        }));
-      }
-    }
-  } catch {
-    // Fallback sang danh sách video đối tác mặc định
-  }
-  return DEFAULT_THIRD_PARTY_ADS;
-}
+import React, { useState, useEffect } from 'react';
+import { X, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 export function SponsorAdsModal({ open, onClose, t }) {
   const [step, setStep] = useState('confirm'); // 'confirm' | 'player'
-  const [activeAdIdx, setActiveAdIdx] = useState(0);
-
-  const adPlaylist = useMemo(() => getConfiguredThirdPartyAds(), []);
 
   useEffect(() => {
     if (open) {
       setStep('confirm');
-      setActiveAdIdx(0);
     }
   }, [open]);
 
@@ -67,11 +19,8 @@ export function SponsorAdsModal({ open, onClose, t }) {
     agreeBtn: 'Đồng ý',
     backBtn: 'Quay trở lại',
     playerTitle: 'Video Quảng Cáo Tài Trợ Nhất Tâm',
-    playerSubtitle: 'Cảm ơn bạn đã xem video quảng cáo từ đối tác bên thứ ba để ủng hộ cộng đồng!',
-    adSlotPrefix: 'Quảng cáo'
+    emptyNotice: 'Đang chờ cập nhật quảng cáo mới'
   };
-
-  const currentAd = adPlaylist[activeAdIdx] || adPlaylist[0];
 
   return (
     <div
@@ -115,7 +64,7 @@ export function SponsorAdsModal({ open, onClose, t }) {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col">
           <div className="px-4 py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 text-white flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-lg leading-none shrink-0" aria-hidden="true">♥️</span>
@@ -133,44 +82,10 @@ export function SponsorAdsModal({ open, onClose, t }) {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 bg-slate-950 space-y-3">
-            <div className="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-xl">
-              <iframe
-                key={currentAd.id}
-                src={currentAd.embedUrl}
-                title={currentAd.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {adPlaylist.map((ad, idx) => {
-                  const active = idx === activeAdIdx;
-                  return (
-                    <button
-                      key={ad.id}
-                      type="button"
-                      onClick={() => setActiveAdIdx(idx)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
-                        active
-                          ? 'bg-rose-600 text-white shadow-xs'
-                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                      }`}
-                    >
-                      <Play className="w-3 h-3" />
-                      <span>{sa.adSlotPrefix} #{idx + 1}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="text-[11px] text-slate-400">{currentAd.sponsor}</span>
-            </div>
-
-            <p className="text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-800/60 rounded-xl px-3 py-2 text-center font-medium">
-              {sa.playerSubtitle}
+          {/* Giao diện trống & thông báo "Đang chờ cập nhật quảng cáo mới" */}
+          <div className="min-h-[260px] p-6 bg-slate-50 flex items-center justify-center text-center">
+            <p className="text-sm sm:text-base font-bold text-slate-600">
+              {sa.emptyNotice}
             </p>
           </div>
 

@@ -82,6 +82,66 @@ export function AdminTab({
   const [pendingPasswordReset, setPendingPasswordReset] = useState(null);
   const [resetNewPassword, setResetNewPassword] = useState('123456');
   const [pendingDeleteUser, setPendingDeleteUser] = useState(null);
+  // Hộp thoại xác nhận trước khi bấm "Cấp Giáo án", "Cấp quyền Kho tài liệu", "Khóa quyền truy cập"
+  const [pendingUserAction, setPendingUserAction] = useState(null);
+
+  const openUserActionConfirm = (targetUser, actionType) => {
+    if (!targetUser) return;
+    if (actionType === 'lesson') {
+      const currentlyApproved = Boolean(targetUser.lessonAccessApproved);
+      setPendingUserAction({
+        user: targetUser,
+        actionType: 'lesson',
+        title: currentlyApproved ? 'Xác nhận thu hồi quyền Giáo án' : 'Xác nhận cấp quyền Giáo án',
+        desc: currentlyApproved
+          ? 'Bạn có chắc chắn muốn thu hồi quyền xem Giáo án của tài khoản này không?'
+          : 'Bạn có chắc chắn muốn cấp quyền xem Giáo án cho tài khoản này không?',
+        confirmLabel: currentlyApproved ? 'Xác nhận thu hồi' : 'Xác nhận cấp quyền',
+        btnClass: 'bg-indigo-600 hover:bg-indigo-700 text-white'
+      });
+    } else if (actionType === 'vault') {
+      const currentlyApproved = Boolean(targetUser.docVaultApproved);
+      setPendingUserAction({
+        user: targetUser,
+        actionType: 'vault',
+        title: currentlyApproved
+          ? 'Xác nhận thu hồi quyền Kho tài liệu'
+          : 'Xác nhận cấp quyền Kho tài liệu',
+        desc: currentlyApproved
+          ? 'Bạn có chắc chắn muốn thu hồi quyền tải lên / tải về Kho tài liệu của tài khoản này không?'
+          : 'Bạn có chắc chắn muốn cấp quyền tải lên / tải về Kho tài liệu cho tài khoản này không?',
+        confirmLabel: currentlyApproved ? 'Xác nhận thu hồi' : 'Xác nhận cấp quyền',
+        btnClass: 'bg-emerald-600 hover:bg-emerald-700 text-white'
+      });
+    } else if (actionType === 'access') {
+      const isRevoked = targetUser.accessStatus === 'revoked';
+      setPendingUserAction({
+        user: targetUser,
+        actionType: 'access',
+        title: isRevoked ? 'Xác nhận mở khóa tài khoản' : 'Xác nhận khóa quyền truy cập',
+        desc: isRevoked
+          ? 'Bạn có chắc chắn muốn mở khóa quyền truy cập hệ thống cho tài khoản này không?'
+          : 'Bạn có chắc chắn muốn khóa quyền truy cập hệ thống của tài khoản này không?',
+        confirmLabel: isRevoked ? 'Xác nhận mở khóa' : 'Xác nhận khóa',
+        btnClass: isRevoked
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+          : 'bg-rose-600 hover:bg-rose-700 text-white'
+      });
+    }
+  };
+
+  const handleConfirmPendingUserAction = () => {
+    if (!pendingUserAction) return;
+    const { user, actionType } = pendingUserAction;
+    if (actionType === 'lesson' && onToggleLessonAccess) {
+      onToggleLessonAccess(user.id);
+    } else if (actionType === 'vault' && onToggleVaultPermission) {
+      onToggleVaultPermission(user.id);
+    } else if (actionType === 'access' && onToggleUserAccess) {
+      onToggleUserAccess(user.id);
+    }
+    setPendingUserAction(null);
+  };
 
   const handleConfirmPendingRoleChange = () => {
     if (!pendingRoleChange) return;
@@ -547,7 +607,7 @@ export function AdminTab({
                 <>
                   <button
                     type="button"
-                    onClick={() => onToggleLessonAccess(u.id)}
+                    onClick={() => openUserActionConfirm(u, 'lesson')}
                     className={`flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg font-bold transition ${
                       u.lessonAccessApproved
                         ? 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200'
@@ -560,7 +620,7 @@ export function AdminTab({
                   {onToggleVaultPermission && (
                     <button
                       type="button"
-                      onClick={() => onToggleVaultPermission(u.id)}
+                      onClick={() => openUserActionConfirm(u, 'vault')}
                       className={`w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg font-bold transition ${
                         u.docVaultApproved
                           ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
@@ -577,7 +637,7 @@ export function AdminTab({
               {canRevokeThisUser && (
                 <button
                   type="button"
-                  onClick={() => onToggleUserAccess(u.id)}
+                  onClick={() => openUserActionConfirm(u, 'access')}
                   className={`w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg font-bold transition ${
                     isRevoked
                       ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
@@ -853,7 +913,7 @@ export function AdminTab({
                           {onToggleVaultPermission && (
                             <button
                               type="button"
-                              onClick={() => onToggleVaultPermission(u.id)}
+                              onClick={() => openUserActionConfirm(u, 'vault')}
                               className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-bold transition ${
                                 u.docVaultApproved
                                   ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
@@ -1776,6 +1836,64 @@ export function AdminTab({
                 className="flex-1 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs sm:text-sm font-extrabold transition"
               >
                 Xác nhận xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Hộp thoại xác nhận trước khi Cấp Giáo án / Cấp quyền Kho tài liệu / Khóa quyền truy cập */}
+      {pendingUserAction && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[92] bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <ShieldAlert className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm sm:text-base">
+                    {pendingUserAction.title}
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    Vui lòng xác nhận trước khi thực hiện thao tác này
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingUserAction(null)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
+              <p className="text-slate-700">
+                Tài khoản: <strong className="text-slate-900">{pendingUserAction.user.name}</strong>{' '}
+                <span className="text-slate-500">(@{pendingUserAction.user.username})</span>
+              </p>
+              <p className="text-slate-700 leading-relaxed">{pendingUserAction.desc}</p>
+            </div>
+
+            <div className="flex gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingUserAction(null)}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmPendingUserAction}
+                className={`flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${pendingUserAction.btnClass}`}
+              >
+                {pendingUserAction.confirmLabel}
               </button>
             </div>
           </div>

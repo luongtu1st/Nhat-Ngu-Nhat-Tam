@@ -302,8 +302,7 @@ export const TRANSLATIONS = {
       agreeBtn: 'Đồng ý',
       backBtn: 'Quay trở lại',
       playerTitle: 'Video Quảng Cáo Tài Trợ Nhất Tâm',
-      playerSubtitle: 'Cảm ơn bạn đã xem video quảng cáo từ đối tác bên thứ ba để ủng hộ cộng đồng!',
-      adSlotPrefix: 'Quảng cáo'
+      emptyNotice: 'Đang chờ cập nhật quảng cáo mới'
     },
     logoutModal: {
       title: 'Xác nhận đăng xuất',
@@ -635,9 +634,8 @@ export const TRANSLATIONS = {
       confirmDesc: '広告を1回ご視聴いただくごとに、広告会社より数セント（約0.1ドル）の運営支援金が一心へ支払われ、管理チームが一心日本語ボランティアコミュニティを継続・発展させる大きな原動力になります。',
       agreeBtn: '同意する',
       backBtn: '戻る',
-      playerTitle: 'スポンサー広告動画（第三者提供）',
-      playerSubtitle: '第三者パートナーの広告動画をご視聴いただき、心より感謝申し上げます！',
-      adSlotPrefix: '広告'
+      playerTitle: '一心スポンサー広告動画',
+      emptyNotice: '新しい広告の更新をお待ちください'
     },
     logoutModal: {
       title: 'ログアウトの確認',
@@ -969,9 +967,8 @@ export const TRANSLATIONS = {
       confirmDesc: 'For each advertisement you watch, the advertising partner pays a small contribution (~$0.10) to support Nhat Tam, motivating the Nhat Tam Admin Team to sustain and grow the Volunteer Japanese Community.',
       agreeBtn: 'Agree',
       backBtn: 'Go Back',
-      playerTitle: 'Third-Party Sponsor Video Ads',
-      playerSubtitle: 'Thank you for watching third-party sponsor ads to support Nhat Tam Community!',
-      adSlotPrefix: 'Ad'
+      playerTitle: 'Nhat Tam Sponsor Video Ads',
+      emptyNotice: 'Waiting for new advertisements to be updated'
     },
     logoutModal: {
       title: 'Confirm Sign Out',
@@ -1303,9 +1300,8 @@ export const TRANSLATIONS = {
       confirmDesc: '您每观看一次广告，广告合作方都会向一心支付少量维护经费（约 0.1 美元），帮助一心管理团队更有动力维持和发展一心日语志愿社区。',
       agreeBtn: '同意',
       backBtn: '返回',
-      playerTitle: '第三方赞助广告视频',
-      playerSubtitle: '感谢您观看第三方合作伙伴提供的广告视频支持一心社区！',
-      adSlotPrefix: '广告'
+      playerTitle: '一心赞助广告视频',
+      emptyNotice: '正在等待更新新广告'
     },
     logoutModal: {
       title: '确认退出登录',

@@ -56,6 +56,7 @@ import {
   subscribePosts,
   updatePostInFirestore,
   deletePostFromFirestore,
+  deleteAllPostsByAuthorInFirestore,
   computeSingleUserReactionMap,
   setSinglePostReactionInFirestore,
   addCommentToFirestore,
@@ -2348,7 +2349,15 @@ export default function App() {
       if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN) return;
       if (isDeputyAdminRole && target.systemRole !== SYSTEM_ROLES.NORMAL_USER) return;
 
+      const targetUsername = (target.username || '').toLowerCase();
       setUsers((prev) => prev.filter((u) => u.id !== targetUid));
+      setPosts((prev) =>
+        prev.filter(
+          (p) =>
+            p.authorId !== targetUid &&
+            (!targetUsername || (p.authorUsername || '').toLowerCase() !== targetUsername)
+        )
+      );
       if (profileMapRef.current && profileMapRef.current[targetUid]) {
         const nextProfiles = { ...profileMapRef.current };
         delete nextProfiles[targetUid];
@@ -2359,8 +2368,11 @@ export default function App() {
         delete nextAvatars[targetUid];
         avatarMapRef.current = nextAvatars;
       }
-      await deleteUserFromFirestore(targetUid);
-      showToast(`🗑️ Đã xóa tài khoản ${target.name} (@${target.username}) khỏi hệ thống.`);
+      await Promise.allSettled([
+        deleteUserFromFirestore(targetUid),
+        deleteAllPostsByAuthorInFirestore(targetUid, target.username || '')
+      ]);
+      showToast(`🗑️ Đã xóa tài khoản ${target.name} (@${target.username}) và toàn bộ bài đăng liên quan khỏi hệ thống.`);
     },
     [currentUser, users, showToast]
   );
