@@ -106,6 +106,8 @@ export async function createPost(author, tag, content, meta = {}) {
     images,
     reactions: {},
     comments: [],
+    pinned: false,
+    pinnedAt: 0,
     createdAt: serverTimestamp()
   });
 
@@ -140,6 +142,8 @@ export function subscribePosts(callback, onError) {
           images: Array.isArray(data.images) ? data.images.slice(0, 2) : [],
           reactions: data.reactions && typeof data.reactions === 'object' ? data.reactions : {},
           comments: Array.isArray(data.comments) ? data.comments : [],
+          pinned: Boolean(data.pinned),
+          pinnedAt: typeof data.pinnedAt === 'number' ? data.pinnedAt : 0,
           createdAt: data.createdAt || null,
           time: formatFirestoreTime(data.createdAt)
         };
@@ -179,5 +183,13 @@ export async function addCommentToFirestore(postId, comment) {
   if (!isFirebaseConfigured || !db) return;
   await updateDoc(doc(db, POSTS_COLLECTION, postId), {
     comments: arrayUnion(comment)
+  });
+}
+
+export async function togglePinPostInFirestore(postId, nextPinned) {
+  if (!isFirebaseConfigured || !db || !postId) return;
+  await updateDoc(doc(db, POSTS_COLLECTION, postId), {
+    pinned: Boolean(nextPinned),
+    pinnedAt: nextPinned ? Date.now() : 0
   });
 }
