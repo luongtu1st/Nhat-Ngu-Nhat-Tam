@@ -52,10 +52,7 @@ export const TRANSLATIONS = {
       androidTitle: 'Trên hệ điều hành Android (Chrome)',
       androidStep1: 'Mở đường dẫn bằng Chrome → nhấn dấu 3 chấm dọc (⋮) → chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".',
       watchVideoBtn: 'Xem video hướng dẫn Tải app',
-      videoModalTitle: 'Video hướng dẫn Tải app Nhất Tâm',
-      videoMutedHint: 'Video đang tự động phát ở chế độ tắt tiếng — bạn có thể tự bật hoặc tắt âm thanh bất cứ lúc nào.',
-      unmuteBtn: 'Bật âm thanh',
-      muteBtn: 'Tắt âm thanh'
+      videoModalTitle: 'Video hướng dẫn Tải app Nhất Tâm'
     },
     fbBanner: 'Bạn đang mở từ trình duyệt trong Facebook hoặc ứng dụng khác. Hãy nhấn dấu 3 chấm (⋯) ở góc phải và chọn "Mở bằng trình duyệt" (Safari / Chrome) để sử dụng ổn định và tải app ra màn hình chính!',
     auth: {
@@ -376,10 +373,7 @@ export const TRANSLATIONS = {
       androidTitle: 'Android OS（Chrome）の場合',
       androidStep1: 'Chromeで開き、右上のメニュー（⋮）から「アプリをインストール」または「ホーム画面に追加」を選択してください。',
       watchVideoBtn: 'アプリ追加の解説動画を見る',
-      videoModalTitle: '一心アプリ追加の解説動画',
-      videoMutedHint: '自動消音で再生中です。動画内のスピーカーアイコンまたは下のボタンで音声を切り替えられます。',
-      unmuteBtn: '音声をオンにする',
-      muteBtn: '消音にする'
+      videoModalTitle: '一心アプリ追加の解説動画'
     },
     fbBanner: 'Facebookなどのアプリ内ブラウザで開いています。右上のメニュー（⋯）から「外部ブラウザで開く（Safari / Chrome）」を選ぶと、より快適にご利用いただけます。',
     auth: {
@@ -700,10 +694,7 @@ export const TRANSLATIONS = {
       androidTitle: 'On Android OS (Chrome)',
       androidStep1: 'Open this link in Chrome → tap the menu icon (⋮) → select "Install app" or "Add to Home screen".',
       watchVideoBtn: 'Watch App Install Video Guide',
-      videoModalTitle: 'Nhat Tam App Install Video Guide',
-      videoMutedHint: 'Auto-playing muted — you can turn sound on or off anytime using the button below or the player control.',
-      unmuteBtn: 'Unmute Sound',
-      muteBtn: 'Mute Sound'
+      videoModalTitle: 'Nhat Tam App Install Video Guide'
     },
     fbBanner: 'You opened this page inside Facebook or an in-app browser. Tap (⋯) in the corner and choose "Open in Browser" (Safari / Chrome) for the best experience and to install the app.',
     auth: {
@@ -1024,10 +1015,7 @@ export const TRANSLATIONS = {
       androidTitle: 'Android 操作系统（Chrome 浏览器）',
       androidStep1: '请用 Chrome 打开链接 → 点击右上角（⋮）→ 选择“安装应用”或“添加到主屏幕”。',
       watchVideoBtn: '观看安装应用视频教程',
-      videoModalTitle: '一心应用安装视频教程',
-      videoMutedHint: '视频已自动静音播放 — 您可以随时点击下方按钮或播放器音量图标开启/关闭声音。',
-      unmuteBtn: '开启声音',
-      muteBtn: '静音'
+      videoModalTitle: '一心应用安装视频教程'
     },
     fbBanner: '您当前在 Facebook 或应用内置浏览器中打开。请点击右上角（⋯）选择“在浏览器中打开”（Safari / Chrome），以获得流畅体验并安装到主屏幕。',
     auth: {
