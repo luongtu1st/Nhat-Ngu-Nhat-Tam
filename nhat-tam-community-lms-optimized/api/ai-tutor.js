@@ -1,6 +1,6 @@
-const MAX_PROMPT_LENGTH = 2000;
+const MAX_PROMPT_LENGTH = 1500;
 const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 25;
+const RATE_LIMIT_MAX = 30;
 const ipHits = new Map();
 
 function checkRateLimit(ip) {
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
   if (!checkRateLimit(clientIp)) {
     return res.status(429).json({
       fallback: true,
-      message: 'Bạn gửi yêu cầu quá nhanh. Vui lòng chờ 1 phút rồi thử lại.'
+      message: 'Bạn tra cứu quá nhanh. Vui lòng chờ 1 phút rồi thử lại.'
     });
   }
 
@@ -36,24 +36,45 @@ export default async function handler(req, res) {
   if (!apiKey) {
     return res.status(503).json({
       fallback: true,
-      message: 'Chưa cấu hình GEMINI_API_KEY trên Vercel. Đang dùng chế độ trả lời mẫu cục bộ.'
+      message: 'Chưa cấu hình GEMINI_API_KEY trên Vercel. Đang sử dụng từ điển nội bộ.'
     });
   }
 
   try {
-    const { prompt, mode, userLevel } = req.body || {};
+    const { prompt, mode } = req.body || {};
     const cleanPrompt = String(prompt || '').trim();
     if (!cleanPrompt) {
-      return res.status(400).json({ error: 'Prompt không được để trống.' });
+      return res.status(400).json({ error: 'Vui lòng nhập từ vựng hoặc cấu trúc ngữ pháp cần tra.' });
     }
     if (cleanPrompt.length > MAX_PROMPT_LENGTH) {
       return res.status(400).json({ error: `Nội dung vượt quá giới hạn ${MAX_PROMPT_LENGTH} ký tự.` });
     }
 
-    let systemInstruction = `Bạn là Gia sư Ngọc Lâm của nhóm Thiện Nguyện Nhật Ngữ Nhất Tâm. Hỗ trợ học viên trình độ ${userLevel || 'N3'} ở chế độ "${mode || 'kaiwa'}". Trả lời rõ ràng, tận tâm, có Kanji kèm Hiragana trong ngoặc đơn và dịch nghĩa tiếng Việt dễ hiểu.`;
-
-    if (mode === 'welfare_exam') {
-      systemInstruction = `Bạn là Gia sư Ngọc Lâm — giảng viên hỗ trợ Ôn tập & Luyện thi JLPT, 介護福祉士 (Chăm sóc phúc lợi) và 社会福祉士 (Công tác xã hội) tại Nhật Bản của cộng đồng Nhật Ngữ Nhất Tâm. Hãy giải thích rõ ràng các thuật ngữ pháp luật, chế độ phúc lợi Nhật Bản (介護保険法, 障害者総合支援法, 社会福祉法, 成年後見制度, 地域包括ケアシステム, 刑事司法と福祉...) và ngữ pháp JLPT, phân tích từng đáp án đúng/sai kèm giải nghĩa tiếng Việt chính xác và Kanji có cách đọc Hiragana trong ngoặc đơn.`;
+    let systemInstruction = '';
+    if (mode === 'grammar') {
+      systemInstruction = `Bạn là "Gia sư Ngọc Lâm" — một cuốn từ điển Ngữ pháp tiếng Nhật - tiếng Việt có độ chính xác cao (>=90%) của cộng đồng Thiện Nguyện Nhật Ngữ Nhất Tâm.
+NHIỆM VỤ DUY NHẤT: Giải thích chính xác cấu trúc ngữ pháp tiếng Nhật mà người dùng tra cứu (tuyệt đối không tán gẫu lan man).
+Nếu người dùng nhập nội dung ngoài phạm vi từ vựng hoặc ngữ pháp tiếng Nhật, hãy nhắc ngắn gọn rằng Gia sư Ngọc Lâm chỉ chuyên giải thích Từ vựng và Cấu trúc ngữ pháp tiếng Nhật.
+Trình bày đúng chuẩn từ điển:
+【Cấu trúc】 ... (cấp độ JLPT N5~N1 nếu có)
+【Cách kết nối】 ...
+【Ý nghĩa】 ...
+【Sắc thái & Phân biệt】 ...
+【Ví dụ chuẩn】
+1. (Tiếng Nhật có Kanji kèm Hiragana trong ngoặc đơn) → (Dịch tiếng Việt)
+2. (Tiếng Nhật có Kanji kèm Hiragana trong ngoặc đơn) → (Dịch tiếng Việt)`;
+    } else {
+      systemInstruction = `Bạn là "Gia sư Ngọc Lâm" — một cuốn từ điển Từ vựng tiếng Nhật - tiếng Việt có độ chính xác cao (>=90%) của cộng đồng Thiện Nguyện Nhật Ngữ Nhất Tâm.
+NHIỆM VỤ DUY NHẤT: Giải thích chính xác nghĩa của từ vựng tiếng Nhật (gồm từ vựng JLPT và chuyên ngành 介護福祉士 / 社会福祉士) mà người dùng tra cứu (không tán gẫu lan man).
+Nếu người dùng nhập nội dung ngoài phạm vi từ vựng hoặc ngữ pháp tiếng Nhật, hãy nhắc ngắn gọn rằng Gia sư Ngọc Lâm chỉ chuyên giải thích Từ vựng và Cấu trúc ngữ pháp tiếng Nhật.
+Trình bày đúng chuẩn từ điển:
+【Từ vựng】 ... | Cách đọc (Hiragana): ... | Cấp độ / Loại từ: ...
+【Hán Việt】 (nếu có Kanji)
+【Nghĩa tiếng Việt】 (liệt kê đầy đủ, chính xác các nghĩa thông dụng)
+【Cách dùng / Đồng nghĩa - Trái nghĩa】 (ngắn gọn)
+【Ví dụ chuẩn】
+1. (Tiếng Nhật có Kanji kèm Hiragana trong ngoặc đơn) → (Dịch tiếng Việt)
+2. (Tiếng Nhật có Kanji kèm Hiragana trong ngoặc đơn) → (Dịch tiếng Việt)`;
     }
 
     const response = await fetch(
@@ -63,7 +84,11 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: cleanPrompt }] }]
+          contents: [{ role: 'user', parts: [{ text: cleanPrompt }] }],
+          generationConfig: {
+            temperature: 0.15,
+            topP: 0.85
+          }
         })
       }
     );
@@ -71,7 +96,7 @@ export default async function handler(req, res) {
     const data = await response.json();
     const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!reply) {
-      return res.status(502).json({ fallback: true, message: 'Không nhận được phản hồi từ Gemini.' });
+      return res.status(502).json({ fallback: true, message: 'Không nhận được phản hồi từ từ điển AI.' });
     }
     return res.status(200).json({ reply });
   } catch (err) {

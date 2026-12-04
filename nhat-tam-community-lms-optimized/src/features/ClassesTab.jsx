@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Video, Clock, Lock, Users, Calendar } from 'lucide-react';
-import { SYSTEM_ROLES } from '../lib/constants';
+import { SYSTEM_ROLES, isSuperOrDeputy } from '../lib/constants';
 import { CLASS_SCHEDULES, getJstTimeInfo, isScheduleOpenNow } from '../lib/schedule';
 
 export function ClassesTab({
@@ -19,7 +19,16 @@ export function ClassesTab({
   }, []);
 
   const isAdmin = currentUser.systemRole !== SYSTEM_ROLES.NORMAL_USER;
+  const canSeeSampleClasses = isSuperOrDeputy(currentUser.systemRole);
   const getUserById = (id) => users.find((u) => u.id === id);
+
+  // Ẩn 2 lớp mẫu "N3A - Khóa 20" và "N2B - Khóa 18" đối với mọi tài khoản ngoại trừ Super Admin và Phó Super Admin
+  const visibleClasses = canSeeSampleClasses
+    ? classes
+    : classes.filter((c) => {
+        const label = `${c.code || ''} ${c.title || ''}`.trim().normalize('NFC').toLowerCase();
+        return !label.includes('n3a - khóa 20') && !label.includes('n2b - khóa 18');
+      });
 
   const jst = getJstTimeInfo(now);
   const mwfOpen = isScheduleOpenNow('mon_wed_fri', now);
@@ -29,12 +38,12 @@ export function ClassesTab({
     {
       meta: CLASS_SCHEDULES.mon_wed_fri,
       isOpen: mwfOpen,
-      classes: classes.filter((c) => (c.scheduleGroup || 'mon_wed_fri') === 'mon_wed_fri')
+      classes: visibleClasses.filter((c) => (c.scheduleGroup || 'mon_wed_fri') === 'mon_wed_fri')
     },
     {
       meta: CLASS_SCHEDULES.tue_thu_sat,
       isOpen: ttsOpen,
-      classes: classes.filter((c) => c.scheduleGroup === 'tue_thu_sat')
+      classes: visibleClasses.filter((c) => c.scheduleGroup === 'tue_thu_sat')
     }
   ];
 
@@ -45,19 +54,19 @@ export function ClassesTab({
         <div>
           <h2 className="font-bold text-base sm:text-lg flex items-center gap-2">
             <Video className="w-5 h-5 text-indigo-300" />
-            <span>Lịch Lớp Học Trực Tuyến</span>
+            <span>{t.classes.title}</span>
           </h2>
           <p className="text-xs text-indigo-200 mt-1">
-            Khung giờ mở phòng: <strong>21:00 ~ 22:30 (Giờ Nhật Bản)</strong> từ Thứ 2 đến Thứ 7. Chủ Nhật nghỉ học.
+            {t.classes.scheduleInfo}
           </p>
         </div>
         <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
           <span className="inline-flex items-center gap-1.5 text-xs bg-indigo-800 px-3 py-1.5 rounded-xl font-semibold">
             <Clock className="w-3.5 h-3.5 text-amber-300" />
-            <span>Giờ Nhật: {jst.dayLabelVi}, {jst.formattedTime}</span>
+            <span>{t.classes.jstNow}: {jst.dayLabelVi}, {jst.formattedTime}</span>
           </span>
           <span className="text-[11px] text-indigo-200">
-            {isAdmin ? 'Quyền xem: Toàn bộ lớp (Admin)' : 'Quyền xem: Lớp được phân công'}
+            {isAdmin ? t.classes.adminView : t.classes.memberView}
           </span>
         </div>
       </div>
@@ -86,11 +95,11 @@ export function ClassesTab({
             {isOpen ? (
               <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-600 text-white shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                Đang mở phòng
+                {t.classes.openNow}
               </span>
             ) : (
               <span className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-                {jst.isSunday ? 'Chủ Nhật — Nghỉ học' : 'Ngoài giờ mở phòng'}
+                {jst.isSunday ? t.classes.sundayOff : t.classes.outsideHours}
               </span>
             )}
           </div>
@@ -109,7 +118,7 @@ export function ClassesTab({
             {isOpen && (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" />
-                Đang mở phòng
+                {t.classes.openNow}
               </span>
             )}
           </div>
@@ -142,11 +151,11 @@ export function ClassesTab({
                         {classLiveNow ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" />
-                            Đang mở phòng
+                            {t.classes.openNow}
                           </span>
                         ) : (
                           <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                            {jst.isSunday ? 'Nghỉ Chủ Nhật' : 'Chưa mở phòng'}
+                            {jst.isSunday ? t.classes.sundayOff : t.classes.notOpenYet}
                           </span>
                         )}
                       </div>
@@ -154,7 +163,7 @@ export function ClassesTab({
                       <h4 className="font-bold text-slate-900 text-sm sm:text-base">{cls.title}</h4>
 
                       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-                        <span className="text-slate-400">Giáo viên:</span>
+                        <span className="text-slate-400">{t.classes.teachersLabel}</span>
                         {teacherList.length === 0 ? (
                           <span className="italic text-slate-400">Đang cập nhật</span>
                         ) : (
@@ -178,12 +187,12 @@ export function ClassesTab({
 
                       <div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
                         <Users className="w-3.5 h-3.5" />
-                        <span>{cls.studentIds.length} học viên đã ghi danh</span>
+                        <span>{cls.studentIds.length} {t.classes.studentsEnrolled}</span>
                       </div>
 
                       {cls.note && (
                         <div className="mt-2.5 bg-amber-50 border border-amber-100 rounded-xl p-2.5 text-xs text-amber-900">
-                          <strong>Lưu ý:</strong> {cls.note}
+                          <strong>{t.classes.noteLabel}</strong> {cls.note}
                         </div>
                       )}
                     </div>
@@ -195,12 +204,12 @@ export function ClassesTab({
                         className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition"
                       >
                         <Video className="w-4 h-4" />
-                        <span>{t.joinTeams}</span>
+                        <span>{t.classes.joinTeams}</span>
                       </button>
                     ) : (
                       <div className="w-full py-2.5 px-3 rounded-xl bg-slate-100 text-slate-500 text-xs font-medium flex items-center justify-center gap-1.5">
                         <Lock className="w-3.5 h-3.5" />
-                        <span>Chưa ghi danh — Liên hệ Admin để thêm vào lớp</span>
+                        <span>{t.classes.notEnrolled}</span>
                       </div>
                     )}
                   </div>

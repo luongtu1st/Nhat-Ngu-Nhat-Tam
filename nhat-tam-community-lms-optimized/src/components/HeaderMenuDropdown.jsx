@@ -2,20 +2,25 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   Menu, ChevronDown, User, Info, BookOpen, HeartHandshake,
   GraduationCap, Flag, RefreshCw, ShieldCheck, Smartphone,
-  LogOut, ChevronRight
+  LogOut, ChevronRight, Users, Bell, Settings
 } from 'lucide-react';
-import {
-  APP_VERSION, AUTH_PROVIDER_LABELS, MEMBER_TYPE_LABELS, ROLE_META
-} from '../lib/constants';
+import { APP_VERSION, MEMBER_TYPE_BADGE_CLASS, ROLE_META, formatAppVersion, getMemberTypeLabel, isAnyAdminRole } from '../lib/constants';
 
 export function HeaderMenuDropdown({
   t,
+  activeTheme,
   currentUser,
+  pendingFriendCount = 0,
+  unreadNotificationCount = 0,
+  isAppInstalled = false,
   hasUpdateAvailable,
   checkingUpdate,
   onOpenProfile,
+  onOpenFriends,
+  onOpenNotifications,
   onOpenAbout,
   onNavigatePractice,
+  onOpenSettings,
   onOpenReport,
   onCheckUpdate,
   onOpenPolicy,
@@ -44,113 +49,153 @@ export function HeaderMenuDropdown({
   }, [open]);
 
   const roleMeta = ROLE_META[currentUser.systemRole] || ROLE_META.normal_user;
+  const primaryBtn = activeTheme?.primaryBtnClass || 'bg-rose-600 hover:bg-rose-700 text-white';
+  const m = t.menu;
 
   const runAndClose = (fn) => () => {
     setOpen(false);
     fn();
   };
 
+  const hasBadge = hasUpdateAvailable || pendingFriendCount > 0 || unreadNotificationCount > 0;
+
   return (
     <div ref={menuRef} className="relative">
-      {/* Nút Menu nằm ngay dưới lá cờ */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`relative flex items-center justify-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-bold transition w-full ${
+        className={`relative flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border text-xs font-bold transition whitespace-nowrap ${
           open
-            ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+            ? `${primaryBtn} border-transparent shadow-xs`
             : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
         }`}
       >
         <Menu className="w-3.5 h-3.5 shrink-0" />
-        <span>{t?.tabs?.menu || 'Menu'}</span>
+        <span>{t.tabs.menu}</span>
         <ChevronDown className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`} />
-        {hasUpdateAvailable && (
+        {hasBadge && (
           <span
-            aria-label="Có bản cập nhật mới"
+            aria-label={t.notifications.newHeadline}
             className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white animate-pulse"
           />
         )}
       </button>
 
-      {/* Menu thả xuống trực tiếp trên giao diện hiện tại */}
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-[300px] sm:w-[320px] max-w-[calc(100vw-24px)] max-h-[80vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 divide-y divide-slate-100"
+          className="absolute right-0 mt-2 w-[305px] sm:w-[325px] max-w-[calc(100vw-20px)] max-h-[78dvh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 divide-y divide-slate-100"
         >
-          {/* 1. Tài khoản người dùng */}
-          <div className="p-3.5 bg-slate-50/70">
+          {/* 1. HỒ SƠ (nằm phía trên Giới thiệu Nhất Tâm) */}
+          <div className="p-3.5 bg-slate-50/80">
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 font-bold text-sm flex items-center justify-center shrink-0">
-                  {currentUser.name.slice(0, 1).toUpperCase()}
-                </div>
+                {currentUser.avatarUrl ? (
+                  <img
+                    src={currentUser.avatarUrl}
+                    alt={currentUser.name}
+                    className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+                  />
+                ) : (
+                  <div className={`w-10 h-10 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 ${activeTheme?.softBtnClass || 'bg-rose-100 text-rose-700'}`}>
+                    {currentUser.name.slice(0, 1).toUpperCase()}
+                  </div>
+                )}
                 <div className="min-w-0">
                   <p className="font-bold text-xs sm:text-sm text-slate-900 truncate">{currentUser.name}</p>
                   <p className="text-[11px] text-slate-500 truncate">
-                    {currentUser.email || `ID: ${currentUser.username}`}
+                    ID: @{currentUser.username} • {t.auth.genders?.[currentUser.gender] || currentUser.gender || t.auth.genders['Khác']}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={runAndClose(() => onOpenProfile(currentUser))}
-                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold"
+                className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${primaryBtn}`}
               >
                 <User className="w-3 h-3" />
-                <span>Hồ sơ</span>
+                <span>{m.profileBtn}</span>
               </button>
             </div>
             <div className="flex flex-wrap gap-1 mt-2">
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${roleMeta.badgeClass}`}>
-                {roleMeta.label}
-              </span>
-              {currentUser.memberType && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">
-                  {MEMBER_TYPE_LABELS[currentUser.memberType]}
+              {isAnyAdminRole(currentUser.systemRole) && (
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${roleMeta.badgeClass}`}>
+                  {roleMeta.label}
                 </span>
               )}
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-500">
-                {AUTH_PROVIDER_LABELS[currentUser.authProvider] || 'Tài khoản'}
-              </span>
+              {currentUser.memberType ? (
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${MEMBER_TYPE_BADGE_CLASS[currentUser.memberType] || 'bg-slate-100 text-slate-700'}`}>
+                  {getMemberTypeLabel(currentUser.memberType, t)}
+                </span>
+              ) : (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  {t.common.member}
+                </span>
+              )}
             </div>
           </div>
 
-          {/* 2. Giới thiệu Nhất Tâm */}
+          {/* 2. GIỚI THIỆU NHẤT TÂM */}
           <div className="p-1.5">
             <button
               type="button"
               role="menuitem"
               onClick={runAndClose(onOpenAbout)}
-              className="w-full px-3 py-2.5 rounded-xl hover:bg-rose-50/70 flex items-center justify-between gap-2 text-left transition"
+              className="w-full px-3 py-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2 text-left transition"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${primaryBtn}`}>
                   <Info className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-bold text-xs text-slate-900 truncate">
-                    {t?.tabs?.about || 'Giới thiệu Nhất Tâm'}
-                  </p>
-                  <p className="text-[10px] text-slate-500 truncate">Sứ mệnh, dấu ấn & liên hệ</p>
+                  <p className="font-bold text-xs text-slate-900 truncate">{m.aboutTitle}</p>
+                  <p className="text-[10px] text-slate-500 truncate">{m.aboutSub}</p>
                 </div>
               </div>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </button>
           </div>
 
-          {/* 3. Luyện đề liên kết với mục Phúc lợi */}
+          {/* 3. Check nhanh thông báo mới */}
+          <div className="p-1.5 space-y-0.5">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={runAndClose(onOpenNotifications)}
+              className="w-full px-3 py-2.5 rounded-xl hover:bg-amber-50/70 flex items-center justify-between gap-2 text-left transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                  <Bell className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-bold text-xs text-slate-900 truncate">{m.quickNotiTitle}</p>
+                  <p className="text-[10px] text-slate-500 truncate">
+                    {unreadNotificationCount > 0 ? m.quickNotiNew : m.quickNotiSub}
+                  </p>
+                </div>
+              </div>
+              {unreadNotificationCount > 0 ? (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white shrink-0">
+                  {unreadNotificationCount}
+                </span>
+              ) : (
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              )}
+            </button>
+          </div>
+
+          {/* 4. Luyện đề nhanh */}
           <div className="p-1.5 space-y-0.5">
             <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              Luyện đề nhanh
+              {m.quickPracticeHeading}
             </p>
             {[
-              { id: 'jlpt', label: 'Luyện đề JLPT', icon: BookOpen, cls: 'bg-indigo-50 text-indigo-600' },
-              { id: 'kaigo_fukushishi', label: 'Luyện đề 介護福祉士', icon: HeartHandshake, cls: 'bg-emerald-50 text-emerald-600' },
-              { id: 'shakai_fukushishi', label: 'Luyện đề 社会福祉士', icon: GraduationCap, cls: 'bg-rose-50 text-rose-600' }
+              { id: 'jlpt', label: t.welfare.jlptTitle, icon: BookOpen, cls: 'bg-indigo-50 text-indigo-600' },
+              { id: 'kaigo_fukushishi', label: t.welfare.kaigoTitle, icon: HeartHandshake, cls: 'bg-emerald-50 text-emerald-600' },
+              { id: 'shakai_fukushishi', label: t.welfare.shakaiTitle, icon: GraduationCap, cls: 'bg-rose-50 text-rose-600' }
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -173,8 +218,26 @@ export function HeaderMenuDropdown({
             })}
           </div>
 
-          {/* 4. Cập nhật phiên bản mới, Báo lỗi, Chính sách, Tải app */}
+          {/* 5. Cài đặt, Cập nhật, Báo cáo & Phản hồi vi phạm, Chính sách, Tải App */}
           <div className="p-1.5 space-y-0.5">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={runAndClose(() => onOpenSettings('theme'))}
+              className="w-full px-3 py-2 rounded-xl hover:bg-indigo-50/70 flex items-center justify-between gap-2 text-left transition"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                  <Settings className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-bold text-xs text-slate-900 truncate">{m.settingsTitle}</p>
+                  <p className="text-[10px] text-slate-400 truncate">{m.settingsSub}</p>
+                </div>
+              </div>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            </button>
+
             <button
               type="button"
               role="menuitem"
@@ -187,17 +250,15 @@ export function HeaderMenuDropdown({
                   <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdate ? 'animate-spin' : ''}`} />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-xs text-slate-800 truncate">
-                    Cập nhật phiên bản mới
-                  </p>
+                  <p className="font-semibold text-xs text-slate-800 truncate">{m.updateTitle}</p>
                   <p className="text-[10px] text-slate-400">
-                    {hasUpdateAvailable ? 'Đã sẵn sàng phiên bản mới!' : `Hiện tại: v${APP_VERSION}`}
+                    {hasUpdateAvailable ? m.updateReady : `${m.updateCurrent} ${formatAppVersion(APP_VERSION)}`}
                   </p>
                 </div>
               </div>
               {hasUpdateAvailable && (
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white shrink-0">
-                  Mới
+                  NEW
                 </span>
               )}
             </button>
@@ -209,7 +270,7 @@ export function HeaderMenuDropdown({
                 onOpenReport({
                   targetType: 'general',
                   targetId: 'menu',
-                  targetLabel: 'Báo lỗi / Báo cáo vi phạm / Góp ý cải tiến app',
+                  targetLabel: m.reportTitle,
                   defaultCategory: 'app_bug'
                 })
               )}
@@ -218,7 +279,7 @@ export function HeaderMenuDropdown({
               <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                 <Flag className="w-3.5 h-3.5" />
               </div>
-              <span className="font-semibold text-xs text-slate-800">Báo lỗi & Phản hồi vi phạm</span>
+              <span className="font-semibold text-xs text-slate-800">{m.reportTitle}</span>
             </button>
 
             <button
@@ -230,23 +291,25 @@ export function HeaderMenuDropdown({
               <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </div>
-              <span className="font-semibold text-xs text-slate-800">Chính sách & Quyền riêng tư</span>
+              <span className="font-semibold text-xs text-slate-800">{m.policyTitle}</span>
             </button>
 
-            <button
-              type="button"
-              role="menuitem"
-              onClick={runAndClose(onOpenInstall)}
-              className="w-full px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center gap-2.5 text-left transition"
-            >
-              <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                <Smartphone className="w-3.5 h-3.5" />
-              </div>
-              <span className="font-semibold text-xs text-slate-800">Hướng dẫn Tải app</span>
-            </button>
+            {!isAppInstalled && (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={runAndClose(onOpenInstall)}
+                className="w-full px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center gap-2.5 text-left transition"
+              >
+                <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                  <Smartphone className="w-3.5 h-3.5" />
+                </div>
+                <span className="font-semibold text-xs text-slate-800">{m.installTitle}</span>
+              </button>
+            )}
           </div>
 
-          {/* 5. Đăng xuất (mở hộp thoại xác nhận) */}
+          {/* 6. Đăng xuất */}
           <div className="p-1.5">
             <button
               type="button"
@@ -255,7 +318,7 @@ export function HeaderMenuDropdown({
               className="w-full px-3 py-2.5 rounded-xl hover:bg-rose-50 text-rose-700 font-bold text-xs flex items-center justify-center gap-2 transition"
             >
               <LogOut className="w-4 h-4" />
-              <span>Đăng xuất</span>
+              <span>{m.logoutBtn}</span>
             </button>
           </div>
         </div>

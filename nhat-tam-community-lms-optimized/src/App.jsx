@@ -1,173 +1,783 @@
-import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import {
-  Users, Video, BookOpen, Shield, Sparkles, Lock, GraduationCap,
-  Smartphone, ExternalLink, CheckCircle2, X, Flag, ShieldCheck,
-  Loader2, ArrowLeft
+  Users, Video, BookOpen, Shield, Lock, GraduationCap,
+  Smartphone, ExternalLink, CheckCircle2, X, ShieldCheck,
+  Loader2, ArrowLeft, UsersRound
 } from 'lucide-react';
 
 import { TRANSLATIONS } from './lib/i18n';
 import {
-  APP_SLOGAN, LATEST_POLICY_VERSION, ROLE_META, SYSTEM_ROLES,
-  isAnyAdminRole, isSuperOrDeputy, normalizeRole
+  LATEST_POLICY_VERSION, ROLE_META, SYSTEM_ROLES,
+  canUserSeeMaterialsTab, canUserTransferVaultFiles, isAnyAdminRole, isSuperOrDeputy, normalizeRole
 } from './lib/constants';
+import { DEFAULT_THEME_ID, applyThemeMetaColor, getThemeById } from './lib/themes';
+import {
+  getOsNotificationSupport,
+  hasInstalledAppOnDevice,
+  isStandalonePwa,
+  markAppInstalledOnDevice,
+  requestOsNotificationPermission,
+  showOsScreenNotification
+} from './lib/deviceNotifications';
 import {
   clearAuthSession, loadAuthSession, loadLocalState,
   saveAuthSession, saveLocalState
 } from './lib/storage';
+import { isFirebaseConfigured } from './lib/firebase';
 import {
-  INITIAL_CLASSES, INITIAL_LESSONS, INITIAL_POSTS,
-  INITIAL_REPORTS, INITIAL_USERS, INITIAL_VOCAB
+  loadAllAvatarsFromIndexedDb,
+  loadAvatarMapFromLocal,
+  persistAvatarPermanently,
+  resolveBestAvatar,
+  saveAvatarToIndexedDb,
+  saveAvatarToLocalMap,
+  subscribeAvatarsFromFirestore
+} from './lib/avatarStore';
+import {
+  loadAllProfilesFromIndexedDb,
+  loadProfileMapFromLocal,
+  persistProfilePermanently,
+  resolveBestProfile,
+  saveProfileToIndexedDb,
+  saveProfileToLocalMap,
+  subscribeProfilesFromFirestore
+} from './lib/profileStore';
+import {
+  DEFAULT_VAULT_FOLDERS,
+  saveVaultFolderToFirestore,
+  deleteVaultFolderFromFirestore,
+  subscribeVaultFoldersFromFirestore,
+  saveVaultFileToFirestore,
+  deleteVaultFileFromFirestore,
+  subscribeVaultFilesFromFirestore
+} from './lib/documentVaultService';
+import {
+  createPost,
+  subscribePosts,
+  updatePostInFirestore,
+  deletePostFromFirestore,
+  computeSingleUserReactionMap,
+  setSinglePostReactionInFirestore,
+  addCommentToFirestore
+} from './lib/postsService';
+import {
+  isUserOnlineNow,
+  saveUserToFirestore,
+  updateUserInFirestore,
+  syncUserPresence,
+  subscribeUsersFromFirestore,
+  saveFriendRequestToFirestore,
+  deleteFriendRequestFromFirestore,
+  subscribeFriendRequestsFromFirestore,
+  saveChatMessageToFirestore,
+  markChatMessagesReadInFirestore,
+  subscribeChatMessagesFromFirestore,
+  saveGroupToFirestore,
+  deleteGroupFromFirestore,
+  addGroupMessageToFirestore,
+  subscribeGroupsFromFirestore,
+  saveNotificationToFirestore,
+  markNotificationReadInFirestore,
+  subscribeNotificationsFromFirestore
+} from './lib/realtimeSyncService';
+import {
+  INITIAL_CHAT_MESSAGES, INITIAL_CLASSES, INITIAL_FRIEND_REQUESTS,
+  INITIAL_POSTS, INITIAL_REPORTS, INITIAL_USERS
 } from './data/initialData';
-import {
-  JLPT_QUESTIONS, KAIGO_QUESTIONS, SHAKAI_QUESTIONS
-} from './data/welfareData';
+import { INITIAL_LESSONS } from './data/lessonsArchive';
+import { DEFAULT_VOCAB_TOPICS, INITIAL_TOPIC_VOCAB } from './data/vocabTopics';
+import { lookupLocalDictionary } from './data/dictionaryData';
 
 import { AppUpdateOverlay, useAppUpdater } from './components/AppUpdateManager';
 import { AuthModal } from './components/AuthModal';
+import { FloatingActionDock } from './components/FloatingActionDock';
+import { MobileInstallPromptModal, isMobileWebNotInstalled } from './components/MobileInstallPromptModal';
+import { FriendsChatModal } from './components/FriendsChatModal';
 import { HeaderMenuDropdown } from './components/HeaderMenuDropdown';
 import { InAppBrowserBanner } from './components/InAppBrowserBanner';
 import { LanguageFlagSwitcher } from './components/LanguageFlagSwitcher';
 import { LogoutConfirmModal } from './components/LogoutConfirmModal';
+import { NotificationsModal } from './components/NotificationsModal';
 import { OnboardingProfileModal } from './components/OnboardingProfileModal';
 import { PolicyConsentModal } from './components/PolicyConsentModal';
+import { PullToRefresh } from './components/PullToRefresh';
 import { ReportModal } from './components/ReportModal';
+import { SettingsModal } from './components/SettingsModal';
+import { SnowfallPresencePulse } from './components/SnowfallPresencePulse';
 import { UserProfileModal } from './components/UserProfileModal';
 
-// Code-splitting (React.lazy) tối ưu tốc độ tải ban đầu & hiệu suất chuyển tab
+// Code-splitting (React.lazy) tối ưu tốc độ tải ban đầu & hiệu suất trên iOS / Android
 const AboutTab = lazy(() => import('./features/AboutTab').then((m) => ({ default: m.AboutTab })));
 const FeedTab = lazy(() => import('./features/FeedTab').then((m) => ({ default: m.FeedTab })));
 const ClassesTab = lazy(() => import('./features/ClassesTab').then((m) => ({ default: m.ClassesTab })));
 const WelfareTab = lazy(() => import('./features/WelfareTab').then((m) => ({ default: m.WelfareTab })));
-const AiTutorTab = lazy(() => import('./features/AiTutorTab').then((m) => ({ default: m.AiTutorTab })));
-const VocabTab = lazy(() => import('./features/VocabTab').then((m) => ({ default: m.VocabTab })));
+const GroupsTab = lazy(() => import('./features/GroupsTab').then((m) => ({ default: m.GroupsTab })));
 const LessonsTab = lazy(() => import('./features/LessonsTab').then((m) => ({ default: m.LessonsTab })));
 const AdminTab = lazy(() => import('./features/AdminTab').then((m) => ({ default: m.AdminTab })));
+const NotificationsTab = lazy(() => import('./features/NotificationsTab').then((m) => ({ default: m.NotificationsTab })));
 
-function TabLoadingFallback() {
+function TabLoadingFallback({ label }) {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
       <Loader2 className="w-6 h-6 text-rose-600 animate-spin" />
-      <span>Đang tải nội dung...</span>
+      <span>{label || 'Đang tải nội dung...'}</span>
     </div>
   );
 }
 
-function hydrateUsers(rawUsers) {
+function hydrateUsers(rawUsers, avatarMap = {}, profileMap = {}) {
   const list = Array.isArray(rawUsers) && rawUsers.length > 0 ? rawUsers : INITIAL_USERS;
-  const normalized = list.map((u) => ({
-    ...u,
-    systemRole: normalizeRole(u.systemRole),
-    accessStatus: u.accessStatus || 'active',
-    authProvider: u.authProvider === 'facebook' ? 'email' : u.authProvider || 'email',
-    profileCompleted: typeof u.profileCompleted === 'boolean' ? u.profileCompleted : Boolean(u.memberType)
-  }));
-  // Luôn đảm bảo tài khoản Super Admin gốc (luongtu1st) tồn tại khi kế thừa dữ liệu cũ
-  const hasSuper = normalized.some((u) => (u.username || '').toLowerCase() === 'luongtu1st');
-  if (!hasSuper) {
-    return [INITIAL_USERS[0], ...normalized];
+  const byId = new Map();
+  list.forEach((u) => {
+    if (!u || !u.id) return;
+    const resolvedAvatar = resolveBestAvatar(u, avatarMap);
+    const cachedAvatar = avatarMap?.[u.id];
+    const resolvedAvatarTs = Math.max(
+      typeof u.avatarUpdatedAt === 'number' ? u.avatarUpdatedAt : 0,
+      typeof cachedAvatar?.avatarUpdatedAt === 'number' ? cachedAvatar.avatarUpdatedAt : 0
+    );
+    const resolvedProf = resolveBestProfile(u, profileMap);
+
+    byId.set(u.id, {
+      ...u,
+      name: resolvedProf.name,
+      gender: resolvedProf.gender,
+      bio: resolvedProf.bio,
+      studyGoal: resolvedProf.studyGoal,
+      passwordHash: resolvedProf.passwordHash || u.passwordHash,
+      fallbackPlainB64: resolvedProf.fallbackPlainB64 ?? u.fallbackPlainB64,
+      passwordUpdatedAt: resolvedProf.passwordUpdatedAt || 0,
+      profileUpdatedAt: resolvedProf.profileUpdatedAt,
+      systemRole: normalizeRole(u.systemRole),
+      accessStatus: u.accessStatus || 'active',
+      avatarUrl: resolvedAvatar,
+      avatarUpdatedAt: resolvedAvatarTs,
+      lessonAccessApproved: Boolean(u.lessonAccessApproved),
+      docVaultApproved: Boolean(u.docVaultApproved),
+      vaultAccessRequest: u.vaultAccessRequest || null,
+      isOnline: Boolean(u.isOnline),
+      lastSeenAt: typeof u.lastSeenAt === 'number' ? u.lastSeenAt : 0,
+      profileCompleted: typeof u.profileCompleted === 'boolean' ? u.profileCompleted : Boolean(u.memberType)
+    });
+  });
+
+  const normalized = Array.from(byId.values());
+  const existingUsernames = new Set(
+    normalized.map((u) => (u.username || '').toLowerCase()).filter(Boolean)
+  );
+  const missingDefaults = INITIAL_USERS
+    .filter((defUser) => !existingUsernames.has(defUser.username.toLowerCase()))
+    .map((defUser) => {
+      const resolvedProf = resolveBestProfile(defUser, profileMap);
+      return {
+        ...defUser,
+        name: resolvedProf.name,
+        gender: resolvedProf.gender,
+        bio: resolvedProf.bio,
+        studyGoal: resolvedProf.studyGoal,
+        profileUpdatedAt: resolvedProf.profileUpdatedAt,
+        avatarUrl: resolveBestAvatar(defUser, avatarMap)
+      };
+    });
+  if (missingDefaults.length > 0) {
+    return [...missingDefaults, ...normalized];
   }
   return normalized;
 }
 
-export default function App() {
-  const [lang, setLang] = useState('vi');
-  const t = TRANSLATIONS[lang];
+function getDefaultUserPrefs() {
+  return {
+    themeId: DEFAULT_THEME_ID,
+    fontSizePx: 16,
+    osScreenNotificationsEnabled: true,
+    notificationsMuted: false
+  };
+}
 
-  // Dữ liệu ứng dụng (kế thừa tự động từ bản trước nếu có)
+export default function App() {
+  const [lang, setLang] = useState(() => loadLocalState('nt_lang_v14', 'vi'));
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.vi;
+
+  // Kho Avatar & Hồ sơ cá nhân bền vững (Firestore + IndexedDB + localStorage) trên iOS & Android
+  const avatarMapRef = useRef(loadAvatarMapFromLocal());
+  const profileMapRef = useRef(loadProfileMapFromLocal());
+
+  // Dữ liệu đồng bộ thời gian thực qua Firestore + bộ đệm localStorage
   const [users, setUsers] = useState(() =>
-    hydrateUsers(loadLocalState('nt_users_v7', INITIAL_USERS, ['nt_users_v5', 'nt_users_v4']))
-  );
-  const [currentUserId, setCurrentUserId] = useState(() => loadAuthSession());
-  const [classes, setClasses] = useState(() =>
-    loadLocalState('nt_classes_v7', INITIAL_CLASSES, ['nt_classes_v5', 'nt_classes_v4'])
-  );
-  const [posts, setPosts] = useState(() =>
-    loadLocalState('nt_posts_v7', INITIAL_POSTS, ['nt_posts_v5', 'nt_posts_v4'])
-  );
-  const [vocabList, setVocabList] = useState(() =>
-    loadLocalState('nt_vocab_v7', INITIAL_VOCAB, ['nt_vocab_v5', 'nt_vocab_v4'])
-  );
-  const [reports, setReports] = useState(() =>
-    loadLocalState('nt_reports_v7', INITIAL_REPORTS, ['nt_reports_v5', 'nt_reports_v4'])
-  );
-  const [welfareQuestions, setWelfareQuestions] = useState(() =>
-    loadLocalState(
-      'nt_welfare_q_v7',
-      [...JLPT_QUESTIONS, ...KAIGO_QUESTIONS, ...SHAKAI_QUESTIONS],
-      ['nt_welfare_q_v5']
+    hydrateUsers(
+      loadLocalState('nt_users_v8', INITIAL_USERS),
+      avatarMapRef.current,
+      profileMapRef.current
     )
   );
+  const [currentUserId, setCurrentUserId] = useState(() => loadAuthSession());
+  const [classes, setClasses] = useState(() => loadLocalState('nt_classes_v8', INITIAL_CLASSES));
+  const [posts, setPosts] = useState(() =>
+    isFirebaseConfigured ? [] : loadLocalState('nt_posts_v8', INITIAL_POSTS)
+  );
+  const [postsLoading, setPostsLoading] = useState(() => isFirebaseConfigured);
+  const [postsSyncError, setPostsSyncError] = useState('');
 
-  // Tab mặc định là Cộng đồng (Giới thiệu Nhất Tâm đã gộp vào Menu thả xuống dưới lá cờ)
+  const [groups, setGroups] = useState(() => loadLocalState('nt_groups_v14', []));
+  const [vaultFolders, setVaultFolders] = useState(() =>
+    loadLocalState('nt_vault_folders_sw01', DEFAULT_VAULT_FOLDERS)
+  );
+  const [vaultFiles, setVaultFiles] = useState(() =>
+    loadLocalState('nt_vault_files_sw01', [])
+  );
+  const [reports, setReports] = useState(() => loadLocalState('nt_reports_v8', INITIAL_REPORTS));
+  const [violationLogs, setViolationLogs] = useState(() =>
+    loadLocalState('nt_violations_v12', [])
+  );
+  const [friendRequests, setFriendRequests] = useState(() =>
+    loadLocalState('nt_friends_v8', INITIAL_FRIEND_REQUESTS)
+  );
+  const [chatMessages, setChatMessages] = useState(() =>
+    loadLocalState('nt_chats_v8', INITIAL_CHAT_MESSAGES)
+  );
+  const [chatReadMap, setChatReadMap] = useState(() => {
+    const uid = loadAuthSession();
+    return loadLocalState(`nt_chat_read_v14_${uid || 'guest'}`, {});
+  });
+  const [examScores, setExamScores] = useState(() =>
+    loadLocalState('nt_exam_scores_v9', {})
+  );
+  const [notifications, setNotifications] = useState(() =>
+    loadLocalState('nt_notifications_v12', [])
+  );
+
+
+  // Tùy chọn cá nhân theo từng user
+  const [userPrefs, setUserPrefs] = useState(() => {
+    const uid = loadAuthSession();
+    return {
+      ...getDefaultUserPrefs(),
+      ...loadLocalState(`nt_prefs_v12_${uid || 'guest'}`, getDefaultUserPrefs())
+    };
+  });
+
+  // Kho từ vựng cá nhân theo chủ đề
+  const [vocabTopics, setVocabTopics] = useState(() => {
+    const uid = loadAuthSession();
+    return loadLocalState(`nt_vocab_topics_v12_${uid || 'guest'}`, DEFAULT_VOCAB_TOPICS);
+  });
+  const [vocabList, setVocabList] = useState(() => {
+    const uid = loadAuthSession();
+    const saved = loadLocalState(`nt_vocab_v12_${uid || 'guest'}`, null);
+    if (Array.isArray(saved)) return saved;
+    const legacy = loadLocalState('nt_vocab_v8', INITIAL_TOPIC_VOCAB);
+    return (Array.isArray(legacy) ? legacy : INITIAL_TOPIC_VOCAB).map((v) => ({
+      ...v,
+      topicId:
+        v.topicId ||
+        (v.level === '介護'
+          ? 'topic_kaigo'
+          : v.level === '福祉'
+            ? 'topic_shakai'
+            : v.level === 'N5' || v.level === 'N4'
+              ? 'topic_jlpt_basic'
+              : 'topic_jlpt_advanced')
+    }));
+  });
+
   const [activeTab, setActiveTab] = useState('feed');
   const [previousTab, setPreviousTab] = useState('feed');
-  const [welfareTrack, setWelfareTrack] = useState('jlpt');
+  const [highlightedNotificationId, setHighlightedNotificationId] = useState(null);
+  const [welfareTrack, setWelfareTrack] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
+  const [liveAlerts, setLiveAlerts] = useState([]);
+  const [dockPanel, setDockPanel] = useState(null); // null | 'notifications' | 'chat'
+  const [dockChatPeerId, setDockChatPeerId] = useState(null);
 
   // Modals
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [isAppInstalled, setIsAppInstalled] = useState(() => hasInstalledAppOnDevice());
   const [showInstallModal, setShowInstallModal] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
+  const [showMobileInstallModal, setShowMobileInstallModal] = useState(false);
+  const [feedFocusTarget, setFeedFocusTarget] = useState(null);
   const [showPolicyReadOnly, setShowPolicyReadOnly] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showNotificationsModal, setShowNotificationsModal] = useState(false);
+  const [settingsModalState, setSettingsModalState] = useState({ open: false, section: 'theme' });
+  const [friendsModalState, setFriendsModalState] = useState({ open: false, chatUserId: null });
   const [teamsModalClass, setTeamsModalClass] = useState(null);
   const [profileUser, setProfileUser] = useState(null);
   const [reportContext, setReportContext] = useState(null);
 
-  // Gia sư Ngọc Lâm state
-  const [aiMode, setAiMode] = useState('kaiwa');
+  // Gia sư Ngọc Lâm state (bên trong tab Nhóm — dành cho Super Admin & Phó Super Admin)
+  const [aiMode, setAiMode] = useState('vocab');
   const [aiInput, setAiInput] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiMessages, setAiMessages] = useState([
     {
       id: 'm1',
       sender: 'ai',
-      text: 'こんにちは！Mình là Gia sư Ngọc Lâm của Nhật Ngữ Nhất Tâm. Bạn muốn luyện Kaiwa, sửa ngữ pháp JLPT hay giải thích đề thi 介護福祉士 / 社会福祉士 hôm nay?',
-      vocabSuggestion: {
-        word: '継続は力なり',
-        reading: 'けいぞくはちからなり',
-        meaning: 'Kiên trì là sức mạnh',
-        level: 'N3',
-        example: '毎日少しずつ勉強しましょう。継続は力なりです。'
-      }
+      text: 'Xin chào! Mình là Gia sư Ngọc Lâm — Từ điển Từ vựng & Ngữ pháp tiếng Nhật của Nhất Tâm.\nHãy chọn chế độ "Từ vựng" hoặc "Ngữ pháp" ở góc trên rồi nhập từ/cấu trúc bạn muốn tra cứu.'
     }
   ]);
+
+  const seenPostIdsRef = useRef(new Set());
+  const firstSnapshotRef = useRef(true);
+  const seenChatIdsRef = useRef(new Set());
+  const firstChatSnapshotRef = useRef(true);
+  const seenNotiIdsRef = useRef(new Set());
+  const firstNotiSnapshotRef = useRef(true);
+  const latestContextRef = useRef({
+    currentUser: null,
+    users: [],
+    acceptedFriendIds: new Set(),
+    acceptedFriendUsernames: new Set(),
+    userPrefs: getDefaultUserPrefs(),
+    dockPanel: null,
+    dockChatPeerId: null,
+    newHeadline: 'Bạn có thông báo mới',
+    pushLiveScreenAlert: null
+  });
 
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(''), 3200);
   }, []);
 
-  // Quản lý cập nhật tự động trong app (Có / Không + Tự cập nhật khi kết thúc phiên đăng nhập)
+  const pushLiveScreenAlert = useCallback(
+    ({ kind = 'system', headline, detail, isAdminBroadcast = false, chatPeerId = null, notificationId = null }) => {
+      const alertId = 'alert_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const item = {
+        id: alertId,
+        kind, // 'system' | 'chat'
+        headline: headline || t.notifications.newHeadline,
+        detail: detail || '',
+        isAdminBroadcast: Boolean(isAdminBroadcast),
+        chatPeerId,
+        notificationId
+      };
+      setLiveAlerts((prev) => [item, ...prev].slice(0, 3));
+      setTimeout(() => {
+        setLiveAlerts((prev) => prev.filter((a) => a.id !== alertId));
+      }, 5200);
+    },
+    [t.notifications.newHeadline]
+  );
+
+  const dismissLiveAlert = useCallback((alertId) => {
+    setLiveAlerts((prev) => prev.filter((a) => a.id !== alertId));
+  }, []);
+
   const updater = useAppUpdater({ onToast: showToast });
   const { applyDeferredUpdateOnSessionEnd } = updater;
 
-  // Persist states
-  useEffect(() => saveLocalState('nt_users_v7', users), [users]);
-  useEffect(() => saveLocalState('nt_classes_v7', classes), [classes]);
-  useEffect(() => saveLocalState('nt_posts_v7', posts), [posts]);
-  useEffect(() => saveLocalState('nt_vocab_v7', vocabList), [vocabList]);
-  useEffect(() => saveLocalState('nt_reports_v7', reports), [reports]);
-  useEffect(() => saveLocalState('nt_welfare_q_v7', welfareQuestions), [welfareQuestions]);
+  const activeTheme = useMemo(() => getThemeById(userPrefs.themeId), [userPrefs.themeId]);
 
-  // Kiểm tra phiên khi quay lại tab — nếu phiên đã kết thúc và có bản cập nhật hoãn lại thì tự động cập nhật ngay
   useEffect(() => {
-    const verifySession = () => {
-      const validUid = loadAuthSession();
-      if (!validUid) {
-        setCurrentUserId(null);
-        applyDeferredUpdateOnSessionEnd();
+    saveLocalState('nt_lang_v14', lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang === 'jp' ? 'ja' : lang;
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    applyThemeMetaColor(activeTheme);
+  }, [activeTheme]);
+
+  // Nạp lại sở thích cá nhân & kho từ vựng khi đổi user
+  useEffect(() => {
+    const keySuffix = currentUserId || 'guest';
+    setUserPrefs({
+      ...getDefaultUserPrefs(),
+      ...loadLocalState(`nt_prefs_v12_${keySuffix}`, getDefaultUserPrefs())
+    });
+    setVocabTopics(loadLocalState(`nt_vocab_topics_v12_${keySuffix}`, DEFAULT_VOCAB_TOPICS));
+    const loadedVocab = loadLocalState(`nt_vocab_v12_${keySuffix}`, INITIAL_TOPIC_VOCAB);
+    setVocabList(Array.isArray(loadedVocab) ? loadedVocab : INITIAL_TOPIC_VOCAB);
+    setChatReadMap(loadLocalState(`nt_chat_read_v14_${keySuffix}`, {}));
+  }, [currentUserId]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.fontSize = `${userPrefs.fontSizePx || 16}px`;
+    }
+  }, [userPrefs.fontSizePx]);
+
+  // Mặc định BẬT thông báo trên màn hình khi vừa tải app: tự động kích hoạt xin quyền OS ngay ở chạm đầu tiên
+  useEffect(() => {
+    if (!currentUserId || !userPrefs.osScreenNotificationsEnabled) return undefined;
+    const status = getOsNotificationSupport();
+    if (!status.supported || status.permission !== 'default') return undefined;
+    try {
+      if (sessionStorage.getItem('nt_os_noti_auto_asked_v14') === '1') return undefined;
+    } catch {
+      return undefined;
+    }
+
+    const askOnceOnGesture = () => {
+      try {
+        sessionStorage.setItem('nt_os_noti_auto_asked_v14', '1');
+      } catch {}
+      requestOsNotificationPermission().catch(() => {});
+      window.removeEventListener('pointerdown', askOnceOnGesture);
+      window.removeEventListener('keydown', askOnceOnGesture);
+    };
+
+    window.addEventListener('pointerdown', askOnceOnGesture, { once: true, passive: true });
+    window.addEventListener('keydown', askOnceOnGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', askOnceOnGesture);
+      window.removeEventListener('keydown', askOnceOnGesture);
+    };
+  }, [currentUserId, userPrefs.osScreenNotificationsEnabled]);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return undefined;
+    const onSwMessage = (event) => {
+      if (event.data?.type === 'OPEN_CHAT_VIEW') {
+        if (event.data.chatPeerId) {
+          setDockChatPeerId(event.data.chatPeerId);
+        }
+        setDockPanel('chat');
+      } else if (event.data?.type === 'OPEN_NOTIFICATIONS_VIEW') {
+        setHighlightedNotificationId(event.data.notificationId || null);
+        setDockPanel('notifications');
       }
     };
-    window.addEventListener('focus', verifySession);
-    return () => window.removeEventListener('focus', verifySession);
-  }, [applyDeferredUpdateOnSessionEnd]);
+    navigator.serviceWorker.addEventListener('message', onSwMessage);
+    return () => navigator.serviceWorker.removeEventListener('message', onSwMessage);
+  }, []);
 
-  // Khi app mở ra ở trạng thái chưa đăng nhập mà đang có bản cập nhật bị hoãn trước đó → tự cập nhật ngay
+  // Persist local caches
+  // Nạp kho Avatar & Hồ sơ cá nhân từ IndexedDB ngay khi mở app trên iOS / Android
   useEffect(() => {
-    if (!currentUserId) {
-      applyDeferredUpdateOnSessionEnd();
+    let active = true;
+    Promise.all([loadAllAvatarsFromIndexedDb(), loadAllProfilesFromIndexedDb()]).then(
+      ([idbAvatars, idbProfiles]) => {
+        if (!active) return;
+        let changed = false;
+
+        if (idbAvatars && Object.keys(idbAvatars).length > 0) {
+          const mergedAv = { ...avatarMapRef.current };
+          Object.entries(idbAvatars).forEach(([uid, rec]) => {
+            const prev = mergedAv[uid];
+            if (!prev || (rec.avatarUpdatedAt || 0) >= (prev.avatarUpdatedAt || 0)) {
+              mergedAv[uid] = rec;
+              changed = true;
+            }
+          });
+          avatarMapRef.current = mergedAv;
+        }
+
+        if (idbProfiles && Object.keys(idbProfiles).length > 0) {
+          const mergedPr = { ...profileMapRef.current };
+          Object.entries(idbProfiles).forEach(([uid, rec]) => {
+            const prev = mergedPr[uid];
+            if (!prev || (rec.profileUpdatedAt || 0) >= (prev.profileUpdatedAt || 0)) {
+              mergedPr[uid] = rec;
+              changed = true;
+            }
+          });
+          profileMapRef.current = mergedPr;
+        }
+
+        if (changed) {
+          setUsers((prev) => hydrateUsers(prev, avatarMapRef.current, profileMapRef.current));
+        }
+      }
+    );
+    return () => { active = false; };
+  }, []);
+
+  // Lắng nghe sự kiện cài đặt PWA & chế độ chạy độc lập để ẩn hoàn toàn nút Tải app khi user đã cài đặt
+  useEffect(() => {
+    if (hasInstalledAppOnDevice()) {
+      setIsAppInstalled(true);
     }
-  }, [currentUserId, applyDeferredUpdateOnSessionEnd]);
+    const handleBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      markAppInstalledOnDevice();
+      setIsAppInstalled(true);
+      setDeferredInstallPrompt(null);
+      setShowInstallModal(false);
+      setShowMobileInstallModal(false);
+    };
+    const mql = window.matchMedia?.('(display-mode: standalone)');
+    const handleDisplayModeChange = (e) => {
+      if (e.matches || isStandalonePwa()) {
+        handleAppInstalled();
+      }
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    if (mql && typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', handleDisplayModeChange);
+    }
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+      if (mql && typeof mql.removeEventListener === 'function') {
+        mql.removeEventListener('change', handleDisplayModeChange);
+      }
+    };
+  }, []);
+
+  // Lưu danh sách user dạng gọn (không lặp lại chuỗi base64 avatar vì avatarStore đã lưu riêng ở IndexedDB + localStorage)
+  // kèm debounce 700ms để không bao giờ gây giật/lag khi nhiều user online/offline cùng lúc
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const slimUsers = users.map((u) => (u.avatarUrl ? { ...u, avatarUrl: '' } : u));
+        localStorage.setItem('nt_users_v8', JSON.stringify(slimUsers));
+      } catch {}
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [users]);
+  useEffect(() => saveLocalState('nt_classes_v8', classes), [classes]);
+  useEffect(() => {
+    if (!isFirebaseConfigured) saveLocalState('nt_posts_v8', posts);
+  }, [posts]);
+  useEffect(() => saveLocalState('nt_groups_v14', groups), [groups]);
+  useEffect(() => saveLocalState('nt_vault_folders_sw01', vaultFolders), [vaultFolders]);
+  useEffect(() => {
+    if (!isFirebaseConfigured) {
+      saveLocalState('nt_vault_files_sw01', vaultFiles);
+    }
+  }, [vaultFiles]);
+  useEffect(() => saveLocalState('nt_reports_v8', reports), [reports]);
+  useEffect(() => saveLocalState('nt_violations_v12', violationLogs), [violationLogs]);
+  useEffect(() => saveLocalState('nt_friends_v8', friendRequests), [friendRequests]);
+  useEffect(() => saveLocalState('nt_chats_v8', chatMessages), [chatMessages]);
+  useEffect(() => saveLocalState('nt_exam_scores_v9', examScores), [examScores]);
+  useEffect(() => saveLocalState('nt_notifications_v12', notifications), [notifications]);
+
+  useEffect(() => {
+    saveLocalState(`nt_prefs_v12_${currentUserId || 'guest'}`, userPrefs);
+  }, [userPrefs, currentUserId]);
+  useEffect(() => {
+    saveLocalState(`nt_vocab_topics_v12_${currentUserId || 'guest'}`, vocabTopics);
+  }, [vocabTopics, currentUserId]);
+  useEffect(() => {
+    saveLocalState(`nt_vocab_v12_${currentUserId || 'guest'}`, vocabList);
+  }, [vocabList, currentUserId]);
+  useEffect(() => {
+    saveLocalState(`nt_chat_read_v14_${currentUserId || 'guest'}`, chatReadMap);
+  }, [chatReadMap, currentUserId]);
+
+  // =========================================================================
+  // ĐỒNG BỘ THỜI GIAN THỰC TOÀN BỘ USER, BẠN BÈ, CHAT, NHÓM & THÔNG BÁO (iOS + ANDROID)
+  // =========================================================================
+  useEffect(() => {
+    if (!isFirebaseConfigured) return undefined;
+
+    const seededDefaultUsernames = new Set();
+    const unsubUsers = subscribeUsersFromFirestore((cloudUsers) => {
+      const cloudNames = new Set(
+        cloudUsers.map((u) => (u.username || '').toLowerCase()).filter(Boolean)
+      );
+      INITIAL_USERS.forEach((defUser) => {
+        const key = defUser.username.toLowerCase();
+        if (!cloudNames.has(key) && !seededDefaultUsernames.has(key)) {
+          seededDefaultUsernames.add(key);
+          saveUserToFirestore(defUser);
+        }
+      });
+
+      // Đồng bộ mọi ảnh avatar hợp lệ từ cloudUsers vào bộ đệm bền vững trên máy (IndexedDB + localStorage)
+      cloudUsers.forEach((cu) => {
+        if (!cu?.id) return;
+        const existing = avatarMapRef.current[cu.id];
+        const cuTs = typeof cu.avatarUpdatedAt === 'number' ? cu.avatarUpdatedAt : 0;
+        const exTs = typeof existing?.avatarUpdatedAt === 'number' ? existing.avatarUpdatedAt : 0;
+        if ((cu.avatarUrl && (!existing || cuTs >= exTs)) || (cuTs > exTs)) {
+          const rec = {
+            userId: cu.id,
+            username: cu.username || '',
+            avatarUrl: cu.avatarUrl || '',
+            avatarUpdatedAt: cuTs
+          };
+          avatarMapRef.current = { ...avatarMapRef.current, [cu.id]: rec };
+          saveAvatarToLocalMap(rec);
+          saveAvatarToIndexedDb(rec);
+        }
+      });
+
+      // Đồng bộ hồ sơ cá nhân từ cloudUsers vào bộ đệm bền vững trên máy
+      cloudUsers.forEach((cu) => {
+        if (!cu?.id) return;
+        const existingPr = profileMapRef.current[cu.id];
+        const cuPrTs = typeof cu.profileUpdatedAt === 'number' ? cu.profileUpdatedAt : 0;
+        const exPrTs = typeof existingPr?.profileUpdatedAt === 'number' ? existingPr.profileUpdatedAt : 0;
+        if (cuPrTs > exPrTs || (!existingPr && cu.name)) {
+          const prRec = {
+            userId: cu.id,
+            username: cu.username || '',
+            name: cu.name || '',
+            gender: cu.gender || 'Khác',
+            bio: cu.bio || '',
+            studyGoal: cu.studyGoal || '',
+            profileUpdatedAt: cuPrTs
+          };
+          profileMapRef.current = { ...profileMapRef.current, [cu.id]: prRec };
+          saveProfileToLocalMap(prRec);
+          saveProfileToIndexedDb(prRec);
+        } else if (existingPr && exPrTs > cuPrTs) {
+          // Nếu máy vừa sửa hồ sơ lúc mất mạng và mới có mạng lại -> tự đẩy bản mới nhất lên Firestore
+          persistProfilePermanently({ ...cu, ...existingPr }, existingPr);
+        }
+      });
+
+      setUsers(hydrateUsers(cloudUsers, avatarMapRef.current, profileMapRef.current));
+    });
+
+    const unsubAvatars = subscribeAvatarsFromFirestore((cloudAvatarMap) => {
+      const merged = { ...avatarMapRef.current };
+      Object.entries(cloudAvatarMap).forEach(([uid, rec]) => {
+        const prev = merged[uid];
+        const recTs = typeof rec.avatarUpdatedAt === 'number' ? rec.avatarUpdatedAt : 0;
+        const prevTs = typeof prev?.avatarUpdatedAt === 'number' ? prev.avatarUpdatedAt : 0;
+        if (!prev || recTs >= prevTs || (!prev.avatarUrl && rec.avatarUrl)) {
+          merged[uid] = rec;
+          saveAvatarToLocalMap(rec);
+          saveAvatarToIndexedDb(rec);
+        }
+      });
+      avatarMapRef.current = merged;
+      setUsers((prev) => hydrateUsers(prev, avatarMapRef.current, profileMapRef.current));
+    });
+
+    const unsubProfiles = subscribeProfilesFromFirestore((cloudProfileMap) => {
+      const merged = { ...profileMapRef.current };
+      Object.entries(cloudProfileMap).forEach(([uid, rec]) => {
+        const prev = merged[uid];
+        const recTs = typeof rec.profileUpdatedAt === 'number' ? rec.profileUpdatedAt : 0;
+        const prevTs = typeof prev?.profileUpdatedAt === 'number' ? prev.profileUpdatedAt : 0;
+        if (!prev || recTs >= prevTs) {
+          merged[uid] = rec;
+          saveProfileToLocalMap(rec);
+          saveProfileToIndexedDb(rec);
+        }
+      });
+      profileMapRef.current = merged;
+      setUsers((prev) => hydrateUsers(prev, avatarMapRef.current, profileMapRef.current));
+    });
+
+    const unsubFriends = subscribeFriendRequestsFromFirestore((cloudFr) => {
+      setFriendRequests(cloudFr);
+    });
+
+    const unsubChats = subscribeChatMessagesFromFirestore((cloudChats) => {
+      const ctx = latestContextRef.current;
+      const me = ctx.currentUser;
+      if (!firstChatSnapshotRef.current && me) {
+        cloudChats.forEach((m) => {
+          if (!m?.id || seenChatIdsRef.current.has(m.id)) return;
+          if (m.toId !== me.id || m.fromId === me.id) return;
+          // Nếu đang mở thẳng khung chat với đúng người gửi này thì chỉ đánh dấu đã đọc, không cần popup đè
+          const viewingSamePeer = ctx.dockPanel === 'chat' && ctx.dockChatPeerId === m.fromId;
+          if (viewingSamePeer) return;
+
+          const sender = ctx.users.find((u) => u.id === m.fromId);
+          const senderName = sender?.name || 'Bạn bè';
+          const preview = String(m.text || '').slice(0, 80);
+
+          // Hiển thị thông báo tin nhắn trực tiếp trên màn hình (dưới cùng bên phải + OS screen notification)
+          pushLiveScreenAlert({
+            kind: 'chat',
+            headline: `Tin nhắn mới từ ${senderName}`,
+            detail: preview,
+            chatPeerId: m.fromId
+          });
+
+          if (ctx.userPrefs?.osScreenNotificationsEnabled !== false) {
+            showOsScreenNotification({
+              title: `💬 Tin nhắn mới từ ${senderName}`,
+              body: preview,
+              tag: `nhat-tam-chat-${m.fromId}`,
+              chatPeerId: m.fromId
+            });
+          }
+        });
+      }
+      cloudChats.forEach((m) => {
+        if (m?.id) seenChatIdsRef.current.add(m.id);
+      });
+      firstChatSnapshotRef.current = false;
+      setChatMessages(cloudChats);
+    });
+
+    const unsubGroups = subscribeGroupsFromFirestore((cloudGroups) => {
+      setGroups(cloudGroups);
+    });
+
+    const unsubVaultFolders = subscribeVaultFoldersFromFirestore((cloudFolders) => {
+      setVaultFolders((prev) => {
+        const byId = new Map();
+        DEFAULT_VAULT_FOLDERS.forEach((f) => byId.set(f.id, f));
+        cloudFolders.forEach((f) => { if (f?.id) byId.set(f.id, f); });
+        return Array.from(byId.values());
+      });
+    });
+
+    const unsubVaultFiles = subscribeVaultFilesFromFirestore((cloudFiles) => {
+      setVaultFiles(cloudFiles);
+    });
+
+    const unsubNotis = subscribeNotificationsFromFirestore((cloudNotis) => {
+      const ctx = latestContextRef.current;
+      const me = ctx.currentUser;
+      if (!firstNotiSnapshotRef.current && me) {
+        cloudNotis.forEach((n) => {
+          if (!n?.id || seenNotiIdsRef.current.has(n.id)) return;
+          // Tuyệt đối không đưa thông báo tin nhắn chat vào luồng thông báo hệ thống
+          if (n.type === 'friend_chat') return;
+          const isForMe = n.targetUserId === 'ALL' || n.targetUserId === me.id;
+          if (!isForMe) return;
+          const alreadyRead = Array.isArray(n.readBy) && n.readBy.includes(me.id);
+          if (alreadyRead) return;
+
+          const canShow = n.isAdminBroadcast || !ctx.userPrefs?.notificationsMuted;
+          if (!canShow) return;
+
+          pushLiveScreenAlert({
+            kind: 'system',
+            headline: n.headline || ctx.newHeadline,
+            detail: n.detail || '',
+            isAdminBroadcast: Boolean(n.isAdminBroadcast),
+            notificationId: n.id
+          });
+
+          if (ctx.userPrefs?.osScreenNotificationsEnabled !== false) {
+            showOsScreenNotification({
+              title: n.headline || ctx.newHeadline,
+              body: n.detail || '',
+              tag: n.isAdminBroadcast ? 'nhat-tam-admin' : `nhat-tam-${n.type || 'noti'}`,
+              notificationId: n.id
+            });
+          }
+        });
+      }
+      cloudNotis.forEach((n) => {
+        if (n?.id) seenNotiIdsRef.current.add(n.id);
+      });
+      firstNotiSnapshotRef.current = false;
+      setNotifications(cloudNotis);
+    });
+
+
+
+    return () => {
+      unsubUsers();
+      unsubAvatars();
+      unsubProfiles();
+      unsubFriends();
+      unsubChats();
+      unsubGroups();
+      unsubVaultFolders();
+      unsubVaultFiles();
+      unsubNotis();
+    };
+  }, []);
 
   const currentUser = useMemo(() => {
     const found = users.find((u) => u.id === currentUserId) || null;
@@ -175,13 +785,425 @@ export default function App() {
     return found;
   }, [users, currentUserId]);
 
+
+
+  const acceptedFriendIds = useMemo(() => {
+    const ids = new Set();
+    if (!currentUser) return ids;
+    friendRequests.forEach((fr) => {
+      if (fr.status !== 'accepted') return;
+      if (fr.fromId === currentUser.id) ids.add(fr.toId);
+      if (fr.toId === currentUser.id) ids.add(fr.fromId);
+    });
+    return ids;
+  }, [friendRequests, currentUser]);
+
+  const acceptedFriendUsernames = useMemo(() => {
+    const set = new Set();
+    users.forEach((u) => {
+      if (acceptedFriendIds.has(u.id) && u.username) set.add(u.username);
+    });
+    return set;
+  }, [users, acceptedFriendIds]);
+
+  latestContextRef.current = {
+    currentUser,
+    users,
+    acceptedFriendIds,
+    acceptedFriendUsernames,
+    userPrefs,
+    dockPanel,
+    dockChatPeerId,
+    newHeadline: t.notifications.newHeadline,
+    pushLiveScreenAlert
+  };
+
+  const pushNotification = useCallback(
+    ({
+      targetUserId,
+      type,
+      detail,
+      isAdminBroadcast = false,
+      relatedPostId = null,
+      relatedCommentId = null,
+      relatedUserId = null
+    }) => {
+      const entry = {
+        id: 'noti_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        targetUserId,
+        type,
+        headline: t.notifications.newHeadline,
+        detail,
+        isAdminBroadcast,
+        relatedPostId,
+        relatedCommentId,
+        relatedUserId,
+        readBy: [],
+        createdAt: new Date().toISOString()
+      };
+      seenNotiIdsRef.current.add(entry.id);
+      setNotifications((prev) => [entry, ...prev].slice(0, 80));
+      saveNotificationToFirestore(entry);
+
+      const isForCurrent =
+        currentUser && (targetUserId === 'ALL' || targetUserId === currentUser.id);
+      if (isForCurrent && (isAdminBroadcast || !userPrefs.notificationsMuted)) {
+        pushLiveScreenAlert({
+          kind: 'system',
+          headline: t.notifications.newHeadline,
+          detail,
+          isAdminBroadcast,
+          notificationId: entry.id
+        });
+        if (userPrefs.osScreenNotificationsEnabled !== false) {
+          showOsScreenNotification({
+            title: t.notifications.newHeadline,
+            body: detail,
+            tag: isAdminBroadcast ? 'nhat-tam-admin' : `nhat-tam-${type}`,
+            notificationId: entry.id
+          });
+        }
+      }
+    },
+    [currentUser, userPrefs.notificationsMuted, userPrefs.osScreenNotificationsEnabled, pushLiveScreenAlert, t.notifications.newHeadline]
+  );
+
+  // Lắng nghe bài đăng chung Firestore DUY NHẤT 1 LẦN khi khởi động (tránh tái đăng ký gây giật/rung/lag mỗi khi user khác tải lại trang!)
+  useEffect(() => {
+    if (!isFirebaseConfigured) return undefined;
+    setPostsLoading((prev) => (firstSnapshotRef.current ? true : prev));
+    const unsubscribe = subscribePosts(
+      (cloudPosts) => {
+        const ctx = latestContextRef.current;
+        const me = ctx.currentUser;
+        if (!firstSnapshotRef.current && me) {
+          cloudPosts.forEach((p) => {
+            if (seenPostIdsRef.current.has(p.id)) return;
+            const isOwn =
+              p.authorId === me.id ||
+              (p.authorUsername && p.authorUsername === me.username);
+            if (isOwn) return;
+
+            const isAdminNotice = p.roleBadge === 'Admin' && p.tag === 'Thông báo';
+            const isFriendPost =
+              ctx.acceptedFriendIds.has(p.authorId) ||
+              (p.authorUsername && ctx.acceptedFriendUsernames.has(p.authorUsername));
+
+            if (isAdminNotice) {
+              if (ctx.pushLiveScreenAlert) {
+                ctx.pushLiveScreenAlert({
+                  kind: 'system',
+                  headline: ctx.newHeadline,
+                  detail: `${p.author} (Admin): ${p.content.slice(0, 60)}`,
+                  isAdminBroadcast: true
+                });
+              }
+              if (ctx.userPrefs?.osScreenNotificationsEnabled !== false) {
+                showOsScreenNotification({
+                  title: ctx.newHeadline,
+                  body: `${p.author} (Admin): ${p.content.slice(0, 80)}`,
+                  tag: 'nhat-tam-admin-post'
+                });
+              }
+            } else if (isFriendPost && !ctx.userPrefs?.notificationsMuted) {
+              if (ctx.pushLiveScreenAlert) {
+                ctx.pushLiveScreenAlert({
+                  kind: 'system',
+                  headline: ctx.newHeadline,
+                  detail: `${p.author}: ${p.content.slice(0, 60)}`,
+                  isAdminBroadcast: false
+                });
+              }
+              if (ctx.userPrefs?.osScreenNotificationsEnabled !== false) {
+                showOsScreenNotification({
+                  title: ctx.newHeadline,
+                  body: `${p.author}: ${p.content.slice(0, 80)}`,
+                  tag: 'nhat-tam-friend-post'
+                });
+              }
+            }
+          });
+        }
+        cloudPosts.forEach((p) => seenPostIdsRef.current.add(p.id));
+        firstSnapshotRef.current = false;
+
+        setPosts(cloudPosts);
+        setPostsLoading(false);
+        setPostsSyncError('');
+      },
+      (err) => {
+        setPostsLoading(false);
+        setPostsSyncError(
+          err?.message || 'Firestore connection error. Please check Firestore Rules.'
+        );
+      }
+    );
+    return () => {
+      if (typeof unsubscribe === 'function') unsubscribe();
+    };
+  }, []);
+
+  // Presence theo sự kiện tức thời (iOS / Android / Web) — Đã tắt chu kỳ gửi tín hiệu 25 giây
+  useEffect(() => {
+    if (!currentUserId) {
+      applyDeferredUpdateOnSessionEnd();
+      return undefined;
+    }
+
+    const markOnline = () => {
+      const nowMs = Date.now();
+      setUsers((prev) =>
+        prev.map((u) =>
+          u.id === currentUserId
+            ? { ...u, isOnline: true, lastSeenAt: nowMs, lastLoginAt: new Date(nowMs).toISOString() }
+            : u
+        )
+      );
+      syncUserPresence(currentUserId, true);
+    };
+
+    const markOffline = () => {
+      syncUserPresence(currentUserId, false);
+      try {
+        const latest = loadLocalState('nt_users_v8', []);
+        const updated = latest.map((u) =>
+          u.id === currentUserId ? { ...u, isOnline: false, lastSeenAt: Date.now() } : u
+        );
+        saveLocalState('nt_users_v8', updated);
+      } catch {}
+    };
+
+    markOnline();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        markOffline();
+      } else {
+        const validUid = loadAuthSession();
+        if (!validUid) {
+          setCurrentUserId(null);
+          applyDeferredUpdateOnSessionEnd();
+        } else {
+          markOnline();
+        }
+      }
+    };
+
+    window.addEventListener('pagehide', markOffline);
+    window.addEventListener('beforeunload', markOffline);
+    window.addEventListener('online', markOnline);
+    window.addEventListener('offline', markOffline);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.removeEventListener('pagehide', markOffline);
+      window.removeEventListener('beforeunload', markOffline);
+      window.removeEventListener('online', markOnline);
+      window.removeEventListener('offline', markOffline);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [currentUserId, applyDeferredUpdateOnSessionEnd]);
+
   const needsProfileOnboarding = !!currentUser && !currentUser.profileCompleted;
   const needsPolicyConsent =
     !!currentUser &&
     currentUser.profileCompleted &&
     currentUser.acceptedPolicyVersion !== LATEST_POLICY_VERSION;
 
-  // --- AUTH & PROFILE HANDLERS ---
+  const onlineCount = useMemo(
+    () => users.filter((u) => isUserOnlineNow(u)).length,
+    [users]
+  );
+
+  const unreadByPeer = useMemo(() => {
+    if (!currentUser) return {};
+    const counts = {};
+    chatMessages.forEach((m) => {
+      if (m.toId !== currentUser.id) return;
+      const msgTs =
+        typeof m.ts === 'number'
+          ? m.ts
+          : new Date(m.createdAt || 0).getTime();
+      const lastRead = chatReadMap[m.fromId] || 0;
+      if (msgTs > lastRead) {
+        counts[m.fromId] = (counts[m.fromId] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [chatMessages, currentUser, chatReadMap]);
+
+  const unreadChatCount = useMemo(
+    () => Object.values(unreadByPeer).reduce((sum, n) => sum + n, 0),
+    [unreadByPeer]
+  );
+
+  const handleMarkChatRead = useCallback((peerId) => {
+    if (!peerId) return;
+    const nowMs = Date.now();
+    setChatReadMap((prev) => ({
+      ...prev,
+      [peerId]: nowMs
+    }));
+
+    const me = latestContextRef.current.currentUser;
+    if (!me) return;
+
+    // Đánh dấu đã đọc (readByReceiver: true) trên Firestore để đối phương thấy dấu ✅ siêu nhỏ cuối tin nhắn
+    setChatMessages((prev) => {
+      const unreadIds = [];
+      let changed = false;
+      const next = prev.map((m) => {
+        if (m.fromId === peerId && m.toId === me.id && !m.readByReceiver) {
+          unreadIds.push(m.id);
+          changed = true;
+          return { ...m, readByReceiver: true, readAt: nowMs };
+        }
+        return m;
+      });
+      if (unreadIds.length > 0) {
+        markChatMessagesReadInFirestore(unreadIds);
+      }
+      return changed ? next : prev;
+    });
+  }, []);
+
+
+  const pendingFriendCount = useMemo(
+    () =>
+      currentUser
+        ? friendRequests.filter((fr) => fr.toId === currentUser.id && fr.status === 'pending').length
+        : 0,
+    [friendRequests, currentUser]
+  );
+
+  const pendingGroupInviteCount = useMemo(
+    () =>
+      currentUser
+        ? groups.filter((g) => (g.invitedUserIds || []).includes(currentUser.id)).length
+        : 0,
+    [groups, currentUser]
+  );
+
+  // Toàn bộ thông báo trên hệ thống (KHÔNG bao gồm thông báo tin nhắn chat — tin nhắn hiển thị riêng bằng số ở nút 💬)
+  const myVisibleNotifications = useMemo(() => {
+    if (!currentUser) return [];
+    return notifications
+      .filter((n) => n.type !== 'friend_chat')
+      .filter((n) => n.targetUserId === 'ALL' || n.targetUserId === currentUser.id)
+      .filter((n) => (userPrefs.notificationsMuted ? n.isAdminBroadcast : true))
+      .map((n) => ({
+        ...n,
+        read: Array.isArray(n.readBy) ? n.readBy.includes(currentUser.id) : false
+      }));
+  }, [notifications, currentUser, userPrefs.notificationsMuted]);
+
+  const adminBroadcastNotifications = useMemo(
+    () => myVisibleNotifications.filter((n) => Boolean(n.isAdminBroadcast)),
+    [myVisibleNotifications]
+  );
+
+  const friendOnlyNotifications = useMemo(
+    () => myVisibleNotifications.filter((n) => !n.isAdminBroadcast),
+    [myVisibleNotifications]
+  );
+
+  const unreadNotificationCount = useMemo(
+    () => friendOnlyNotifications.filter((n) => !n.read).length,
+    [friendOnlyNotifications]
+  );
+
+  const handleMarkOneNotificationRead = useCallback(
+    (notiId) => {
+      if (!currentUser) return;
+      setNotifications((prev) =>
+        prev.map((n) => {
+          if (n.id !== notiId) return n;
+          const readBy = Array.isArray(n.readBy) ? n.readBy : [];
+          return readBy.includes(currentUser.id)
+            ? n
+            : { ...n, readBy: [...readBy, currentUser.id] };
+        })
+      );
+      markNotificationReadInFirestore(notiId, currentUser.id);
+    },
+    [currentUser]
+  );
+
+  const handleMarkAllNotificationsRead = useCallback(() => {
+    if (!currentUser) return;
+    notifications.forEach((n) => {
+      const readBy = Array.isArray(n.readBy) ? n.readBy : [];
+      if (!readBy.includes(currentUser.id)) {
+        markNotificationReadInFirestore(n.id, currentUser.id);
+      }
+    });
+    setNotifications((prev) =>
+      prev.map((n) => {
+        const readBy = Array.isArray(n.readBy) ? n.readBy : [];
+        if (readBy.includes(currentUser.id)) return n;
+        return { ...n, readBy: [...readBy, currentUser.id] };
+      })
+    );
+  }, [currentUser, notifications]);
+
+  const handleOpenFullNotifications = useCallback(
+    (focusNotiId = null) => {
+      setShowNotificationsModal(false);
+      if (focusNotiId) handleMarkOneNotificationRead(focusNotiId);
+      setHighlightedNotificationId(focusNotiId);
+      if (activeTab !== 'notifications') setPreviousTab(activeTab);
+      setActiveTab('notifications');
+    },
+    [activeTab, handleMarkOneNotificationRead]
+  );
+
+  const handleJumpToNotificationSource = useCallback(
+    (noti) => {
+      if (!noti) return;
+      handleMarkOneNotificationRead(noti.id);
+      if (noti.isAdminBroadcast && !noti.relatedPostId) return;
+      if (noti.type === 'friend_chat' && noti.relatedUserId) {
+        setDockChatPeerId(noti.relatedUserId);
+        setDockPanel('chat');
+      } else if (noti.type === 'group_invite' || noti.type === 'group_request') {
+        setActiveTab('groups');
+      } else {
+        setActiveTab('feed');
+        if (noti.relatedPostId) {
+          setFeedFocusTarget({
+            postId: noti.relatedPostId,
+            commentId: noti.relatedCommentId || null,
+            nonce: Date.now()
+          });
+        }
+      }
+    },
+    [handleMarkOneNotificationRead]
+  );
+
+  const getFriendRelationWith = useCallback(
+    (otherId) => {
+      if (!currentUser || !otherId || otherId === currentUser.id) return 'self';
+      if (acceptedFriendIds.has(otherId)) return 'friend';
+      const sent = friendRequests.find(
+        (fr) => fr.fromId === currentUser.id && fr.toId === otherId && fr.status === 'pending'
+      );
+      if (sent) return 'sent';
+      const received = friendRequests.find(
+        (fr) => fr.fromId === otherId && fr.toId === currentUser.id && fr.status === 'pending'
+      );
+      if (received) return { type: 'received', requestId: received.id };
+      return 'none';
+    },
+    [currentUser, acceptedFriendIds, friendRequests]
+  );
+
+  // --- AUTH & PROFILE HANDLERS (Lưu tài khoản mới lên Firestore + localStorage) ---
+  const handleCreateAccount = useCallback(async (newUser) => {
+    setUsers((prev) => [...prev, newUser]);
+    await saveUserToFirestore(newUser);
+  }, []);
+
   const handleLoginUser = useCallback(
     (uid, rememberMe = false) => {
       const target = users.find((u) => u.id === uid);
@@ -190,10 +1212,15 @@ export default function App() {
         return;
       }
 
-      const now = new Date().toISOString();
+      const nowMs = Date.now();
       setUsers((prev) =>
-        prev.map((u) => (u.id === uid ? { ...u, lastLoginAt: now } : u))
+        prev.map((u) =>
+          u.id === uid
+            ? { ...u, isOnline: true, lastSeenAt: nowMs, lastLoginAt: new Date(nowMs).toISOString() }
+            : u
+        )
       );
+      syncUserPresence(uid, true);
       saveAuthSession(uid, rememberMe);
       setCurrentUserId(uid);
       setShowAuthModal(false);
@@ -201,75 +1228,428 @@ export default function App() {
       if (!isAnyAdminRole(target.systemRole) && activeTab === 'admin') {
         setActiveTab('feed');
       }
-      showToast(`Đã đăng nhập: ${target.name}`);
+      if (!isAppInstalled && isMobileWebNotInstalled()) {
+        setShowMobileInstallModal(true);
+      }
+      showToast(`${t.auth.loginBtn}: ${target.name}`);
     },
-    [users, activeTab, showToast]
-  );
-
-  const handleRegisterUser = useCallback(
-    (newUser, rememberMe = false) => {
-      setUsers((prev) => [...prev, newUser]);
-      saveAuthSession(newUser.id, rememberMe);
-      setCurrentUserId(newUser.id);
-      setShowAuthModal(false);
-      setActiveTab('feed');
-      showToast('Tạo tài khoản thành công! Vui lòng hoàn tất hồ sơ học tập.');
-    },
-    [showToast]
+    [users, activeTab, isAppInstalled, showToast, t.auth.loginBtn]
   );
 
   const handleCompleteOnboarding = useCallback(
-    (profilePatch) => {
+    async (profilePatch) => {
       if (!currentUser) return;
+      // Nếu tài khoản đã có loại tài khoản trước đó, không cho user tự đổi loại tài khoản
+      const safePatch = currentUser.memberType
+        ? { ...profilePatch, memberType: currentUser.memberType }
+        : profilePatch;
+      const stamped = { ...safePatch, profileUpdatedAt: Date.now() };
+      const updatedUser = { ...currentUser, ...stamped };
+      profileMapRef.current = {
+        ...profileMapRef.current,
+        [currentUser.id]: {
+          userId: currentUser.id,
+          username: updatedUser.username || '',
+          name: updatedUser.name || '',
+          gender: updatedUser.gender || 'Khác',
+          bio: updatedUser.bio || '',
+          studyGoal: updatedUser.studyGoal || '',
+          profileUpdatedAt: stamped.profileUpdatedAt
+        }
+      };
       setUsers((prev) =>
-        prev.map((u) => (u.id === currentUser.id ? { ...u, ...profilePatch } : u))
+        prev.map((u) => (u.id === currentUser.id ? updatedUser : u))
       );
-      showToast('Đã lưu thông tin vai trò & giới thiệu bản thân!');
+      await persistProfilePermanently(updatedUser, stamped);
+      showToast('✓ ' + t.common.save);
     },
-    [currentUser, showToast]
+    [currentUser, showToast, t.common.save]
   );
 
   const handleConfirmLogout = useCallback(async () => {
+    const leavingUid = currentUserId;
+    if (leavingUid) {
+      syncUserPresence(leavingUid, false);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === leavingUid ? { ...u, isOnline: false } : u))
+      );
+    }
     clearAuthSession();
     setCurrentUserId(null);
     setShowLogoutConfirm(false);
     setShowAuthModal(false);
     setActiveTab('feed');
 
-    // Nếu người dùng trước đó chọn "Không" cập nhật, tự động cập nhật ngay khi kết thúc phiên đăng nhập
     const triggered = await applyDeferredUpdateOnSessionEnd();
-    if (!triggered) {
-      showToast('Đã đăng xuất khỏi tài khoản.');
-    }
-  }, [applyDeferredUpdateOnSessionEnd, showToast]);
+    if (!triggered) showToast(t.menu.logoutBtn + ' ✓');
+  }, [currentUserId, applyDeferredUpdateOnSessionEnd, showToast, t.menu.logoutBtn]);
 
   const handleAcceptPolicy = useCallback(() => {
     if (!currentUser) return;
-    const now = new Date().toISOString();
+    const patch = {
+      acceptedPolicyVersion: LATEST_POLICY_VERSION,
+      acceptedPolicyAt: new Date().toISOString()
+    };
     setUsers((prev) =>
-      prev.map((u) =>
-        u.id === currentUser.id
-          ? { ...u, acceptedPolicyVersion: LATEST_POLICY_VERSION, acceptedPolicyAt: now }
-          : u
-      )
+      prev.map((u) => (u.id === currentUser.id ? { ...u, ...patch } : u))
     );
-    showToast(`Đã ghi nhận đồng ý Chính sách & Quyền riêng tư v${LATEST_POLICY_VERSION}!`);
-  }, [currentUser, showToast]);
+    updateUserInFirestore(currentUser.id, patch, { ...currentUser, ...patch });
+    showToast('✓ ' + t.policy.title);
+  }, [currentUser, showToast, t.policy.title]);
 
   const handleUpdateProfile = useCallback(
-    (uid, patch) => {
-      setUsers((prev) => prev.map((u) => (u.id === uid ? { ...u, ...patch } : u)));
-      setProfileUser((prev) => (prev && prev.id === uid ? { ...prev, ...patch } : prev));
-      showToast('Đã cập nhật Hồ sơ & Giới thiệu bản thân!');
+    async (uid, rawPatch) => {
+      // User không có quyền tự thay đổi loại tài khoản (memberType) — chỉ Super Admin / Phó Super Admin mới được đổi
+      const { memberType: _blockedMemberType, ...patch } = rawPatch || {};
+      const existingUser = users.find((u) => u.id === uid);
+      const isAvatarChange = Object.prototype.hasOwnProperty.call(patch, 'avatarUrl');
+      const nowMs = Date.now();
+      const enrichedPatch = isAvatarChange
+        ? { ...patch, avatarUpdatedAt: patch.avatarUpdatedAt || nowMs }
+        : patch;
+
+      const mergedUser = existingUser
+        ? { ...existingUser, ...enrichedPatch }
+        : { id: uid, ...enrichedPatch };
+
+      if (isAvatarChange) {
+        const rec = {
+          userId: uid,
+          username: mergedUser.username || '',
+          avatarUrl: enrichedPatch.avatarUrl || '',
+          avatarUpdatedAt: enrichedPatch.avatarUpdatedAt
+        };
+        avatarMapRef.current = { ...avatarMapRef.current, [uid]: rec };
+      }
+
+      setUsers((prev) => prev.map((u) => (u.id === uid ? { ...u, ...enrichedPatch } : u)));
+      setProfileUser((prev) => (prev && prev.id === uid ? { ...prev, ...enrichedPatch } : prev));
+
+      if (isAvatarChange) {
+        const res = await persistAvatarPermanently(mergedUser, enrichedPatch.avatarUrl || '');
+        if (res.cloudSaved) {
+          showToast(
+            enrichedPatch.avatarUrl
+              ? 'Đã lưu ảnh Avatar vĩnh viễn trên tài khoản!'
+              : 'Đã gỡ ảnh Avatar khỏi hồ sơ!'
+          );
+        } else {
+          showToast(
+            enrichedPatch.avatarUrl
+              ? 'Đã lưu ảnh Avatar trên thiết bị (đang chờ đồng bộ đám mây).'
+              : 'Đã gỡ ảnh Avatar.'
+          );
+        }
+        return res;
+      }
+
+      const profTs = enrichedPatch.profileUpdatedAt || nowMs;
+      const profPatch = { ...enrichedPatch, profileUpdatedAt: profTs };
+      const fullProfUser = { ...mergedUser, ...profPatch };
+
+      profileMapRef.current = {
+        ...profileMapRef.current,
+        [uid]: {
+          userId: uid,
+          username: fullProfUser.username || '',
+          name: fullProfUser.name || '',
+          gender: fullProfUser.gender || 'Khác',
+          bio: fullProfUser.bio || '',
+          studyGoal: fullProfUser.studyGoal || '',
+          profileUpdatedAt: profTs
+        }
+      };
+
+      setUsers((prev) => prev.map((u) => (u.id === uid ? { ...u, ...profPatch } : u)));
+      setProfileUser((prev) => (prev && prev.id === uid ? { ...prev, ...profPatch } : prev));
+
+      const isPasswordChanged = Boolean(enrichedPatch.passwordHash);
+      const res = await persistProfilePermanently(fullProfUser, profPatch);
+      if (isPasswordChanged) {
+        showToast(
+          res.cloudSaved
+            ? 'Đã lưu thông tin hồ sơ & mật khẩu mới vĩnh viễn!'
+            : 'Đã lưu thông tin hồ sơ & mật khẩu mới trên thiết bị!'
+        );
+      } else {
+        showToast(
+          res.cloudSaved
+            ? 'Đã lưu thông tin hồ sơ vĩnh viễn!'
+            : 'Đã lưu thông tin hồ sơ trên thiết bị!'
+        );
+      }
+      return res;
+    },
+    [users, showToast]
+  );
+
+  // --- VIOLATION LOGGING ---
+  const handleRecordViolation = useCallback((entry) => {
+    setViolationLogs((prev) => [
+      { id: 'vio_' + Date.now(), ...entry, createdAt: new Date().toISOString() },
+      ...prev
+    ]);
+  }, []);
+
+  const handleDismissViolationLog = useCallback(
+    (logId) => {
+      setViolationLogs((prev) => prev.filter((item) => item.id !== logId));
+      showToast('✓');
     },
     [showToast]
   );
 
-  // --- MENU NAVIGATION HANDLERS ---
+  // --- FRIENDS & CHAT HANDLERS (SYNCED TO FIRESTORE) ---
+  const handleSendFriendRequest = useCallback(
+    (toUserId) => {
+      if (!currentUser || toUserId === currentUser.id) return;
+      const existing = friendRequests.find(
+        (fr) =>
+          ((fr.fromId === currentUser.id && fr.toId === toUserId) ||
+            (fr.fromId === toUserId && fr.toId === currentUser.id)) &&
+          (fr.status === 'pending' || fr.status === 'accepted')
+      );
+      if (existing) return;
+      const newFr = {
+        id: 'fr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        fromId: currentUser.id,
+        toId: toUserId,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      setFriendRequests((prev) => [...prev, newFr]);
+      saveFriendRequestToFirestore(newFr);
+      showToast('✓ ' + t.feed.friendsBtn);
+    },
+    [currentUser, friendRequests, showToast, t.feed.friendsBtn]
+  );
+
+  const handleRespondFriendRequest = useCallback(
+    (requestId, status) => {
+      const target = friendRequests.find((fr) => fr.id === requestId);
+      setFriendRequests((prev) =>
+        prev.map((fr) => (fr.id === requestId ? { ...fr, status } : fr))
+      );
+      if (target) {
+        saveFriendRequestToFirestore({ ...target, status });
+      }
+      showToast('✓');
+    },
+    [friendRequests, showToast]
+  );
+
+  const handleRemoveFriend = useCallback(
+    (friendId) => {
+      if (!currentUser) return;
+      const matching = friendRequests.filter(
+        (fr) =>
+          fr.status === 'accepted' &&
+          ((fr.fromId === currentUser.id && fr.toId === friendId) ||
+            (fr.fromId === friendId && fr.toId === currentUser.id))
+      );
+      matching.forEach((m) => deleteFriendRequestFromFirestore(m.id));
+      setFriendRequests((prev) => prev.filter((fr) => !matching.some((m) => m.id === fr.id)));
+      showToast('✓');
+    },
+    [currentUser, friendRequests, showToast]
+  );
+
+  const handleSendChatMessage = useCallback(
+    (toUserId, text) => {
+      if (!currentUser || !acceptedFriendIds.has(toUserId)) return;
+      const msg = {
+        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        fromId: currentUser.id,
+        toId: toUserId,
+        text,
+        readByReceiver: false,
+        createdAt: new Date().toISOString()
+      };
+      seenChatIdsRef.current.add(msg.id);
+      setChatMessages((prev) => [...prev, msg]);
+      saveChatMessageToFirestore(msg);
+    },
+    [currentUser, acceptedFriendIds]
+  );
+
+  // --- STUDY GROUPS HANDLERS (Requirement 4 — Synced to Firestore) ---
+  const handleCreateGroup = useCallback(
+    (name, description) => {
+      if (!currentUser) return null;
+      const newGroup = {
+        id: 'grp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        description,
+        ownerId: currentUser.id,
+        ownerName: currentUser.name,
+        memberIds: [currentUser.id],
+        invitedUserIds: [],
+        pendingRequestIds: [],
+        messages: [],
+        createdAt: new Date().toISOString()
+      };
+      setGroups((prev) => [newGroup, ...prev]);
+      saveGroupToFirestore(newGroup);
+      showToast(`✓ ${name}`);
+      return newGroup.id;
+    },
+    [currentUser, showToast]
+  );
+
+  const handleInviteFriendToGroup = useCallback(
+    (groupId, friendId) => {
+      if (!currentUser || !acceptedFriendIds.has(friendId)) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup || targetGroup.ownerId !== currentUser.id) return;
+      if ((targetGroup.memberIds || []).includes(friendId) || (targetGroup.invitedUserIds || []).includes(friendId)) {
+        return;
+      }
+      const updated = {
+        ...targetGroup,
+        invitedUserIds: [...(targetGroup.invitedUserIds || []), friendId]
+      };
+      setGroups((prev) => prev.map((g) => (g.id === groupId ? updated : g)));
+      saveGroupToFirestore(updated);
+      pushNotification({
+        targetUserId: friendId,
+        type: 'group_invite',
+        detail: `${currentUser.name} → "${targetGroup.name}"`,
+        isAdminBroadcast: false
+      });
+      showToast('✓ ' + t.groups.invitedStatus);
+    },
+    [currentUser, acceptedFriendIds, groups, pushNotification, showToast, t.groups.invitedStatus]
+  );
+
+  const handleRespondGroupInvite = useCallback(
+    (groupId, accept) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup) return;
+      const nextInvited = (targetGroup.invitedUserIds || []).filter((id) => id !== currentUser.id);
+      const nextMembers = accept
+        ? Array.from(new Set([...(targetGroup.memberIds || []), currentUser.id]))
+        : targetGroup.memberIds || [];
+      const updated = {
+        ...targetGroup,
+        invitedUserIds: nextInvited,
+        memberIds: nextMembers
+      };
+      setGroups((prev) => prev.map((g) => (g.id === groupId ? updated : g)));
+      saveGroupToFirestore(updated);
+      showToast(accept ? `✓ ${targetGroup.name}` : t.groups.declineInviteBtn);
+    },
+    [currentUser, groups, showToast, t.groups.declineInviteBtn]
+  );
+
+  const handleRequestJoinGroup = useCallback(
+    (groupId) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup) return;
+      if ((targetGroup.memberIds || []).includes(currentUser.id) || (targetGroup.pendingRequestIds || []).includes(currentUser.id)) {
+        return;
+      }
+      const updated = {
+        ...targetGroup,
+        pendingRequestIds: [...(targetGroup.pendingRequestIds || []), currentUser.id]
+      };
+      setGroups((prev) => prev.map((g) => (g.id === groupId ? updated : g)));
+      saveGroupToFirestore(updated);
+      pushNotification({
+        targetUserId: targetGroup.ownerId,
+        type: 'group_request',
+        detail: `${currentUser.name} → "${targetGroup.name}"`,
+        isAdminBroadcast: false
+      });
+      showToast('✓ ' + t.groups.requestedBtn);
+    },
+    [currentUser, groups, pushNotification, showToast, t.groups.requestedBtn]
+  );
+
+  const handleRespondJoinRequest = useCallback(
+    (groupId, applicantId, approve) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup || targetGroup.ownerId !== currentUser.id) return;
+      const nextPending = (targetGroup.pendingRequestIds || []).filter((id) => id !== applicantId);
+      const nextMembers = approve
+        ? Array.from(new Set([...(targetGroup.memberIds || []), applicantId]))
+        : targetGroup.memberIds || [];
+      const updated = {
+        ...targetGroup,
+        pendingRequestIds: nextPending,
+        memberIds: nextMembers
+      };
+      setGroups((prev) => prev.map((g) => (g.id === groupId ? updated : g)));
+      saveGroupToFirestore(updated);
+      if (approve) {
+        pushNotification({
+          targetUserId: applicantId,
+          type: 'group_invite',
+          detail: `✓ "${targetGroup.name}"`,
+          isAdminBroadcast: false
+        });
+      }
+      showToast('✓');
+    },
+    [currentUser, groups, pushNotification, showToast]
+  );
+
+  const handleSendGroupMessage = useCallback(
+    (groupId, text) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup || !(targetGroup.memberIds || []).includes(currentUser.id)) return;
+      const msg = {
+        id: 'gmsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        senderId: currentUser.id,
+        senderName: currentUser.name,
+        text,
+        createdAt: new Date().toISOString()
+      };
+      setGroups((prev) =>
+        prev.map((g) =>
+          g.id === groupId ? { ...g, messages: [...(g.messages || []), msg] } : g
+        )
+      );
+      addGroupMessageToFirestore(groupId, msg);
+    },
+    [currentUser, groups]
+  );
+
+  const handleLeaveGroup = useCallback(
+    (groupId) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup || targetGroup.ownerId === currentUser.id) return;
+      const updated = {
+        ...targetGroup,
+        memberIds: (targetGroup.memberIds || []).filter((id) => id !== currentUser.id)
+      };
+      setGroups((prev) => prev.map((g) => (g.id === groupId ? updated : g)));
+      saveGroupToFirestore(updated);
+      showToast('✓ ' + t.groups.leaveGroupBtn);
+    },
+    [currentUser, groups, showToast, t.groups.leaveGroupBtn]
+  );
+
+  const handleDeleteGroup = useCallback(
+    (groupId) => {
+      if (!currentUser) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup) return;
+      if (targetGroup.ownerId !== currentUser.id && !isSuperOrDeputy(currentUser.systemRole)) return;
+      setGroups((prev) => prev.filter((g) => g.id !== groupId));
+      deleteGroupFromFirestore(groupId);
+      showToast('✓ ' + t.groups.deleteGroupBtn);
+    },
+    [currentUser, groups, showToast, t.groups.deleteGroupBtn]
+  );
+
+  // --- MENU & LOGO NAVIGATION ---
   const handleOpenAbout = useCallback(() => {
-    if (activeTab !== 'about') {
-      setPreviousTab(activeTab);
-    }
+    if (activeTab !== 'about') setPreviousTab(activeTab);
     setActiveTab('about');
   }, [activeTab]);
 
@@ -278,68 +1658,235 @@ export default function App() {
     setActiveTab('welfare');
   }, []);
 
-  // --- FEED HANDLERS ---
+  // --- FEED HANDLERS (SINGLE REACTION PER USER + FIRESTORE) ---
   const handleAddPost = useCallback(
-    (content, tag) => {
-      if (!currentUser) return;
-      const roleBadge = isAnyAdminRole(currentUser.systemRole) ? 'Admin' : 'Thành viên';
-      const post = {
-        id: 'p_' + Date.now(),
-        authorId: currentUser.id,
-        author: currentUser.name,
-        roleBadge,
-        time: 'Vừa xong',
-        tag,
-        content,
-        likes: 0,
-        liked: false,
-        comments: []
-      };
-      setPosts((prev) => [post, ...prev]);
-      showToast('Đã đăng bài lên bảng tin cộng đồng!');
+    async (content, tag, images = []) => {
+      if (!currentUser) return false;
+      const isAdminAuthor = isAnyAdminRole(currentUser.systemRole);
+      const roleBadge = isAdminAuthor ? 'Admin' : 'Thành viên';
+
+      let createdId = 'p_' + Date.now();
+
+      if (isFirebaseConfigured) {
+        try {
+          createdId = await createPost(currentUser.name, tag, content, {
+            authorId: currentUser.id,
+            authorUsername: currentUser.username || '',
+            authorAvatar: currentUser.avatarUrl || '',
+            roleBadge,
+            images
+          });
+          showToast('✓ ' + t.feed.postBtn);
+        } catch (err) {
+          console.error('[Firestore] createPost:', err);
+          showToast('Error publishing post.');
+          return false;
+        }
+      } else {
+        const post = {
+          id: createdId,
+          authorId: currentUser.id,
+          authorUsername: currentUser.username || '',
+          authorAvatar: currentUser.avatarUrl || '',
+          author: currentUser.name,
+          roleBadge,
+          time: 'Vừa xong',
+          tag,
+          content,
+          images,
+          reactions: {},
+          comments: []
+        };
+        setPosts((prev) => [post, ...prev]);
+        showToast('✓ ' + t.feed.postBtn);
+      }
+
+      if (isAdminAuthor && tag === 'Thông báo') {
+        pushNotification({
+          targetUserId: 'ALL',
+          type: 'admin_announcement',
+          detail: `${currentUser.name} (Admin): ${content.slice(0, 80)}`,
+          isAdminBroadcast: true,
+          relatedPostId: createdId
+        });
+      } else {
+        acceptedFriendIds.forEach((friendId) => {
+          pushNotification({
+            targetUserId: friendId,
+            type: 'friend_post',
+            detail: `${currentUser.name} (#${tag}): ${content.slice(0, 70)}`,
+            isAdminBroadcast: false,
+            relatedPostId: createdId
+          });
+        });
+      }
+
+      return true;
     },
-    [currentUser, showToast]
+    [currentUser, acceptedFriendIds, pushNotification, showToast, t.feed.postBtn]
   );
 
-  const handleToggleLike = useCallback((postId) => {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? { ...p, liked: !p.liked, likes: p.liked ? p.likes - 1 : p.likes + 1 }
-          : p
-      )
-    );
-  }, []);
-
-  const handleAddComment = useCallback(
-    (postId, text) => {
+  const handleEditPost = useCallback(
+    async (postId, content, tag) => {
       if (!currentUser) return;
-      setPosts((prev) =>
-        prev.map((p) =>
-          p.id === postId
-            ? {
-                ...p,
-                comments: [
-                  ...p.comments,
-                  { id: 'c_' + Date.now(), authorId: currentUser.id, author: currentUser.name, text }
-                ]
-              }
-            : p
-        )
-      );
-    },
-    [currentUser]
-  );
+      const target = posts.find((p) => p.id === postId);
+      if (!target) return;
+      const isOwner =
+        target.authorId === currentUser.id ||
+        (target.authorUsername && target.authorUsername === currentUser.username);
+      if (!isOwner && !isSuperOrDeputy(currentUser.systemRole)) return;
 
-  // --- VOCAB HANDLERS ---
-  const handleSaveVocab = useCallback(
-    (item) => {
-      if (vocabList.some((v) => v.word === item.word)) {
-        showToast('Từ vựng này đã có trong sổ tay của bạn!');
+      if (isFirebaseConfigured) {
+        try {
+          await updatePostInFirestore(postId, { content, tag });
+          showToast('✓ ' + t.common.save);
+        } catch (err) {
+          console.error('[Firestore] updatePost:', err);
+        }
         return;
       }
-      setVocabList((prev) => [{ id: 'v_' + Date.now(), ...item }, ...prev]);
-      showToast(`Đã lưu "${item.word}" vào Kho từ vựng!`);
+
+      setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, content, tag } : p)));
+      showToast('✓ ' + t.common.save);
+    },
+    [currentUser, posts, showToast, t.common.save]
+  );
+
+  const handleDeletePost = useCallback(
+    async (postId) => {
+      if (!currentUser) return;
+      const target = posts.find((p) => p.id === postId);
+      if (!target) return;
+      const isOwner =
+        target.authorId === currentUser.id ||
+        (target.authorUsername && target.authorUsername === currentUser.username);
+      if (!isSuperOrDeputy(currentUser.systemRole) && !isOwner) return;
+
+      if (isFirebaseConfigured) {
+        try {
+          await deletePostFromFirestore(postId);
+          showToast('✓ ' + t.common.delete);
+        } catch (err) {
+          console.error('[Firestore] deletePost:', err);
+        }
+        return;
+      }
+
+      setPosts((prev) => prev.filter((p) => p.id !== postId));
+      showToast('✓ ' + t.common.delete);
+    },
+    [currentUser, posts, showToast, t.common.delete]
+  );
+
+  // Mỗi user CHỈ giữ 1 icon tương tác trên bài viết; chọn icon khác tự xóa icon cũ & thay bằng icon mới
+  const handleToggleReaction = useCallback(
+    async (postId, emojiId) => {
+      if (!currentUser) return;
+      const target = posts.find((p) => p.id === postId);
+      if (!target) return;
+
+      const userKeys = [currentUser.username || currentUser.id, currentUser.id];
+      const nextReactions = computeSingleUserReactionMap(target.reactions || {}, emojiId, userKeys);
+
+      // Cập nhật lạc quan (optimistic UI) để mượt tức thì trên iOS & Android
+      setPosts((prev) =>
+        prev.map((p) => (p.id === postId ? { ...p, reactions: nextReactions } : p))
+      );
+
+      if (isFirebaseConfigured) {
+        try {
+          await setSinglePostReactionInFirestore(postId, nextReactions);
+        } catch (err) {
+          console.error('[Firestore] setSinglePostReaction:', err);
+        }
+      }
+    },
+    [currentUser, posts]
+  );
+
+  const handleAddComment = useCallback(
+    async (postId, text) => {
+      if (!currentUser) return;
+      const targetPost = posts.find((p) => p.id === postId);
+      const newComment = {
+        id: 'c_' + Date.now(),
+        authorId: currentUser.id,
+        authorUsername: currentUser.username || '',
+        author: currentUser.name,
+        text
+      };
+
+      if (isFirebaseConfigured) {
+        try {
+          await addCommentToFirestore(postId, newComment);
+        } catch (err) {
+          console.error('[Firestore] addComment:', err);
+          return;
+        }
+      } else {
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId
+              ? { ...p, comments: [...(p.comments || []), newComment] }
+              : p
+          )
+        );
+      }
+
+      if (targetPost && targetPost.authorId && targetPost.authorId !== currentUser.id) {
+        pushNotification({
+          targetUserId: targetPost.authorId,
+          type: 'post_comment',
+          detail: `${currentUser.name}: "${text.slice(0, 60)}"`,
+          isAdminBroadcast: false,
+          relatedPostId: postId,
+          relatedCommentId: newComment.id
+        });
+      }
+    },
+    [currentUser, posts, pushNotification]
+  );
+
+  // --- VOCABULARY HANDLERS ---
+  const handleAddVocabTopic = useCallback(
+    ({ name, description, icon, colorKey }) => {
+      const id = 'topic_custom_' + Date.now();
+      setVocabTopics((prev) => [...prev, { id, name, description, icon, colorKey, isSystem: false }]);
+      showToast(`✓ ${name}`);
+      return id;
+    },
+    [showToast]
+  );
+
+  const handleDeleteVocabTopic = useCallback(
+    (topicId) => {
+      setVocabTopics((prev) => prev.filter((tp) => tp.id !== topicId || tp.isSystem));
+      setVocabList((prev) =>
+        prev.map((v) => (v.topicId === topicId ? { ...v, topicId: 'topic_daily' } : v))
+      );
+      showToast('✓');
+    },
+    [showToast]
+  );
+
+  const handleSaveVocab = useCallback(
+    (item) => {
+      if (vocabList.some((v) => v.word === item.word)) return;
+      const inferredTopic =
+        item.topicId ||
+        (item.level === '介護'
+          ? 'topic_kaigo'
+          : item.level === '福祉'
+            ? 'topic_shakai'
+            : item.level === 'N5' || item.level === 'N4'
+              ? 'topic_jlpt_basic'
+              : 'topic_jlpt_advanced');
+
+      setVocabList((prev) => [
+        { id: 'v_' + Date.now(), ...item, topicId: inferredTopic },
+        ...prev
+      ]);
+      showToast(`✓ ${item.word}`);
     },
     [vocabList, showToast]
   );
@@ -348,14 +1895,21 @@ export default function App() {
     setVocabList((prev) => prev.filter((item) => item.id !== vid));
   }, []);
 
-  // --- GIA SƯ NGỌC LÂM HANDLERS ---
-  const sendPromptToAi = useCallback(
-    async (promptText, forcedMode) => {
-      const cleanPrompt = promptText.trim();
-      if (!cleanPrompt || aiLoading) return;
-      const modeToUse = forcedMode || aiMode;
+  // --- GIA SƯ NGỌC LÂM (Trong tab Nhóm — dành cho Super Admin & Phó Super Admin) ---
+  const lookupWithDictionary = useCallback(
+    async (queryText, forcedMode) => {
+      const cleanQuery = queryText.trim();
+      if (!cleanQuery || aiLoading) return;
+      const modeToUse = forcedMode === 'grammar' ? 'grammar' : 'vocab';
 
-      setAiMessages((prev) => [...prev, { id: 'u_' + Date.now(), sender: 'user', text: cleanPrompt }]);
+      setAiMessages((prev) => [
+        ...prev,
+        {
+          id: 'u_' + Date.now(),
+          sender: 'user',
+          text: `[${modeToUse === 'grammar' ? t.ai.grammarMode : t.ai.vocabMode}] ${cleanQuery}`
+        }
+      ]);
       setAiInput('');
       setAiLoading(true);
 
@@ -363,95 +1917,87 @@ export default function App() {
         const res = await fetch('/api/ai-tutor', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: cleanPrompt,
-            mode: modeToUse,
-            userLevel: currentUser?.studyGoal || 'N3'
-          })
+          body: JSON.stringify({ prompt: cleanQuery, mode: modeToUse })
         });
         const data = await res.json();
         if (data.reply) {
-          setAiMessages((prev) => [...prev, { id: 'ai_' + Date.now(), sender: 'ai', text: data.reply }]);
+          setAiMessages((prev) => [
+            ...prev,
+            {
+              id: 'ai_' + Date.now(),
+              sender: 'ai',
+              text: data.reply,
+              vocabSuggestion: {
+                word: cleanQuery,
+                reading: '',
+                meaning: 'Gia sư Ngọc Lâm',
+                level: modeToUse === 'grammar' ? 'Ngữ pháp' : 'Từ vựng',
+                topicId: 'topic_jlpt_advanced',
+                example: ''
+              }
+            }
+          ]);
           setAiLoading(false);
           return;
         }
-      } catch {
-        // Fallback nội bộ
-      }
+      } catch {}
 
       setTimeout(() => {
-        let replyText = '';
-        let vocabSuggestion = null;
-
-        if (modeToUse === 'welfare_exam') {
-          replyText = `Gia sư Ngọc Lâm gợi ý phân tích bài luyện đề (Chế độ cục bộ — gắn GEMINI_API_KEY trên Vercel để giải thích chi tiết bằng AI):
-• Với đề JLPT / 介護福祉士 / 社会福祉士, hãy gạch chân chủ thể thực hiện (実施主体: 国・都道府県・市町村・社協) và cụm từ phủ định tuyệt đối như「すべて」「必ず」「〜のみ」.
-• Bạn có thể bấm "Dịch sang ngôn ngữ khác" ngay bên dưới câu hỏi để đối chiếu nhanh nghĩa tiếng Việt.`;
-          vocabSuggestion = {
-            word: '実施主体',
-            reading: 'じっししゅたい',
-            meaning: 'Chủ thể thực hiện chế độ phúc lợi',
-            level: '福祉',
-            example: '日常生活自立支援事業の実施主体は都道府県社会福祉協議会です。'
-          };
-        } else if (modeToUse === 'grammar') {
-          replyText = `Gia sư Ngọc Lâm phân tích ngữ pháp cho "${cleanPrompt}":
-• Gợi ý mẫu N3: 〜おかげで (nhờ có... kết quả tốt) vs 〜せいで (tại vì... kết quả xấu).
-• Ví dụ: 先生(せんせい)のおかげで、日本語(にほんご)が上手(じょうず)になりました。`;
-          vocabSuggestion = {
-            word: 'おかげで',
-            reading: 'おかげで',
-            meaning: 'Nhờ có (kết quả tích cực)',
-            level: 'N4/N3',
-            example: '皆さんのおかげで合格できました。'
-          };
-        } else if (modeToUse === 'jlpt') {
-          replyText = `Câu luyện nhanh JLPT cùng Gia sư Ngọc Lâm:
-問題：会議(かいぎ)の資料(しりょう)を（　　）おいてください。
-1. コピーして　2. コピーした　3. コピーする　4. コピーし
-👉 Đáp án: 1 (〜ておく: làm sẵn để chuẩn bị trước).`;
-        } else {
-          replyText = `いい質問(しつもん)ですね！
-Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}":
-「すみません、もう少(すこ)しゆっくり話(はな)していただけませんか。」
-(Xin lỗi, anh/chị có thể nói chậm hơn một chút giúp tôi được không ạ?)`;
-        }
-
+        const localHit = lookupLocalDictionary(cleanQuery, modeToUse);
         setAiMessages((prev) => [
           ...prev,
-          { id: 'ai_' + Date.now(), sender: 'ai', text: replyText, vocabSuggestion }
+          {
+            id: 'ai_' + Date.now(),
+            sender: 'ai',
+            text: localHit
+              ? localHit.text
+              : `"${cleanQuery}" — GEMINI_API_KEY not configured on Vercel.`,
+            vocabSuggestion: localHit?.vocabSuggestion || null
+          }
         ]);
         setAiLoading(false);
-      }, 450);
+      }, 300);
     },
-    [aiLoading, aiMode, currentUser]
+    [aiLoading, t.ai.grammarMode, t.ai.vocabMode]
   );
 
   const handleSendAi = useCallback(
     (e) => {
       e.preventDefault();
-      sendPromptToAi(aiInput);
+      lookupWithDictionary(aiInput, aiMode);
     },
-    [aiInput, sendPromptToAi]
+    [aiInput, aiMode, lookupWithDictionary]
   );
 
   const handleAskAiExplain = useCallback(
     (promptText) => {
-      setAiMode('welfare_exam');
-      setActiveTab('ai');
-      sendPromptToAi(promptText, 'welfare_exam');
+      setActiveTab('groups');
+      if (currentUser && isSuperOrDeputy(currentUser.systemRole)) {
+        lookupWithDictionary(promptText, 'vocab');
+      } else {
+        showToast(t.groups.comingSoonTitle);
+      }
     },
-    [sendPromptToAi]
+    [currentUser, lookupWithDictionary, showToast, t.groups.comingSoonTitle]
   );
 
-  // --- ADMIN & 4-TIER RBAC HANDLERS ---
+  // --- ADMIN & 4-TIER RBAC HANDLERS (SYNCED TO FIRESTORE) ---
   const handleCreateClass = useCallback(
     (newClass) => {
       if (!currentUser || !isAnyAdminRole(currentUser.systemRole)) return;
       setClasses((prev) => [newClass, ...prev]);
-      showToast(`Đã tạo lớp ${newClass.code}!`);
+      showToast(`✓ ${newClass.code}`);
     },
     [currentUser, showToast]
+  );
+
+  const handleDeleteClass = useCallback(
+    (classId) => {
+      if (!currentUser || !isAnyAdminRole(currentUser.systemRole)) return;
+      setClasses((prev) => prev.filter((c) => c.id !== classId));
+      showToast('✓ ' + t.common.delete);
+    },
+    [currentUser, showToast, t.common.delete]
   );
 
   const handleToggleClassMember = useCallback(
@@ -465,10 +2011,7 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
       ) {
         const targetClass = classes.find((c) => c.id === classId);
         const field = roleInClass === 'teacher' ? 'teacherIds' : 'studentIds';
-        if (targetClass && targetClass[field].includes(userId)) {
-          showToast('Admin không có quyền xóa Super Admin hoặc Phó Super Admin!');
-          return;
-        }
+        if (targetClass && targetClass[field].includes(userId)) return;
       }
 
       setClasses((prev) =>
@@ -476,97 +2019,269 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
           if (cls.id !== classId) return cls;
           const field = roleInClass === 'teacher' ? 'teacherIds' : 'studentIds';
           const exists = cls[field].includes(userId);
-          const updatedList = exists
-            ? cls[field].filter((id) => id !== userId)
-            : [...cls[field], userId];
-          return { ...cls, [field]: updatedList };
+          return {
+            ...cls,
+            [field]: exists ? cls[field].filter((id) => id !== userId) : [...cls[field], userId]
+          };
         })
       );
-      showToast('Đã cập nhật danh sách lớp học!');
+      showToast('✓');
     },
     [currentUser, users, classes, showToast]
   );
 
-  const handleUpdateSystemRole = useCallback(
-    (targetUid, nextRole) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) {
-        showToast('Chỉ Super Admin hoặc Phó Super Admin mới có quyền cấp/hạ bậc quyền!');
+  const handleAdminEditUser = useCallback(
+    async (targetUid, patch) => {
+      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      const target = users.find((u) => u.id === targetUid);
+      if (!target) return;
+      if (
+        currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
+        target.systemRole === SYSTEM_ROLES.SUPER_ADMIN
+      ) {
         return;
       }
+      const stamped = { ...patch, profileUpdatedAt: Date.now() };
+      const updatedUser = { ...target, ...stamped };
+      profileMapRef.current = {
+        ...profileMapRef.current,
+        [targetUid]: {
+          userId: targetUid,
+          username: updatedUser.username || '',
+          name: updatedUser.name || '',
+          gender: updatedUser.gender || 'Khác',
+          bio: updatedUser.bio || '',
+          studyGoal: updatedUser.studyGoal || '',
+          profileUpdatedAt: stamped.profileUpdatedAt
+        }
+      };
+      setUsers((prev) => prev.map((u) => (u.id === targetUid ? updatedUser : u)));
+      await persistProfilePermanently(updatedUser, stamped);
+      showToast(`✓ ${updatedUser.name}`);
+    },
+    [currentUser, users, showToast]
+  );
 
+  const handleUpdateSystemRole = useCallback(
+    (targetUid, nextRole) => {
+      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
       const target = users.find((u) => u.id === targetUid);
       if (!target) return;
 
       if (currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN) {
-        if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN || nextRole === SYSTEM_ROLES.SUPER_ADMIN) {
-          showToast('Phó Super Admin không có quyền thay đổi vai trò của Super Admin!');
-          return;
-        }
+        if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN || nextRole === SYSTEM_ROLES.SUPER_ADMIN) return;
       }
 
       const activeSuperCount = users.filter(
         (u) => u.systemRole === SYSTEM_ROLES.SUPER_ADMIN && u.accessStatus !== 'revoked'
       ).length;
-
       if (
         target.systemRole === SYSTEM_ROLES.SUPER_ADMIN &&
         nextRole !== SYSTEM_ROLES.SUPER_ADMIN &&
         activeSuperCount <= 1
       ) {
-        showToast('Không thể hạ bậc Super Admin duy nhất của hệ thống!');
         return;
       }
 
+      setUsers((prev) => prev.map((u) => (u.id === targetUid ? { ...u, systemRole: nextRole } : u)));
+      updateUserInFirestore(targetUid, { systemRole: nextRole }, { ...target, systemRole: nextRole });
+      showToast(`✓ ${target.name} → ${ROLE_META[nextRole]?.label}`);
+    },
+    [currentUser, users, showToast]
+  );
+
+  // --- DOCUMENT VAULT HANDLERS (KHO TÀI LIỆU KIỂU GOOGLE DRIVE) ---
+  const handleToggleVaultPermission = useCallback(
+    (targetUid) => {
+      if (!currentUser || !isAnyAdminRole(currentUser.systemRole)) {
+        showToast('Chỉ Super Admin, Phó Super Admin hoặc Admin mới có quyền cấp quyền Kho tài liệu!');
+        return;
+      }
+      const target = users.find((u) => u.id === targetUid);
+      if (!target) return;
+      const nextApproved = !target.docVaultApproved;
       setUsers((prev) =>
-        prev.map((u) => (u.id === targetUid ? { ...u, systemRole: nextRole } : u))
+        prev.map((u) => (u.id === targetUid ? { ...u, docVaultApproved: nextApproved } : u))
       );
-      showToast(`Đã cập nhật quyền của ${target.name} thành "${ROLE_META[nextRole]?.label}"!`);
+      updateUserInFirestore(targetUid, { docVaultApproved: nextApproved }, { ...target, docVaultApproved: nextApproved });
+      showToast(
+        nextApproved
+          ? `Đã cấp quyền tải lên / tải về Kho tài liệu cho ${target.name}!`
+          : `Đã thu hồi quyền tải lên / tải về Kho tài liệu của ${target.name}.`
+      );
+    },
+    [currentUser, users, showToast]
+  );
+
+  const handleCreateVaultFolder = useCallback(
+    async (folder) => {
+      if (!currentUser || !canUserTransferVaultFiles(currentUser)) {
+        showToast('Bạn chưa được cấp quyền tạo thư mục trong Kho tài liệu.');
+        return;
+      }
+      setVaultFolders((prev) => [...prev, folder]);
+      await saveVaultFolderToFirestore(folder);
+      showToast(`Đã tạo thư mục "${folder.name}"!`);
+    },
+    [currentUser, showToast]
+  );
+
+  const handleDeleteVaultFolder = useCallback(
+    async (folderId) => {
+      if (!currentUser || !isAnyAdminRole(currentUser.systemRole)) return;
+      setVaultFolders((prev) => prev.filter((f) => f.id !== folderId || f.isDefault));
+      await deleteVaultFolderFromFirestore(folderId);
+      showToast('Đã xóa thư mục.');
+    },
+    [currentUser, showToast]
+  );
+
+  const handleUploadVaultFile = useCallback(
+    async (fileDoc) => {
+      if (!currentUser || !canUserTransferVaultFiles(currentUser)) {
+        showToast('Bạn chưa được cấp quyền tải tài liệu lên Kho tài liệu.');
+        return false;
+      }
+      setVaultFiles((prev) => [fileDoc, ...prev]);
+      const ok = await saveVaultFileToFirestore(fileDoc);
+      showToast(ok ? `Đã tải "${fileDoc.name}" lên Kho tài liệu!` : `Đã lưu "${fileDoc.name}" trên thiết bị.`);
+      return ok;
+    },
+    [currentUser, showToast]
+  );
+
+  const handleDeleteVaultFile = useCallback(
+    async (fileId) => {
+      if (!currentUser) return;
+      const target = vaultFiles.find((f) => f.id === fileId);
+      if (!target) return;
+      if (!isAnyAdminRole(currentUser.systemRole) && target.uploaderId !== currentUser.id) return;
+      setVaultFiles((prev) => prev.filter((f) => f.id !== fileId));
+      await deleteVaultFileFromFirestore(fileId);
+      showToast('Đã xóa tài liệu khỏi Kho tài liệu.');
+    },
+    [currentUser, vaultFiles, showToast]
+  );
+
+  const handleRequestVaultAccess = useCallback(() => {
+    if (!currentUser) return;
+    const reqObj = { status: 'pending', requestedAt: Date.now() };
+    setUsers((prev) =>
+      prev.map((u) => (u.id === currentUser.id ? { ...u, vaultAccessRequest: reqObj } : u))
+    );
+    updateUserInFirestore(
+      currentUser.id,
+      { vaultAccessRequest: reqObj },
+      { ...currentUser, vaultAccessRequest: reqObj }
+    );
+    users
+      .filter((u) => isSuperOrDeputy(u.systemRole))
+      .forEach((adminUser) => {
+        pushNotification({
+          targetUserId: adminUser.id,
+          type: 'vault_request',
+          detail: `${currentUser.name} (@${currentUser.username}) đã gửi yêu cầu quyền truy cập đầy đủ Kho tài liệu.`,
+          isAdminBroadcast: false,
+          relatedUserId: currentUser.id
+        });
+      });
+    showToast('Đã gửi yêu cầu quyền truy cập đầy đủ tới Super Admin / Phó Super Admin!');
+  }, [currentUser, users, pushNotification, showToast]);
+
+  const handleRespondVaultRequest = useCallback(
+    (targetUid, approve) => {
+      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) {
+        showToast('Chỉ Super Admin hoặc Phó Super Admin mới có quyền duyệt yêu cầu này!');
+        return;
+      }
+      const target = users.find((u) => u.id === targetUid);
+      if (!target) return;
+      const nextReq = {
+        status: approve ? 'approved' : 'rejected',
+        reviewedAt: Date.now(),
+        reviewedBy: currentUser.name
+      };
+      const nextApproved = approve ? true : Boolean(target.docVaultApproved);
+      setUsers((prev) =>
+        prev.map((u) =>
+          u.id === targetUid
+            ? { ...u, docVaultApproved: nextApproved, vaultAccessRequest: nextReq }
+            : u
+        )
+      );
+      updateUserInFirestore(
+        targetUid,
+        { docVaultApproved: nextApproved, vaultAccessRequest: nextReq },
+        { ...target, docVaultApproved: nextApproved, vaultAccessRequest: nextReq }
+      );
+      pushNotification({
+        targetUserId: targetUid,
+        type: 'vault_request_result',
+        detail: approve
+          ? `Yêu cầu quyền truy cập đầy đủ Kho tài liệu của bạn đã được ${currentUser.name} phê duyệt!`
+          : `Yêu cầu quyền truy cập đầy đủ Kho tài liệu của bạn chưa được phê duyệt.`,
+        isAdminBroadcast: false
+      });
+      showToast(approve ? `Đã duyệt quyền truy cập đầy đủ cho ${target.name}!` : `Đã từ chối yêu cầu của ${target.name}.`);
+    },
+    [currentUser, users, pushNotification, showToast]
+  );
+
+  const handleToggleLessonAccess = useCallback(
+    (targetUid) => {
+      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      const target = users.find((u) => u.id === targetUid);
+      if (!target) return;
+      const nextApproved = !target.lessonAccessApproved;
+      setUsers((prev) =>
+        prev.map((u) => (u.id === targetUid ? { ...u, lessonAccessApproved: nextApproved } : u))
+      );
+      updateUserInFirestore(targetUid, { lessonAccessApproved: nextApproved }, { ...target, lessonAccessApproved: nextApproved });
+      showToast('✓');
     },
     [currentUser, users, showToast]
   );
 
   const handleToggleUserAccess = useCallback(
     (targetUid) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) {
-        showToast('Bạn không có quyền xóa hoặc khôi phục quyền truy cập tài khoản!');
-        return;
-      }
-
+      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
       const target = users.find((u) => u.id === targetUid);
-      if (!target) return;
-
-      if (target.id === currentUser.id) {
-        showToast('Không thể tự xóa quyền truy cập của chính mình!');
-        return;
-      }
-
+      if (!target || target.id === currentUser.id) return;
       if (
         currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
         target.systemRole === SYSTEM_ROLES.SUPER_ADMIN
       ) {
-        showToast('Phó Super Admin không thể xóa quyền của Super Admin khỏi hệ thống!');
         return;
       }
-
       const activeSuperCount = users.filter(
         (u) => u.systemRole === SYSTEM_ROLES.SUPER_ADMIN && u.accessStatus !== 'revoked'
       ).length;
-      if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN && activeSuperCount <= 1) {
-        showToast('Không thể xóa quyền truy cập của Super Admin duy nhất!');
-        return;
-      }
+      if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN && activeSuperCount <= 1) return;
 
       const nextStatus = target.accessStatus === 'revoked' ? 'active' : 'revoked';
-      setUsers((prev) =>
-        prev.map((u) => (u.id === targetUid ? { ...u, accessStatus: nextStatus } : u))
-      );
-      showToast(
-        nextStatus === 'revoked'
-          ? `Đã xóa quyền truy cập của tài khoản ${target.name}!`
-          : `Đã khôi phục quyền truy cập cho tài khoản ${target.name}!`
-      );
+      const patch = {
+        accessStatus: nextStatus,
+        isOnline: nextStatus === 'revoked' ? false : target.isOnline
+      };
+      setUsers((prev) => prev.map((u) => (u.id === targetUid ? { ...u, ...patch } : u)));
+      updateUserInFirestore(targetUid, patch, { ...target, ...patch });
+      showToast('✓');
     },
     [currentUser, users, showToast]
+  );
+
+  const handleSendSystemBroadcast = useCallback(
+    (messageText) => {
+      if (!currentUser || !isAnyAdminRole(currentUser.systemRole)) return;
+      pushNotification({
+        targetUserId: 'ALL',
+        type: 'admin_announcement',
+        detail: `[${ROLE_META[currentUser.systemRole]?.label} — ${currentUser.name}]: ${messageText}`,
+        isAdminBroadcast: true
+      });
+      showToast('✓');
+    },
+    [currentUser, pushNotification, showToast]
   );
 
   // --- REPORT HANDLERS ---
@@ -583,7 +2298,7 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         createdAt: new Date().toISOString()
       };
       setReports((prev) => [newReport, ...prev]);
-      showToast('Đã gửi phản hồi thành công! Cảm ơn bạn đã đóng góp cho cộng đồng.');
+      showToast('✓');
     },
     [currentUser, showToast]
   );
@@ -593,33 +2308,40 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
       setReports((prev) =>
         prev.map((r) => (r.id === reportId ? { ...r, status, adminNote } : r))
       );
-      showToast('Đã cập nhật trạng thái báo cáo!');
+      showToast('✓');
     },
     [showToast]
   );
 
-  const handleAddWelfareQuestion = useCallback(
-    (q) => {
-      setWelfareQuestions((prev) => [q, ...prev]);
-      showToast('Đã thêm câu hỏi mới vào kho luyện đề!');
-    },
-    [showToast]
-  );
+  const handleSaveExamScore = useCallback((setId, score, total) => {
+    setExamScores((prev) => {
+      const existing = prev[setId];
+      const best = existing ? Math.max(existing.best, score) : score;
+      return {
+        ...prev,
+        [setId]: { best, last: score, total, updatedAt: new Date().toISOString() }
+      };
+    });
+  }, []);
 
   const isAnyAdmin = !!currentUser && isAnyAdminRole(currentUser.systemRole);
+  const userCanSeeMaterials = canUserSeeMaterialsTab(currentUser);
 
-  // Thanh điều hướng chính (Giới thiệu Nhất Tâm & Menu đã nằm ở Menu thả xuống ngay dưới lá cờ)
+  // Tab điều hướng chính: đổi "Gia sư" -> "Nhóm" (groups)
   const navItems = useMemo(
     () => [
       { id: 'feed', label: t.tabs.feed, icon: Users },
       { id: 'classes', label: t.tabs.classes, icon: Video },
       { id: 'welfare', label: t.tabs.welfare, icon: GraduationCap },
-      { id: 'ai', label: t.tabs.ai, icon: Sparkles },
-      { id: 'vocab', label: t.tabs.vocab, icon: BookOpen },
-      { id: 'lessons', label: t.tabs.lessons, icon: Lock },
+      { id: 'groups', label: t.tabs.groups, icon: UsersRound, badge: pendingGroupInviteCount },
+      {
+        id: 'lessons',
+        label: userCanSeeMaterials ? t.tabs.lessons : t.tabs.vocabOnly,
+        icon: userCanSeeMaterials ? Lock : BookOpen
+      },
       ...(isAnyAdmin ? [{ id: 'admin', label: t.tabs.admin, icon: Shield }] : [])
     ],
-    [t, isAnyAdmin]
+    [t, isAnyAdmin, userCanSeeMaterials, pendingGroupInviteCount]
   );
 
   const myReports = useMemo(
@@ -631,6 +2353,7 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
   if (!currentUser) {
     return (
       <>
+        <PullToRefresh />
         <InAppBrowserBanner t={t} />
         <AppUpdateOverlay
           showPrompt={updater.showPrompt}
@@ -640,9 +2363,12 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
           onDecline={updater.handleDeclineUpdate}
         />
         <AuthModal
+          t={t}
+          lang={lang}
+          onChangeLang={setLang}
           users={users}
           onLoginUser={handleLoginUser}
-          onRegisterUser={handleRegisterUser}
+          onCreateAccount={handleCreateAccount}
           allowClose={false}
         />
       </>
@@ -650,11 +2376,11 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 md:pb-12">
-      {/* Banner nhắc mở bằng Safari / Chrome nếu vào từ Facebook / Zalo */}
+    <div className={`min-h-dvh pb-24 md:pb-12 transition-colors duration-300 ${activeTheme.bgClass}`}>
+      <PullToRefresh />
+      <SnowfallPresencePulse />
       <InAppBrowserBanner t={t} />
 
-      {/* Hộp thoại hỏi "Có / Không" cập nhật phiên bản mới + Màn hình đang cập nhật */}
       <AppUpdateOverlay
         showPrompt={updater.showPrompt}
         updating={updater.updating}
@@ -663,7 +2389,66 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         onDecline={updater.handleDeclineUpdate}
       />
 
-      {/* Toast thông báo */}
+      {/* Thông báo trực tiếp trên màn hình góc dưới cùng bên phải (Desktop & Điện thoại) cho cả Thông báo hệ thống và Tin nhắn */}
+      {liveAlerts.length > 0 && (
+        <div
+          aria-live="polite"
+          className="fixed right-16 sm:right-20 md:right-20 bottom-[calc(4.4rem+env(safe-area-inset-bottom,0px))] md:bottom-6 z-50 flex flex-col gap-2 w-[275px] sm:w-[320px] max-w-[calc(100vw-82px)] pointer-events-none"
+        >
+          {liveAlerts.map((alert) => {
+            const isChat = alert.kind === 'chat';
+            return (
+              <div
+                key={alert.id}
+                className={`nt-toast-in-br pointer-events-auto rounded-2xl shadow-2xl border p-3 flex items-start gap-2.5 transition ${
+                  isChat
+                    ? 'bg-emerald-700 text-white border-emerald-500'
+                    : alert.isAdminBroadcast
+                      ? 'bg-rose-700 text-white border-rose-500'
+                      : 'bg-slate-900 text-white border-slate-700'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismissLiveAlert(alert.id);
+                    if (isChat && alert.chatPeerId) {
+                      handleMarkChatRead(alert.chatPeerId);
+                      setDockChatPeerId(alert.chatPeerId);
+                      setDockPanel('chat');
+                    } else {
+                      if (alert.notificationId) {
+                        handleMarkOneNotificationRead(alert.notificationId);
+                      }
+                      setDockPanel('notifications');
+                    }
+                  }}
+                  className="flex items-start gap-2.5 text-left min-w-0 flex-1"
+                >
+                  <span className="text-base leading-none shrink-0 mt-0.5" aria-hidden="true">
+                    {isChat ? '💬' : '🌐'}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold text-xs leading-snug truncate">{alert.headline}</p>
+                    <p className="text-[11px] opacity-90 line-clamp-2 mt-0.5 leading-snug break-words">
+                      {alert.detail}
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dismissLiveAlert(alert.id)}
+                  aria-label={t.common.close}
+                  className="p-0.5 rounded-lg hover:bg-white/15 text-white/80 shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       {toastMsg && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 max-w-[92vw]">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -671,62 +2456,76 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         </div>
       )}
 
-      {/* Header: Thanh Menu nằm trực tiếp DƯỚI LÁ CỜ */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
-        <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-white p-0.5 border border-rose-100 shadow-xs shrink-0 flex items-center justify-center">
-              <img
-                src="/logo.png"
-                alt="Logo Nhật Ngữ Nhất Tâm"
-                className="w-full h-full object-contain rounded-lg"
-              />
+      {/* Header */}
+      <header className={`sticky top-0 z-30 pt-safe backdrop-blur border-b transition-colors duration-300 ${activeTheme.headerClass}`}>
+        <div className="max-w-5xl mx-auto px-2.5 sm:px-6 min-h-[64px] py-1 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={handleOpenAbout}
+            title={t.tabs.about}
+            className="flex items-center gap-2 min-w-0 text-left group rounded-xl py-0.5 pr-1 hover:opacity-90 active:scale-[0.98] transition"
+          >
+            <div className="flex flex-col items-center shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white p-0.5 border border-black/10 shadow-xs flex items-center justify-center group-hover:ring-2 group-hover:ring-rose-300 transition">
+                <img src="/logo.png" alt="Logo" className="w-full h-full object-contain rounded-lg" />
+              </div>
+              <span className="mt-0.5 inline-flex items-center gap-1 px-1.5 py-[1px] rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] sm:text-[10px] font-bold leading-tight whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>on: {onlineCount}</span>
+              </span>
             </div>
             <div className="min-w-0">
               <h1 className="font-bold text-slate-900 leading-tight">
-                <span className="block text-sm sm:text-base truncate">{t.appName}</span>
-                <span className="block text-[11px] sm:text-xs font-semibold text-rose-600 truncate">
+                <span className="block text-[13px] sm:text-base truncate">{t.appName}</span>
+                <span className={`block text-[11px] sm:text-xs font-semibold truncate ${activeTheme.subTitleClass}`}>
                   {t.appSubName}
                 </span>
               </h1>
             </div>
-          </div>
+          </button>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Nút Tải app */}
-            <button
-              type="button"
-              onClick={() => setShowInstallModal(true)}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition"
-              title={t.installBtn}
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">{t.installBtn}</span>
-            </button>
+          {/* 1 hàng ngang duy nhất góc phải trên cùng: Tải App | Lá cờ | Menu */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            {!isAppInstalled && (
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(true)}
+                className={`flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition whitespace-nowrap ${activeTheme.softBtnClass}`}
+                title={t.installBtn}
+              >
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.installBtn}</span>
+              </button>
+            )}
 
-            {/* Cột phải: Lá cờ ở trên, thanh Menu thả xuống nằm NGAY DƯỚI LÁ CỜ */}
-            <div className="flex flex-col items-stretch gap-1 w-[84px]">
-              <LanguageFlagSwitcher lang={lang} onChange={setLang} />
-              <HeaderMenuDropdown
-                t={t}
-                currentUser={currentUser}
-                hasUpdateAvailable={updater.hasUpdateAvailable}
-                checkingUpdate={updater.checking}
-                onOpenProfile={setProfileUser}
-                onOpenAbout={handleOpenAbout}
-                onNavigatePractice={handleNavigatePractice}
-                onOpenReport={setReportContext}
-                onCheckUpdate={() => updater.checkForUpdate({ manual: true })}
-                onOpenPolicy={() => setShowPolicyReadOnly(true)}
-                onOpenInstall={() => setShowInstallModal(true)}
-                onRequestLogout={() => setShowLogoutConfirm(true)}
-              />
-            </div>
+            <LanguageFlagSwitcher lang={lang} onChange={setLang} />
+
+            <HeaderMenuDropdown
+              t={t}
+              activeTheme={activeTheme}
+              currentUser={currentUser}
+              pendingFriendCount={pendingFriendCount}
+              unreadNotificationCount={unreadNotificationCount}
+              isAppInstalled={isAppInstalled}
+              hasUpdateAvailable={updater.hasUpdateAvailable}
+              checkingUpdate={updater.checking}
+              onOpenProfile={setProfileUser}
+              onOpenFriends={() => setFriendsModalState({ open: true, chatUserId: null })}
+              onOpenNotifications={() => setShowNotificationsModal(true)}
+              onOpenAbout={handleOpenAbout}
+              onNavigatePractice={handleNavigatePractice}
+              onOpenSettings={(sec) => setSettingsModalState({ open: true, section: sec || 'theme' })}
+              onOpenReport={setReportContext}
+              onCheckUpdate={() => updater.checkForUpdate({ manual: true })}
+              onOpenPolicy={() => setShowPolicyReadOnly(true)}
+              onOpenInstall={() => setShowInstallModal(true)}
+              onRequestLogout={() => setShowLogoutConfirm(true)}
+            />
           </div>
         </div>
 
         {/* Desktop Tab Bar */}
-        <div className="hidden md:block border-t border-slate-100 bg-slate-50/70">
+        <div className={`hidden md:block border-t transition-colors duration-300 ${activeTheme.tabBarClass}`}>
           <div className="max-w-5xl mx-auto px-6 flex items-center gap-1 overflow-x-auto">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -738,12 +2537,17 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap ${
                     active
-                      ? 'border-rose-600 text-rose-700 bg-white'
+                      ? activeTheme.activeTabDesktopClass
                       : 'border-transparent text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{item.label}</span>
+                  {item.badge > 0 && (
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-600 text-white">
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -751,40 +2555,60 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         </div>
       </header>
 
-      {/* Main Content (Code-split với Suspense) */}
+      {/* Main Content */}
       <main className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
-        <Suspense fallback={<TabLoadingFallback />}>
+        <Suspense fallback={<TabLoadingFallback label={t.common.loading} />}>
           {activeTab === 'about' && (
             <div className="space-y-3">
               <div className="max-w-3xl mx-auto">
                 <button
                   type="button"
                   onClick={() => setActiveTab(previousTab === 'about' ? 'feed' : previousTab)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-rose-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs transition"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-xs transition"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Quay lại</span>
+                  <span>{t.common.back}</span>
                 </button>
               </div>
-              <AboutTab
-                t={t}
-                onNavigateTab={setActiveTab}
-                onOpenReport={setReportContext}
-              />
+              <AboutTab t={t} activeTheme={activeTheme} onNavigateTab={setActiveTab} />
             </div>
+          )}
+
+          {activeTab === 'notifications' && (
+            <NotificationsTab
+              t={t}
+              activeTheme={activeTheme}
+              notifications={myVisibleNotifications}
+              highlightedId={highlightedNotificationId}
+              onMarkOneRead={handleMarkOneNotificationRead}
+              onMarkAllRead={handleMarkAllNotificationsRead}
+              onJumpToSource={handleJumpToNotificationSource}
+              onBack={() => setActiveTab(previousTab === 'notifications' ? 'feed' : previousTab)}
+            />
           )}
 
           {activeTab === 'feed' && (
             <FeedTab
               t={t}
+              activeTheme={activeTheme}
               posts={posts}
+              feedFocusTarget={feedFocusTarget}
+              postsLoading={postsLoading}
+              postsSyncError={postsSyncError}
               users={users}
               currentUser={currentUser}
+              pendingFriendCount={pendingFriendCount}
+              acceptedFriendIds={acceptedFriendIds}
               onAddPost={handleAddPost}
-              onToggleLike={handleToggleLike}
+              onDeletePost={handleDeletePost}
+              onToggleReaction={handleToggleReaction}
               onAddComment={handleAddComment}
+              onRecordViolation={handleRecordViolation}
+              onOpenFriendsModal={(uid) => setFriendsModalState({ open: true, chatUserId: uid })}
+              onOpenChatWithUser={(uid) => setFriendsModalState({ open: true, chatUserId: uid })}
+              onSendFriendRequest={handleSendFriendRequest}
               onViewProfile={setProfileUser}
-              onOpenReport={setReportContext}
+              showToast={showToast}
             />
           )}
 
@@ -804,17 +2628,30 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
               t={t}
               selectedTrack={welfareTrack}
               onSelectTrack={setWelfareTrack}
-              questions={welfareQuestions}
-              onAddQuestion={handleAddWelfareQuestion}
+              examScores={examScores}
+              onSaveScore={handleSaveExamScore}
               onAskAiExplain={handleAskAiExplain}
               onOpenReport={setReportContext}
-              showToast={showToast}
             />
           )}
 
-          {activeTab === 'ai' && (
-            <AiTutorTab
+          {activeTab === 'groups' && (
+            <GroupsTab
               t={t}
+              activeTheme={activeTheme}
+              currentUser={currentUser}
+              users={users}
+              acceptedFriendIds={acceptedFriendIds}
+              groups={groups}
+              onCreateGroup={handleCreateGroup}
+              onInviteFriendToGroup={handleInviteFriendToGroup}
+              onRespondGroupInvite={handleRespondGroupInvite}
+              onRequestJoinGroup={handleRequestJoinGroup}
+              onRespondJoinRequest={handleRespondJoinRequest}
+              onSendGroupMessage={handleSendGroupMessage}
+              onLeaveGroup={handleLeaveGroup}
+              onDeleteGroup={handleDeleteGroup}
+              onViewProfile={setProfileUser}
               aiMode={aiMode}
               setAiMode={setAiMode}
               aiInput={aiInput}
@@ -822,16 +2659,8 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
               aiLoading={aiLoading}
               aiMessages={aiMessages}
               onSendAi={handleSendAi}
+              onQuickLookup={lookupWithDictionary}
               onSaveVocab={handleSaveVocab}
-            />
-          )}
-
-          {activeTab === 'vocab' && (
-            <VocabTab
-              t={t}
-              vocabList={vocabList}
-              onAddVocab={handleSaveVocab}
-              onDeleteVocab={handleDeleteVocab}
             />
           )}
 
@@ -839,66 +2668,107 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
             <LessonsTab
               t={t}
               lessons={INITIAL_LESSONS}
-              classes={classes}
+              users={users}
+              vaultFolders={vaultFolders}
+              vaultFiles={vaultFiles}
+              vocabTopics={vocabTopics}
+              vocabList={vocabList}
               currentUser={currentUser}
-              onOpenReport={setReportContext}
+              onCreateVaultFolder={handleCreateVaultFolder}
+              onDeleteVaultFolder={handleDeleteVaultFolder}
+              onUploadVaultFile={handleUploadVaultFile}
+              onDeleteVaultFile={handleDeleteVaultFile}
+              onToggleVaultPermission={handleToggleVaultPermission}
+              onRequestVaultAccess={handleRequestVaultAccess}
+              onRespondVaultRequest={handleRespondVaultRequest}
+              onAddVocabTopic={handleAddVocabTopic}
+              onDeleteVocabTopic={handleDeleteVocabTopic}
+              onAddVocab={handleSaveVocab}
+              onDeleteVocab={handleDeleteVocab}
               showToast={showToast}
             />
           )}
 
           {activeTab === 'admin' && isAnyAdmin && (
             <AdminTab
+              activeTheme={activeTheme}
               currentUser={currentUser}
               users={users}
+              posts={posts}
               classes={classes}
               reports={reports}
+              violationLogs={violationLogs}
               onCreateClass={handleCreateClass}
+              onDeleteClass={handleDeleteClass}
               onToggleClassMember={handleToggleClassMember}
               onUpdateSystemRole={handleUpdateSystemRole}
+              onAdminEditUser={handleAdminEditUser}
+              onToggleLessonAccess={handleToggleLessonAccess}
+              onToggleVaultPermission={handleToggleVaultPermission}
               onToggleUserAccess={handleToggleUserAccess}
+              onDeletePost={handleDeletePost}
+              onDismissViolationLog={handleDismissViolationLog}
+              onSendSystemBroadcast={handleSendSystemBroadcast}
               onUpdateReportStatus={handleUpdateReportStatus}
               onViewProfile={setProfileUser}
             />
           )}
         </Suspense>
 
-        {/* Footer tối giản */}
-        <footer className="mt-10 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-          <div>
-            <span className="font-semibold text-slate-700">© 2026 Nhật Ngữ Nhất Tâm - Cộng đồng</span>
-            <span className="mx-1.5">•</span>
-            <span className="text-rose-600 font-medium">{APP_SLOGAN}</span>
+        {/* Footer 2 dòng: Bold trên, Màu đỏ dưới */}
+        <footer className={`mt-10 pt-5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 ${activeTheme.footerBorderClass}`}>
+          <div className="space-y-0.5">
+            <p className="font-bold text-slate-900 text-xs sm:text-sm">
+              ©︎{t.orgFullName}
+            </p>
+            <p className="text-red-600 font-semibold text-xs">
+              {t.slogan}
+            </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => setShowPolicyReadOnly(true)}
               className="inline-flex items-center gap-1 hover:text-rose-600 font-medium"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Chính sách & Quyền riêng tư (v{LATEST_POLICY_VERSION})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setReportContext({
-                  targetType: 'general',
-                  targetId: 'footer',
-                  targetLabel: 'Báo lỗi / Báo cáo vi phạm / Góp ý cải tiến app',
-                  defaultCategory: 'app_bug'
-                })
-              }
-              className="inline-flex items-center gap-1 hover:text-rose-600 font-medium"
-            >
-              <Flag className="w-3.5 h-3.5" />
-              <span>Báo lỗi & Phản hồi</span>
+              <span>{t.menu.policyTitle} (v{LATEST_POLICY_VERSION})</span>
             </button>
           </div>
         </footer>
       </main>
 
+      {/* Cụm nút nổi 🌐 Thông báo & 💬 Chat với giao diện bật thả bay lên (giống Menu thả xuống) */}
+      <FloatingActionDock
+        t={t}
+        activeTheme={activeTheme}
+        currentUser={currentUser}
+        users={users}
+        openPanel={dockPanel}
+        onChangeOpenPanel={setDockPanel}
+        notifications={friendOnlyNotifications}
+        unreadNotificationCount={unreadNotificationCount}
+        adminBroadcasts={adminBroadcastNotifications}
+        onMarkOneNotificationRead={handleMarkOneNotificationRead}
+        onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+        onJumpToNotificationSource={handleJumpToNotificationSource}
+        onOpenFullNotificationsPage={handleOpenFullNotifications}
+        friendRequests={friendRequests}
+        chatMessages={chatMessages}
+        unreadByPeer={unreadByPeer}
+        unreadChatCount={unreadChatCount}
+        activeChatPeerId={dockChatPeerId}
+        onSelectChatPeer={setDockChatPeerId}
+        onMarkChatRead={handleMarkChatRead}
+        onSendFriendRequest={handleSendFriendRequest}
+        onRespondFriendRequest={handleRespondFriendRequest}
+        onRemoveFriend={handleRemoveFriend}
+        onSendChatMessage={handleSendChatMessage}
+        onViewProfile={setProfileUser}
+      />
+
       {/* Bottom Navigation Mobile */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex items-center justify-around py-1.5 px-1 shadow-lg overflow-x-auto">
+      <nav className={`md:hidden fixed bottom-0 inset-x-0 z-30 pb-safe backdrop-blur border-t flex items-center justify-around py-1.5 px-1 shadow-lg overflow-x-auto transition-colors duration-300 ${activeTheme.bottomNavClass}`}>
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -907,18 +2777,21 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center py-1 px-1.5 rounded-xl min-w-[48px] transition ${
-                active ? 'text-rose-600 font-bold' : 'text-slate-500'
+              className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl min-w-[52px] transition ${
+                active ? activeTheme.activeTabMobileClass : 'text-slate-500'
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span className="text-[10px] mt-0.5 truncate max-w-[56px]">{item.label}</span>
+              <span className="text-[10px] mt-0.5 truncate max-w-[58px]">{item.label}</span>
+              {item.badge > 0 && (
+                <span className="absolute top-0.5 right-1 w-2 h-2 rounded-full bg-rose-600" />
+              )}
             </button>
           );
         })}
       </nav>
 
-      {/* GIAO DIỆN SAU KHI ĐĂNG NHẬP THÀNH CÔNG: CHỌN VAI TRÒ HỌC TẬP (BẮT BUỘC), GIỚI THIỆU BẢN THÂN & MỤC TIÊU */}
+      {/* HOÀN TẤT HỒ SƠ SAU KHI ĐĂNG NHẬP LẦN ĐẦU */}
       {needsProfileOnboarding && (
         <OnboardingProfileModal
           userName={currentUser.name}
@@ -927,9 +2800,10 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         />
       )}
 
-      {/* CỔNG BẮT BUỘC XÁC NHẬN CHÍNH SÁCH & QUYỀN RIÊNG TƯ */}
+      {/* CHÍNH SÁCH SỬ DỤNG & QUYỀN RIÊNG TƯ */}
       {needsPolicyConsent && (
         <PolicyConsentModal
+          t={t}
           mandatory
           userName={currentUser.name}
           onAccept={handleAcceptPolicy}
@@ -937,52 +2811,128 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         />
       )}
 
-      {/* Xem lại chính sách bất kỳ lúc nào */}
       {showPolicyReadOnly && !needsPolicyConsent && (
         <PolicyConsentModal
+          t={t}
           mandatory={false}
           userName={currentUser.name}
           onClose={() => setShowPolicyReadOnly(false)}
         />
       )}
 
-      {/* Màn hình xác nhận trước khi Đăng xuất */}
       {showLogoutConfirm && (
         <LogoutConfirmModal
+          t={t}
           userName={currentUser.name}
           onConfirm={handleConfirmLogout}
           onCancel={() => setShowLogoutConfirm(false)}
         />
       )}
 
-      {/* Modal Đổi / Tạo tài khoản */}
+      {showNotificationsModal && (
+        <NotificationsModal
+          t={t}
+          activeTheme={activeTheme}
+          notifications={myVisibleNotifications}
+          notificationsMuted={userPrefs.notificationsMuted}
+          onMarkAllRead={handleMarkAllNotificationsRead}
+          onOpenFullNotifications={handleOpenFullNotifications}
+          onOpenSettings={(sec) => setSettingsModalState({ open: true, section: sec || 'notifications' })}
+          onClose={() => setShowNotificationsModal(false)}
+        />
+      )}
+
+      {settingsModalState.open && (
+        <SettingsModal
+          t={t}
+          initialSection={settingsModalState.section}
+          activeTheme={activeTheme}
+          currentUser={currentUser}
+          themeId={userPrefs.themeId}
+          onSelectTheme={(nextThemeId) => {
+            setUserPrefs((prev) => ({ ...prev, themeId: nextThemeId }));
+            showToast('✓ ' + t.settings.applyThemeBtn);
+          }}
+          fontSizePx={userPrefs.fontSizePx}
+          onSelectFontSize={(px) => setUserPrefs((prev) => ({ ...prev, fontSizePx: px }))}
+          osScreenNotificationsEnabled={userPrefs.osScreenNotificationsEnabled !== false}
+          onToggleOsScreenNotifications={(nextEnabled) =>
+            setUserPrefs((prev) => ({
+              ...prev,
+              osScreenNotificationsEnabled: nextEnabled
+            }))
+          }
+          notificationsMuted={userPrefs.notificationsMuted}
+          onToggleNotificationsMuted={() =>
+            setUserPrefs((prev) => ({
+              ...prev,
+              notificationsMuted: !prev.notificationsMuted
+            }))
+          }
+          posts={posts}
+          onEditPost={handleEditPost}
+          onDeletePost={handleDeletePost}
+          isAppInstalled={isAppInstalled}
+          hasUpdateAvailable={updater.hasUpdateAvailable}
+          checkingUpdate={updater.checking}
+          onCheckUpdate={() => updater.checkForUpdate({ manual: true })}
+          onClose={() => setSettingsModalState({ open: false, section: 'theme' })}
+          showToast={showToast}
+        />
+      )}
+
+      {friendsModalState.open && (
+        <FriendsChatModal
+          currentUser={currentUser}
+          users={users}
+          friendRequests={friendRequests}
+          chatMessages={chatMessages}
+          unreadByPeer={unreadByPeer}
+          initialChatUserId={friendsModalState.chatUserId}
+          onMarkChatRead={handleMarkChatRead}
+          onSendFriendRequest={handleSendFriendRequest}
+          onRespondFriendRequest={handleRespondFriendRequest}
+          onRemoveFriend={handleRemoveFriend}
+          onSendMessage={handleSendChatMessage}
+          onViewProfile={setProfileUser}
+          onClose={() => setFriendsModalState({ open: false, chatUserId: null })}
+        />
+      )}
+
       {showAuthModal && (
         <AuthModal
+          t={t}
+          lang={lang}
+          onChangeLang={setLang}
           users={users}
           onLoginUser={handleLoginUser}
-          onRegisterUser={handleRegisterUser}
+          onCreateAccount={handleCreateAccount}
           onClose={() => setShowAuthModal(false)}
           allowClose
         />
       )}
 
-      {/* Modal Hồ sơ & Giới thiệu bản thân */}
       {profileUser && (
         <UserProfileModal
-          targetUser={profileUser}
+          targetUser={users.find((u) => u.id === profileUser.id) || profileUser}
           currentUser={currentUser}
           classes={classes}
+          friendRelation={getFriendRelationWith(profileUser.id)}
           onUpdateProfile={handleUpdateProfile}
+          onRecordViolation={handleRecordViolation}
+          onSendFriendRequest={handleSendFriendRequest}
+          onRespondFriendRequest={handleRespondFriendRequest}
+          onOpenChatWithUser={(uid) => setFriendsModalState({ open: true, chatUserId: uid })}
           onReportUser={(ctx) => setReportContext(ctx)}
           onOpenPolicy={() => {
             setProfileUser(null);
             setShowPolicyReadOnly(true);
           }}
           onClose={() => setProfileUser(null)}
+          showToast={showToast}
         />
       )}
 
-      {/* Modal Báo lỗi & Phản hồi vi phạm */}
       {reportContext && (
         <ReportModal
           context={reportContext}
@@ -992,14 +2942,22 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
         />
       )}
 
-      {/* Modal Hướng Dẫn Tải App PWA */}
-      {showInstallModal && (
+      <MobileInstallPromptModal
+        open={!isAppInstalled && showMobileInstallModal}
+        deferredPrompt={deferredInstallPrompt}
+        onClearDeferredPrompt={() => setDeferredInstallPrompt(null)}
+        onAppInstalled={() => setIsAppInstalled(true)}
+        onClose={() => setShowMobileInstallModal(false)}
+        t={t}
+      />
+
+      {!isAppInstalled && showInstallModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 pb-safe space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                 <Smartphone className="w-5 h-5 text-rose-600" />
-                <span>Tải App Lên Điện Thoại (PWA)</span>
+                <span>{t.installModal.title}</span>
               </h3>
               <button onClick={() => setShowInstallModal(false)} className="p-1 text-slate-400 hover:text-slate-700">
                 <X className="w-5 h-5" />
@@ -1007,26 +2965,25 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
             </div>
             <div className="space-y-3 text-xs text-slate-700">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <p className="font-bold text-slate-900">1. Trên iPhone / iPad (Safari):</p>
-                <p>• Mở link bằng <strong>Safari</strong> → bấm <strong>Chia sẻ (Share)</strong> → <strong>Thêm vào MH chính</strong>.</p>
+                <p className="font-bold text-slate-900">{t.installModal.iosTitle}</p>
+                <p>• {t.installModal.iosStep1}</p>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <p className="font-bold text-slate-900">2. Trên Android (Chrome):</p>
-                <p>• Mở link bằng <strong>Chrome</strong> → bấm dấu <strong>3 chấm dọc (⋮)</strong> → <strong>Tải / Cài đặt ứng dụng</strong>.</p>
+                <p className="font-bold text-slate-900">{t.installModal.androidTitle}</p>
+                <p>• {t.installModal.androidStep1}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setShowInstallModal(false)}
-              className="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold"
+              className={`w-full py-2.5 rounded-xl text-xs font-bold ${activeTheme.primaryBtnClass}`}
             >
-              Đã hiểu
+              {t.common.understood}
             </button>
           </div>
         </div>
       )}
 
-      {/* Modal Xác Nhận Nội Quy Trước Khi Vào Phòng Học */}
       {teamsModalClass && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
@@ -1038,15 +2995,15 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <h3 className="font-bold text-slate-900 text-base">{t.teamsRuleTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.teamsRuleDesc}</p>
+            <h3 className="font-bold text-slate-900 text-base">{t.classes.teamsRuleTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.classes.teamsRuleDesc}</p>
             <div className="flex gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setTeamsModalClass(null)}
                 className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
               >
-                Đóng
+                {t.common.close}
               </button>
               <a
                 href={teamsModalClass.teamsUrl}
@@ -1055,7 +3012,7 @@ Gia sư Ngọc Lâm gợi ý cách diễn đạt tự nhiên cho "${cleanPrompt}
                 onClick={() => setTeamsModalClass(null)}
                 className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
               >
-                <span>{t.confirmJoin}</span>
+                <span>{t.classes.confirmJoin}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
