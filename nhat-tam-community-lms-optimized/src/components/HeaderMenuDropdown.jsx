@@ -58,7 +58,7 @@ export function HeaderMenuDropdown({
     fn();
   };
 
-  const hasBadge = hasUpdateAvailable || pendingFriendCount > 0 || unreadNotificationCount > 0;
+  const hasBadge = hasUpdateAvailable || unreadNotificationCount > 0;
 
   return (
     <div ref={menuRef} className="relative">

@@ -8,7 +8,7 @@ import {
 import { TRANSLATIONS } from './lib/i18n';
 import {
   LATEST_POLICY_VERSION, ROLE_META, SYSTEM_ROLES,
-  canUserPinPosts, canUserSeeMaterialsTab, canUserTransferVaultFiles, isAnyAdminRole, isSuperOrDeputy, normalizeRole
+  PRIMARY_SUPER_ADMIN_USERNAME, canUserPinPosts, canUserSeeMaterialsTab, canUserTransferVaultFiles, getEffectiveSystemRole, isAnyAdminRole, isPrimarySuperAdmin, isSuperOrDeputy, normalizeRole
 } from './lib/constants';
 import { DEFAULT_THEME_ID, applyThemeMetaColor, getThemeById } from './lib/themes';
 import {
@@ -150,6 +150,9 @@ function hydrateUsers(rawUsers, avatarMap = {}, profileMap = {}) {
     );
     const resolvedProf = resolveBestProfile(u, profileMap);
 
+    const isPrimaryDefaultSuper =
+      String(u.username || '').trim().toLowerCase() === PRIMARY_SUPER_ADMIN_USERNAME;
+
     byId.set(u.id, {
       ...u,
       name: resolvedProf.name,
@@ -160,8 +163,8 @@ function hydrateUsers(rawUsers, avatarMap = {}, profileMap = {}) {
       fallbackPlainB64: resolvedProf.fallbackPlainB64 ?? u.fallbackPlainB64,
       passwordUpdatedAt: resolvedProf.passwordUpdatedAt || 0,
       profileUpdatedAt: resolvedProf.profileUpdatedAt,
-      systemRole: normalizeRole(u.systemRole),
-      accessStatus: u.accessStatus || 'active',
+      systemRole: isPrimaryDefaultSuper ? SYSTEM_ROLES.SUPER_ADMIN : normalizeRole(u.systemRole),
+      accessStatus: isPrimaryDefaultSuper ? 'active' : (u.accessStatus || 'active'),
       avatarUrl: resolvedAvatar,
       avatarUpdatedAt: resolvedAvatarTs,
       lessonAccessApproved: Boolean(u.lessonAccessApproved),
@@ -178,7 +181,9 @@ function hydrateUsers(rawUsers, avatarMap = {}, profileMap = {}) {
     normalized.map((u) => (u.username || '').toLowerCase()).filter(Boolean)
   );
   const deletedUsernames = new Set(
-    (loadLocalState('nt_deleted_users_v1', []) || []).map((u) => String(u || '').toLowerCase())
+    (loadLocalState('nt_deleted_users_v1', []) || [])
+      .map((u) => String(u || '').toLowerCase())
+      .filter((uname) => uname !== PRIMARY_SUPER_ADMIN_USERNAME)
   );
   const missingDefaults = INITIAL_USERS
     .filter(
@@ -1338,7 +1343,7 @@ export default function App() {
   }, [currentUserId, applyDeferredUpdateOnSessionEnd, showToast, t.menu.logoutBtn]);
 
   const handleConfirmDeleteOwnAccount = useCallback(async () => {
-    if (!currentUser) return;
+    if (!currentUser || isPrimarySuperAdmin(currentUser)) return;
     const leavingUid = currentUser.id;
     const leavingUsername = (currentUser.username || '').toLowerCase();
     const leavingName = currentUser.name;
@@ -2170,12 +2175,15 @@ export default function App() {
 
   const handleAdminEditUser = useCallback(
     async (targetUid, patch) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      if (!currentUser) return;
+      const effectiveRole = getEffectiveSystemRole(currentUser);
+      if (!isSuperOrDeputy(effectiveRole)) return;
       const target = users.find((u) => u.id === targetUid);
       if (!target) return;
+      if (isPrimarySuperAdmin(target) && !isPrimarySuperAdmin(currentUser)) return;
       if (
-        currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
-        target.systemRole === SYSTEM_ROLES.SUPER_ADMIN
+        effectiveRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
+        isSuperOrDeputy(target.systemRole)
       ) {
         return;
       }
@@ -2202,12 +2210,17 @@ export default function App() {
 
   const handleUpdateSystemRole = useCallback(
     (targetUid, nextRole) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      if (!currentUser) return;
+      const effectiveRole = getEffectiveSystemRole(currentUser);
+      if (!isSuperOrDeputy(effectiveRole)) return;
       const target = users.find((u) => u.id === targetUid);
       if (!target) return;
+      if (isPrimarySuperAdmin(target)) return;
 
-      if (currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN) {
-        if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN || nextRole === SYSTEM_ROLES.SUPER_ADMIN) return;
+      // Phó Super Admin (và Super Admin được thăng chức từ Phó Super Admin) không thể thay đổi quyền của nhau
+      // và không thể nâng tài khoản khác lên Super Admin
+      if (effectiveRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN) {
+        if (isSuperOrDeputy(target.systemRole) || nextRole === SYSTEM_ROLES.SUPER_ADMIN) return;
       }
 
       const activeSuperCount = users.filter(
@@ -2436,12 +2449,14 @@ export default function App() {
 
   const handleToggleUserAccess = useCallback(
     (targetUid) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      if (!currentUser) return;
+      const effectiveRole = getEffectiveSystemRole(currentUser);
+      if (!isSuperOrDeputy(effectiveRole)) return;
       const target = users.find((u) => u.id === targetUid);
-      if (!target || target.id === currentUser.id) return;
+      if (!target || target.id === currentUser.id || isPrimarySuperAdmin(target)) return;
       if (
-        currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
-        target.systemRole === SYSTEM_ROLES.SUPER_ADMIN
+        effectiveRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
+        isSuperOrDeputy(target.systemRole)
       ) {
         return;
       }
@@ -2465,12 +2480,15 @@ export default function App() {
   // Đặt lại mật khẩu cho user (♻️) — Chỉ Super Admin & Phó Super Admin
   const handleAdminResetPassword = useCallback(
     async (targetUid, newPlainPassword) => {
-      if (!currentUser || !isSuperOrDeputy(currentUser.systemRole)) return;
+      if (!currentUser) return;
+      const effectiveRole = getEffectiveSystemRole(currentUser);
+      if (!isSuperOrDeputy(effectiveRole)) return;
       const target = users.find((u) => u.id === targetUid);
       if (!target || target.id === currentUser.id) return;
+      if (isPrimarySuperAdmin(target) && !isPrimarySuperAdmin(currentUser)) return;
       if (
-        currentUser.systemRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
-        target.systemRole === SYSTEM_ROLES.SUPER_ADMIN
+        effectiveRole === SYSTEM_ROLES.DEPUTY_SUPER_ADMIN &&
+        isSuperOrDeputy(target.systemRole)
       ) {
         return;
       }
@@ -2494,17 +2512,16 @@ export default function App() {
     [currentUser, users, showToast]
   );
 
-  // Xóa tài khoản user khỏi hệ thống (🗑️) — Chỉ Super Admin & Phó Admin
+  // Xóa tài khoản user khỏi hệ thống (🗑️) — Chỉ Super Admin chính & Phó Admin
   const handleAdminDeleteUser = useCallback(
     async (targetUid) => {
       if (!currentUser) return;
-      const isSuper = currentUser.systemRole === SYSTEM_ROLES.SUPER_ADMIN;
-      const isDeputyAdminRole = currentUser.systemRole === SYSTEM_ROLES.DEPUTY_ADMIN;
-      if (!isSuper && !isDeputyAdminRole) return;
+      const isTrueSuper = isPrimarySuperAdmin(currentUser);
+      const isDeputyAdminRole = getEffectiveSystemRole(currentUser) === SYSTEM_ROLES.DEPUTY_ADMIN;
+      if (!isTrueSuper && !isDeputyAdminRole) return;
 
       const target = users.find((u) => u.id === targetUid);
-      if (!target || target.id === currentUser.id) return;
-      if (target.systemRole === SYSTEM_ROLES.SUPER_ADMIN) return;
+      if (!target || target.id === currentUser.id || isPrimarySuperAdmin(target)) return;
       if (isDeputyAdminRole && target.systemRole !== SYSTEM_ROLES.NORMAL_USER) return;
 
       const targetUsername = (target.username || '').toLowerCase();
