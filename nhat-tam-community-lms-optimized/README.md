@@ -1,11 +1,14 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.15`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.16`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Cập nhật trong phiên bản `Ver.sw01.15`
-1. **Tối ưu hiển thị thông báo lời mời kết bạn trên mục `💬`:**
-   - Khi có lời mời kết bạn mới, số lượng lời mời hiển thị trực tiếp ngay trên biểu tượng **`💬`** và mở thẳng tab **Lời mời** khi nhấn vào.
-   - Loại bỏ chấm báo dư thừa trên nút **Menu** khi có lời mời kết bạn.
-2. **Bảo toàn quy tắc phân quyền giữa các cấp quản trị:**
-   - Các **Phó Super Admin** không thể tự xóa hoặc thay đổi quyền hạn của nhau.
-   - Các tài khoản được thăng cấp lên vai trò **Super Admin** hiển thị đồng bộ danh hiệu và màu sắc **Super Admin** trên giao diện trong khi giữ nguyên phạm vi quyền hạn của **Phó Super Admin**.
+## Cập nhật trong phiên bản `Ver.sw01.16`
+1. **Biểu tượng `🍀` cho mục `Giới thiệu Nhất Tâm` trong `Menu`:**
+   - Thay thế ô vuông màu trước dòng **`Giới thiệu Nhất Tâm`** bằng biểu tượng **`🍀`** trực quan.
+2. **Thêm mục `Giới thiệu với bạn bè` ngay phía dưới `Cập nhật phiên bản mới` trong `Menu`:**
+   - Mở hộp thoại chứa đường dẫn ứng dụng (**`https://nhattam.congdong.org`**) cùng nút **`Copy link`** giúp thành viên dễ dàng chia sẻ Cộng đồng Nhất Tâm đến bạn bè chưa tạo tài khoản.
+3. **Tối ưu khoảng cách nút `Đã hiểu` & bố cục `Xoá tài khoản` trong `Menu`:**
+   - Nâng nút **`Đã hiểu`** trong hộp thoại **`Xem hướng dẫn Tải app`** lên cao hơn so với cạnh đáy khung để dễ nhìn thấy và dễ bấm trên điện thoại.
+   - Bỏ đóng khung ở nút **`Xoá tài khoản`**, đổi chữ sang màu đen (`text-slate-900`), căn thẳng hàng dọc với các mục phía trên và tăng khoảng cách phía trên nút **`Đăng xuất`**.
+4. **Đổi `"Chủ đề"` thành `"Giao diện hệ thống"` & xác nhận trước khi áp dụng:**
+   - Đổi tên mục **`Chủ đề`** trong **Cài đặt** thành **`Giao diện hệ thống`**, xóa 2 dòng mô tả thừa phía trên danh sách thẻ giao diện và hiển thị hộp thoại xác nhận khi nhấn **`Áp dụng chủ đề`**.

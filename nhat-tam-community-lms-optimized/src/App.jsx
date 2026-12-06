@@ -109,6 +109,7 @@ import { InAppBrowserBanner } from './components/InAppBrowserBanner';
 import { LanguageFlagSwitcher } from './components/LanguageFlagSwitcher';
 import { LogoutConfirmModal } from './components/LogoutConfirmModal';
 import { DeleteAccountConfirmModal } from './components/DeleteAccountConfirmModal';
+import { ShareAppModal } from './components/ShareAppModal';
 import { NotificationsModal } from './components/NotificationsModal';
 import { OnboardingProfileModal } from './components/OnboardingProfileModal';
 import { PolicyConsentModal } from './components/PolicyConsentModal';
@@ -331,6 +332,7 @@ export default function App() {
   const [showPolicyReadOnly, setShowPolicyReadOnly] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
+  const [showShareAppModal, setShowShareAppModal] = useState(false);
   const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [settingsModalState, setSettingsModalState] = useState({ open: false, section: 'theme' });
   const [friendsModalState, setFriendsModalState] = useState({ open: false, chatUserId: null });
@@ -2869,6 +2871,7 @@ export default function App() {
               onCheckUpdate={() => updater.checkForUpdate({ manual: true })}
               onOpenPolicy={() => setShowPolicyReadOnly(true)}
               onOpenInstall={() => setShowInstallModal(true)}
+              onOpenShareApp={() => setShowShareAppModal(true)}
               onRequestDeleteAccount={() => setShowDeleteAccountConfirm(true)}
               onRequestLogout={() => setShowLogoutConfirm(true)}
             />
@@ -3345,9 +3348,17 @@ export default function App() {
         t={t}
       />
 
+      <ShareAppModal
+        open={showShareAppModal}
+        onClose={() => setShowShareAppModal(false)}
+        activeTheme={activeTheme}
+        t={t}
+        showToast={showToast}
+      />
+
       {!isAppInstalled && showInstallModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
-          <div className="bg-white rounded-2xl max-w-md w-full p-5 pb-safe space-y-4 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 pb-8 sm:p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 pb-8 sm:pb-7 space-y-4 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                 <Smartphone className="w-5 h-5 text-rose-600" />
@@ -3377,13 +3388,15 @@ export default function App() {
               <span>{t.installModal.watchVideoBtn}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setShowInstallModal(false)}
-              className={`w-full py-2.5 rounded-xl text-xs font-bold ${activeTheme.primaryBtnClass}`}
-            >
-              {t.common.understood}
-            </button>
+            <div className="pt-1 pb-2">
+              <button
+                type="button"
+                onClick={() => setShowInstallModal(false)}
+                className={`w-full py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-sm transition ${activeTheme.primaryBtnClass}`}
+              >
+                {t.common.understood}
+              </button>
+            </div>
           </div>
         </div>
       )}
