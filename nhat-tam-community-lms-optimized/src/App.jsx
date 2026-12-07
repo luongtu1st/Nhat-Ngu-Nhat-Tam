@@ -122,6 +122,7 @@ import { PullToRefresh } from './components/PullToRefresh';
 import { ReportModal } from './components/ReportModal';
 import { SettingsModal } from './components/SettingsModal';
 import { SnowfallPresencePulse } from './components/SnowfallPresencePulse';
+import { UiDomTranslator } from './lib/uiTranslator';
 import { UserProfileModal } from './components/UserProfileModal';
 
 // Code-splitting (React.lazy) tối ưu tốc độ tải ban đầu & hiệu suất trên iOS / Android
@@ -174,6 +175,8 @@ function hydrateUsers(rawUsers, avatarMap = {}, profileMap = {}) {
       avatarUrl: resolvedAvatar,
       avatarUpdatedAt: resolvedAvatarTs,
       classroomAccessApproved: Boolean(u.classroomAccessApproved),
+      approvedClassroomId: u.approvedClassroomId || '',
+      approvedClassroomName: u.approvedClassroomName || '',
       classroomAccessRequest: u.classroomAccessRequest || null,
       lessonAccessApproved: Boolean(u.lessonAccessApproved),
       docVaultApproved: Boolean(u.docVaultApproved),
@@ -801,7 +804,7 @@ export default function App() {
       const mergedList = Array.from(byId.values()).sort((a, b) =>
         String(b.id || '').localeCompare(String(a.id || ''))
       );
-      if (mergedList.length > 0) {
+      if (mergedList.length > 0 || cloudClasses.length > 0) {
         setClasses(mergedList);
       }
     });
@@ -2210,56 +2213,118 @@ export default function App() {
     [currentUser, showToast, t.common.delete]
   );
 
-  // Giáo viên thiện nguyện xin "Cấp quyền vào phòng học" từ Phó Super Admin và Super Admin
-  const handleRequestClassroomAccess = useCallback(() => {
-    if (!currentUser || currentUser.memberType !== 'teacher') return;
-    const reqObj = { status: 'pending', requestedAt: Date.now() };
-    setUsers((prev) =>
-      prev.map((u) => (u.id === currentUser.id ? { ...u, classroomAccessRequest: reqObj } : u))
-    );
-    updateUserInFirestore(
-      currentUser.id,
-      { classroomAccessRequest: reqObj },
-      { ...currentUser, classroomAccessRequest: reqObj }
-    );
-    users
-      .filter((u) => isSuperOrDeputy(u.systemRole))
-      .forEach((adminUser) => {
-        pushNotification({
-          targetUserId: adminUser.id,
-          type: 'classroom_access_request',
-          detail: `${currentUser.name} (@${currentUser.username}) đã gửi yêu cầu xin cấp quyền vào phòng học.`,
-          isAdminBroadcast: false,
-          relatedUserId: currentUser.id
-        });
-      });
-    showToast('✓ Đã gửi yêu cầu xin cấp quyền vào phòng học tới Phó Super Admin / Super Admin!');
-  }, [currentUser, users, pushNotification, showToast]);
+  // Giáo viên thiện nguyện xin "Cấp quyền vào phòng học" (tối đa 1 lớp trên toàn hệ thống)
+  const handleRequestClassroomAccess = useCallback(
+    async (targetClass = null, previousClass = null) => {
+      if (!currentUser || currentUser.memberType !== 'teacher') return;
 
-  // Chỉ Phó Super Admin và Super Admin có quyền "Cấp quyền vào phòng học" cho Giáo viên thiện nguyện
+      // Nếu trước đó giáo viên đã được cấp quyền / ở trong một lớp cũ -> xoá khỏi lớp cũ trước
+      if (previousClass && previousClass.id) {
+        const updatedClasses = classes.map((c) => {
+          if (c.id !== previousClass.id) return c;
+          const nextTeachers = (c.teacherIds || []).filter((id) => id !== currentUser.id);
+          return { ...c, teacherIds: nextTeachers };
+        });
+        setClasses(updatedClasses);
+        const changedOld = updatedClasses.find((c) => c.id === previousClass.id);
+        if (changedOld) {
+          await saveClassToFirestore(changedOld);
+        }
+      }
+
+      const reqObj = {
+        status: 'pending',
+        classId: targetClass?.id || '',
+        classCode: targetClass?.code || '',
+        classTitle: targetClass?.title || '',
+        requestedAt: Date.now()
+      };
+
+      const userPatch = {
+        classroomAccessApproved: false,
+        approvedClassroomId: '',
+        approvedClassroomName: '',
+        classroomAccessRequest: reqObj
+      };
+
+      setUsers((prev) =>
+        prev.map((u) => (u.id === currentUser.id ? { ...u, ...userPatch } : u))
+      );
+      await updateUserInFirestore(currentUser.id, userPatch, { ...currentUser, ...userPatch });
+
+      const classLabel = targetClass ? ` (${targetClass.code} - ${targetClass.title})` : '';
+      users
+        .filter((u) => isSuperOrDeputy(u.systemRole))
+        .forEach((adminUser) => {
+          pushNotification({
+            targetUserId: adminUser.id,
+            type: 'classroom_access_request',
+            detail: `${currentUser.name} (@${currentUser.username}) đã gửi yêu cầu xin cấp quyền vào phòng học${classLabel}.`,
+            isAdminBroadcast: false,
+            relatedUserId: currentUser.id
+          });
+        });
+      showToast('✓ Đã gửi yêu cầu chờ Admin duyệt');
+    },
+    [currentUser, classes, users, pushNotification, showToast]
+  );
+
+  // Chỉ Phó Super Admin và Super Admin có quyền "Cấp quyền vào phòng học" cho Giáo viên thiện nguyện (tối đa 1 lớp)
   const handleToggleClassroomAccess = useCallback(
-    (targetUid) => {
+    async (targetUid) => {
       if (!currentUser) return;
       const effectiveRole = getEffectiveSystemRole(currentUser);
       if (!isSuperOrDeputy(effectiveRole)) return;
       const target = users.find((u) => u.id === targetUid);
       if (!target) return;
+
       const nextApproved = !target.classroomAccessApproved;
+      const requestedClassId = target.classroomAccessRequest?.classId || target.approvedClassroomId || '';
+      const targetClassObj = requestedClassId ? classes.find((c) => c.id === requestedClassId) : null;
+
       const nextReq = nextApproved
-        ? { status: 'approved', reviewedAt: Date.now(), reviewedBy: currentUser.name }
+        ? {
+            status: 'approved',
+            classId: targetClassObj?.id || requestedClassId,
+            classCode: targetClassObj?.code || target.classroomAccessRequest?.classCode || '',
+            classTitle: targetClassObj?.title || target.classroomAccessRequest?.classTitle || '',
+            reviewedAt: Date.now(),
+            reviewedBy: currentUser.name
+          }
         : null;
+
+      const userPatch = {
+        classroomAccessApproved: nextApproved,
+        approvedClassroomId: nextApproved ? (targetClassObj?.id || requestedClassId) : '',
+        approvedClassroomName: nextApproved
+          ? (targetClassObj ? `${targetClassObj.code} - ${targetClassObj.title}` : (target.classroomAccessRequest?.classTitle || ''))
+          : '',
+        classroomAccessRequest: nextReq
+      };
+
       setUsers((prev) =>
-        prev.map((u) =>
-          u.id === targetUid
-            ? { ...u, classroomAccessApproved: nextApproved, classroomAccessRequest: nextReq }
-            : u
-        )
+        prev.map((u) => (u.id === targetUid ? { ...u, ...userPatch } : u))
       );
-      updateUserInFirestore(
-        targetUid,
-        { classroomAccessApproved: nextApproved, classroomAccessRequest: nextReq },
-        { ...target, classroomAccessApproved: nextApproved, classroomAccessRequest: nextReq }
-      );
+      await updateUserInFirestore(targetUid, userPatch, { ...target, ...userPatch });
+
+      // Đồng bộ danh sách giáo viên của lớp học (đảm bảo giáo viên chỉ thuộc duy nhất 1 lớp được duyệt)
+      if (targetClassObj) {
+        const syncedClasses = classes.map((c) => {
+          const filteredTeachers = (c.teacherIds || []).filter((id) => id !== targetUid);
+          if (nextApproved && c.id === targetClassObj.id) {
+            return { ...c, teacherIds: [...filteredTeachers, targetUid] };
+          }
+          if (!nextApproved && c.id === targetClassObj.id) {
+            return { ...c, teacherIds: filteredTeachers };
+          }
+          return { ...c, teacherIds: filteredTeachers };
+        });
+        setClasses(syncedClasses);
+        await Promise.allSettled(
+          syncedClasses.map((c) => saveClassToFirestore(c))
+        );
+      }
+
       if (nextApproved) {
         pushNotification({
           targetUserId: targetUid,
@@ -2274,7 +2339,7 @@ export default function App() {
           : `Đã thu hồi quyền vào phòng học của ${target.name}.`
       );
     },
-    [currentUser, users, pushNotification, showToast]
+    [currentUser, users, classes, pushNotification, showToast]
   );
 
   const handleToggleClassMember = useCallback(
@@ -2851,6 +2916,7 @@ export default function App() {
   if (!currentUser) {
     return (
       <>
+        <UiDomTranslator lang={lang} />
         <PullToRefresh />
         <InAppBrowserBanner t={t} />
         <AppUpdateOverlay
