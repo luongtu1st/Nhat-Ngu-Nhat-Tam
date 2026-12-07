@@ -1292,15 +1292,17 @@ export default function App() {
         /yêu cầu xin cấp quyền vào phòng học|quyền vào phòng học/i.test(String(noti.detail || ''))
       ) {
         let matchedClass = null;
+        const safeClasses = Array.isArray(classes) ? classes : [];
+        const safeUsers = Array.isArray(users) ? users : [];
         if (noti.relatedClassId) {
-          matchedClass = classes.find((c) => c.id === noti.relatedClassId) || null;
+          matchedClass = safeClasses.find((c) => c && c.id === noti.relatedClassId) || null;
         }
         if (!matchedClass && noti.detail) {
           const parenMatch = String(noti.detail).match(/phòng học\s*\((.+)\)\s*\.?\s*$/i);
           const rawLabel = (parenMatch ? parenMatch[1] : '').trim().normalize('NFC').toLowerCase();
           if (rawLabel) {
             matchedClass =
-              classes.find((c) => {
+              safeClasses.find((c) => {
                 const code = String(c.code || '').trim().normalize('NFC').toLowerCase();
                 const title = String(c.title || '').trim().normalize('NFC').toLowerCase();
                 const combined = `${code} - ${title}`.trim();
@@ -1314,11 +1316,11 @@ export default function App() {
           }
         }
         if (!matchedClass && noti.relatedUserId) {
-          const reqUser = users.find((u) => u.id === noti.relatedUserId);
+          const reqUser = safeUsers.find((u) => u && u.id === noti.relatedUserId);
           const fallbackClassId =
             reqUser?.classroomAccessRequest?.classId || reqUser?.approvedClassroomId || '';
           if (fallbackClassId) {
-            matchedClass = classes.find((c) => c.id === fallbackClassId) || null;
+            matchedClass = safeClasses.find((c) => c && c.id === fallbackClassId) || null;
           }
         }
 

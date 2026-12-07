@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   X, CheckCheck, Shield, Users, FileText, ExternalLink,
-  MessageSquare, UserPlus, Check, ArrowLeft, Smile, Send, Maximize2
+  MessageSquare, UserPlus, Check, ArrowLeft, Smile, Send, Maximize2, Video
 } from 'lucide-react';
 import { YELLOW_SMILEY_ICONS } from '../lib/constants';
 import { isUserOnlineNow } from '../lib/realtimeSyncService';

@@ -1,10 +1,11 @@
 // =============================================================================
-// Phân tách môi trường chạy ứng dụng:
-// - Môi trường Test / Preview (*.vercel.app, localhost, 127.0.0.1, VITE_APP_ENV=test):
-//   Tự động gắn tiền tố `test_` cho toàn bộ Firestore collections, localStorage và IndexedDB
-//   để dữ liệu thử nghiệm không bao giờ trộn lẫn hay ghi đè dữ liệu App chính thức.
-// - Môi trường App chính thức (nhattam.congdong.org):
+// Phân tách tuyệt đối môi trường chạy ứng dụng:
+// - Môi trường App chính thức (nhattam.congdong.org / www.nhattam.congdong.org):
 //   Sử dụng trực tiếp không gian dữ liệu chính thức độc lập hoàn toàn.
+// - Môi trường Test / Preview (*.vercel.app, localhost, subdomain test/staging/preview):
+//   Tự động gắn tiền tố `test_` cho toàn bộ Firestore collections, localStorage,
+//   sessionStorage và IndexedDB để dữ liệu thử nghiệm không bao giờ trộn lẫn
+//   hay ảnh hưởng đến App bản chính thức.
 // =============================================================================
 
 const OFFICIAL_PRODUCTION_HOSTS = new Set([
@@ -30,7 +31,10 @@ export function isTestEnvironment() {
     host.endsWith('.vercel.app') ||
     host === 'localhost' ||
     host === '127.0.0.1' ||
-    host.endsWith('.local')
+    host.endsWith('.local') ||
+    host.includes('test') ||
+    host.includes('preview') ||
+    host.includes('staging')
   );
 }
 

@@ -111,14 +111,15 @@ export function ClassesTab({
     };
   }, [focusTarget?.nonce, focusTarget?.classId, focusTarget?.category, focusTarget?.requesterId, classes, users]);
 
+  const safeUsers = Array.isArray(users) ? users : [];
   const effectiveRole = getEffectiveSystemRole(currentUser);
   // Vai trò từ Phó Admin trở lên (Phó Admin, Admin, Phó Super Admin, Super Admin) được trực tiếp vào phòng học
-  const isDeputyAdminOrUp = isAnyAdminRole(currentUser.systemRole);
+  const isDeputyAdminOrUp = Boolean(currentUser && isAnyAdminRole(currentUser.systemRole));
   // Chỉ Phó Super Admin và Super Admin có quyền chỉnh sửa lớp học & xem lớp mẫu
-  const canEditClasses = isSuperOrDeputy(effectiveRole);
-  const isVolunteerTeacher = currentUser.memberType === 'teacher';
+  const canEditClasses = Boolean(currentUser && isSuperOrDeputy(effectiveRole));
+  const isVolunteerTeacher = currentUser?.memberType === 'teacher';
 
-  const getUserById = (id) => users.find((u) => u.id === id);
+  const getUserById = (id) => safeUsers.find((u) => u && u.id === id);
 
   // Đồng bộ hiển thị đầy đủ danh sách lớp từ Firestore cho tất cả tài khoản (quyền vào phòng học kiểm soát riêng ở canJoin)
   const visibleClasses = useMemo(() => {
@@ -128,15 +129,15 @@ export function ClassesTab({
   // Xác định lớp duy nhất mà Giáo viên thiện nguyện đã được cấp quyền vào phòng học (hoặc đang phụ trách)
   const teacherExistingClass = useMemo(() => {
     if (!isVolunteerTeacher) return null;
-    if (currentUser.approvedClassroomId) {
-      const byApprovedId = visibleClasses.find((c) => c.id === currentUser.approvedClassroomId);
+    if (currentUser?.approvedClassroomId) {
+      const byApprovedId = visibleClasses.find((c) => c.id === currentUser?.approvedClassroomId);
       if (byApprovedId) return byApprovedId;
     }
     const byTeacherIds = visibleClasses.find(
-      (c) => Array.isArray(c.teacherIds) && c.teacherIds.includes(currentUser.id)
+      (c) => Array.isArray(c.teacherIds) && c.teacherIds.includes(currentUser?.id)
     );
     if (byTeacherIds) return byTeacherIds;
-    if (currentUser.classroomAccessApproved && currentUser.approvedClassroomName) {
+    if (currentUser?.classroomAccessApproved && currentUser?.approvedClassroomName) {
       return {
         id: currentUser.approvedClassroomId || 'approved_legacy',
         code: '',
@@ -147,8 +148,8 @@ export function ClassesTab({
   }, [isVolunteerTeacher, currentUser, visibleClasses]);
 
   const pendingReqObj =
-    isVolunteerTeacher && currentUser.classroomAccessRequest?.status === 'pending'
-      ? currentUser.classroomAccessRequest
+    isVolunteerTeacher && currentUser?.classroomAccessRequest?.status === 'pending'
+      ? currentUser?.classroomAccessRequest
       : null;
 
   // Phân loại lớp học vào 3 mục chính: Lớp tiếng Nhật (N5-N1), Lớp 介護, Lớp Tự học
@@ -538,17 +539,17 @@ export function ClassesTab({
               {groupClasses.map((cls) => {
                 // Giữ nguyên chức năng: Học viên & Giáo viên đã được thêm vào lớp có thể trực tiếp vào phòng học
                 const isEnrolledTeacher =
-                  Array.isArray(cls.teacherIds) && cls.teacherIds.includes(currentUser.id);
+                  Array.isArray(cls.teacherIds) && cls.teacherIds.includes(currentUser?.id);
                 const isEnrolledStudent =
-                  Array.isArray(cls.studentIds) && cls.studentIds.includes(currentUser.id);
+                  Array.isArray(cls.studentIds) && cls.studentIds.includes(currentUser?.id);
 
                 // Đối với Giáo viên thiện nguyện: chỉ được phép vào phòng học của duy nhất 1 lớp đã cấp quyền
                 const isApprovedForThisClass =
                   isVolunteerTeacher &&
                   (isEnrolledTeacher ||
-                    (Boolean(currentUser.classroomAccessApproved) &&
-                      (currentUser.approvedClassroomId === cls.id ||
-                        (!currentUser.approvedClassroomId && teacherExistingClass?.id === cls.id))));
+                    (Boolean(currentUser?.classroomAccessApproved) &&
+                      (currentUser?.approvedClassroomId === cls.id ||
+                        (!currentUser?.approvedClassroomId && teacherExistingClass?.id === cls.id))));
 
                 const isPendingForThisClass =
                   isVolunteerTeacher && pendingReqObj?.classId === cls.id;
@@ -558,7 +559,7 @@ export function ClassesTab({
                   isEnrolledStudent ||
                   isApprovedForThisClass;
 
-                const teacherList = (cls.teacherIds || []).map(getUserById).filter(Boolean);
+                const teacherList = (Array.isArray(cls.teacherIds) ? cls.teacherIds : []).map(getUserById).filter(Boolean);
                 const classLiveNow = isScheduleOpenNow(cls.scheduleGroup || 'mon_wed_fri', now);
                 const isFocusedClass = highlightedClassId === cls.id;
                 const pendingTeachersForClass = canEditClasses
@@ -659,7 +660,7 @@ export function ClassesTab({
 
                       <div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
                         <Users className="w-3.5 h-3.5" />
-                        <span>{(cls.studentIds || []).length} {t.classes.studentsEnrolled}</span>
+                        <span>{Array.isArray(cls.studentIds) ? cls.studentIds.length : 0} {t.classes.studentsEnrolled}</span>
                       </div>
 
                       {cls.note && (
