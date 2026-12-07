@@ -68,15 +68,10 @@ export function ClassesTab({
 
   const getUserById = (id) => users.find((u) => u.id === id);
 
-  // Tất cả tài khoản User đều có thể xem thấy các lớp học trong Tab "Lớp học"
+  // Đồng bộ hiển thị đầy đủ danh sách lớp từ Firestore cho tất cả tài khoản (quyền vào phòng học kiểm soát riêng ở canJoin)
   const visibleClasses = useMemo(() => {
-    return canEditClasses
-      ? classes
-      : classes.filter((c) => {
-          const label = `${c.code || ''} ${c.title || ''}`.trim().normalize('NFC').toLowerCase();
-          return !label.includes('n3a - khóa 20') && !label.includes('n2b - khóa 18');
-        });
-  }, [classes, canEditClasses]);
+    return Array.isArray(classes) ? classes : [];
+  }, [classes]);
 
   // Xác định lớp duy nhất mà Giáo viên thiện nguyện đã được cấp quyền vào phòng học (hoặc đang phụ trách)
   const teacherExistingClass = useMemo(() => {

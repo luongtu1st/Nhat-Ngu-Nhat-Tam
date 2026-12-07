@@ -274,9 +274,10 @@ export default function App() {
     const uid = loadAuthSession();
     return loadLocalState(`nt_chat_read_v14_${uid || 'guest'}`, {});
   });
-  const [examScores, setExamScores] = useState(() =>
-    loadLocalState('nt_exam_scores_v9', {})
-  );
+  const [examScores, setExamScores] = useState(() => {
+    const uid = loadAuthSession();
+    return loadLocalState(`nt_exam_scores_v21_${uid || 'guest'}`, {}, ['nt_exam_scores_v9']);
+  });
   const [quizProgressByUser, setQuizProgressByUser] = useState(() =>
     loadLocalState('nt_quiz_progress_sw018', {})
   );
@@ -425,7 +426,7 @@ export default function App() {
     applyThemeMetaColor(activeTheme);
   }, [activeTheme]);
 
-  // Nạp lại sở thích cá nhân & kho từ vựng khi đổi user
+  // Nạp lại toàn bộ dữ liệu cá nhân (giao diện, cỡ chữ, từ vựng, lịch sử đọc chat, điểm luyện thi) khi đổi user
   useEffect(() => {
     const keySuffix = currentUserId || 'guest';
     setUserPrefs({
@@ -436,6 +437,13 @@ export default function App() {
     const loadedVocab = loadLocalState(`nt_vocab_v12_${keySuffix}`, INITIAL_TOPIC_VOCAB);
     setVocabList(Array.isArray(loadedVocab) ? loadedVocab : INITIAL_TOPIC_VOCAB);
     setChatReadMap(loadLocalState(`nt_chat_read_v14_${keySuffix}`, {}));
+    setExamScores(
+      loadLocalState(
+        `nt_exam_scores_v21_${keySuffix}`,
+        {},
+        currentUserId ? ['nt_exam_scores_v9'] : []
+      )
+    );
   }, [currentUserId]);
 
   useEffect(() => {
@@ -571,10 +579,8 @@ export default function App() {
   // kèm debounce 700ms để không bao giờ gây giật/lag khi nhiều user online/offline cùng lúc
   useEffect(() => {
     const timer = setTimeout(() => {
-      try {
-        const slimUsers = users.map((u) => (u.avatarUrl ? { ...u, avatarUrl: '' } : u));
-        localStorage.setItem('nt_users_v8', JSON.stringify(slimUsers));
-      } catch {}
+      const slimUsers = users.map((u) => (u.avatarUrl ? { ...u, avatarUrl: '' } : u));
+      saveLocalState('nt_users_v8', slimUsers);
     }, 700);
     return () => clearTimeout(timer);
   }, [users]);
@@ -593,7 +599,9 @@ export default function App() {
   useEffect(() => saveLocalState('nt_violations_v12', violationLogs), [violationLogs]);
   useEffect(() => saveLocalState('nt_friends_v8', friendRequests), [friendRequests]);
   useEffect(() => saveLocalState('nt_chats_v8', chatMessages), [chatMessages]);
-  useEffect(() => saveLocalState('nt_exam_scores_v9', examScores), [examScores]);
+  useEffect(() => {
+    saveLocalState(`nt_exam_scores_v21_${currentUserId || 'guest'}`, examScores);
+  }, [examScores, currentUserId]);
   useEffect(() => saveLocalState('nt_quiz_progress_sw018', quizProgressByUser), [quizProgressByUser]);
   useEffect(() => saveLocalState('nt_notifications_v12', notifications), [notifications]);
   useEffect(() => saveLocalState('nt_support_requests_v1', supportRequests), [supportRequests]);
@@ -622,9 +630,14 @@ export default function App() {
       const cloudNames = new Set(
         cloudUsers.map((u) => (u.username || '').toLowerCase()).filter(Boolean)
       );
+      const deletedUsernames = new Set(
+        (loadLocalState('nt_deleted_users_v1', []) || [])
+          .map((u) => String(u || '').toLowerCase())
+          .filter((uname) => uname !== PRIMARY_SUPER_ADMIN_USERNAME)
+      );
       INITIAL_USERS.forEach((defUser) => {
         const key = defUser.username.toLowerCase();
-        if (!cloudNames.has(key) && !seededDefaultUsernames.has(key)) {
+        if (!cloudNames.has(key) && !deletedUsernames.has(key) && !seededDefaultUsernames.has(key)) {
           seededDefaultUsernames.add(key);
           saveUserToFirestore(defUser);
         }
@@ -778,18 +791,21 @@ export default function App() {
       setSupportRequests(cloudSupport);
     });
 
-    const seededClasses = new Set();
+    let didCheckInitialClassSeed = false;
     const unsubClasses = subscribeClassesFromFirestore((cloudClasses) => {
-      const cloudIds = new Set(cloudClasses.map((c) => c.id));
-      // Đồng bộ tự động các lớp mẫu mặc định & bất kỳ lớp nào Admin đã tạo cục bộ trên máy này lên Firestore
-      const localClasses = loadLocalState('nt_classes_v8', INITIAL_CLASSES);
-      const candidates = Array.isArray(localClasses) && localClasses.length > 0 ? localClasses : INITIAL_CLASSES;
-      candidates.forEach((item) => {
-        if (item?.id && !cloudIds.has(item.id) && !seededClasses.has(item.id)) {
-          seededClasses.add(item.id);
-          saveClassToFirestore(item);
+      // Chỉ khởi tạo lớp mẫu 1 lần duy nhất khi Firestore hoàn toàn trống; tuyệt đối không ghi đè ngược từ localStorage cũ
+      if (!didCheckInitialClassSeed) {
+        didCheckInitialClassSeed = true;
+        const alreadySeeded = loadLocalState('nt_classes_initial_seeded_v21', false);
+        if (cloudClasses.length === 0 && !alreadySeeded) {
+          saveLocalState('nt_classes_initial_seeded_v21', true);
+          INITIAL_CLASSES.forEach((item) => {
+            if (item?.id) saveClassToFirestore(item);
+          });
+        } else if (cloudClasses.length > 0 && !alreadySeeded) {
+          saveLocalState('nt_classes_initial_seeded_v21', true);
         }
-      });
+      }
 
       const byId = new Map();
       cloudClasses.forEach((c) => {
@@ -804,9 +820,7 @@ export default function App() {
       const mergedList = Array.from(byId.values()).sort((a, b) =>
         String(b.id || '').localeCompare(String(a.id || ''))
       );
-      if (mergedList.length > 0 || cloudClasses.length > 0) {
-        setClasses(mergedList);
-      }
+      setClasses(mergedList);
     });
 
     const unsubReports = subscribeReportsFromFirestore((cloudReports) => {
@@ -1331,6 +1345,14 @@ export default function App() {
       );
       syncUserPresence(uid, true);
       saveAuthSession(uid, rememberMe);
+      setDockPanel(null);
+      setDockChatPeerId(null);
+      setFriendsModalState({ open: false, chatUserId: null });
+      setProfileUser(null);
+      setReportContext(null);
+      setFeedFocusTarget(null);
+      setHighlightedNotificationId(null);
+      setLiveAlerts([]);
       setCurrentUserId(uid);
       setShowAuthModal(false);
 
@@ -1385,6 +1407,19 @@ export default function App() {
     }
     clearAuthSession();
     setCurrentUserId(null);
+    setDockPanel(null);
+    setDockChatPeerId(null);
+    setFriendsModalState({ open: false, chatUserId: null });
+    setProfileUser(null);
+    setReportContext(null);
+    setSettingsModalState({ open: false, section: 'theme' });
+    setShowNotificationsModal(false);
+    setTeamsModalClass(null);
+    setFeedFocusTarget(null);
+    setWelfareTrack(null);
+    setLessonsForcedSubTab(null);
+    setHighlightedNotificationId(null);
+    setLiveAlerts([]);
     setShowLogoutConfirm(false);
     setShowAuthModal(false);
     setActiveTab('feed');
@@ -1409,7 +1444,7 @@ export default function App() {
     setUsers(remainingUsers);
     try {
       const slimUsers = remainingUsers.map((u) => (u.avatarUrl ? { ...u, avatarUrl: '' } : u));
-      localStorage.setItem('nt_users_v8', JSON.stringify(slimUsers));
+      saveLocalState('nt_users_v8', slimUsers);
     } catch {}
 
     setPosts((prev) =>
