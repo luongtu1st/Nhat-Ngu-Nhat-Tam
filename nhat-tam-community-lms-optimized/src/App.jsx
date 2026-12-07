@@ -8,7 +8,7 @@ import {
 import { TRANSLATIONS } from './lib/i18n';
 import {
   LATEST_POLICY_VERSION, ROLE_META, SYSTEM_ROLES,
-  PRIMARY_SUPER_ADMIN_USERNAME, canUserPinPosts, canUserSeeMaterialsTab, canUserTransferVaultFiles, getEffectiveSystemRole, isAnyAdminRole, isPrimarySuperAdmin, isSuperOrDeputy, normalizeRole
+  PRIMARY_SUPER_ADMIN_USERNAME, canUserPinPosts, canUserSeeMaterialsTab, canUserTransferVaultFiles, getEffectiveSystemRole, inferClassCategory, isAnyAdminRole, isPrimarySuperAdmin, isSuperOrDeputy, normalizeRole
 } from './lib/constants';
 import { DEFAULT_THEME_ID, applyThemeMetaColor, getThemeById } from './lib/themes';
 import {
@@ -340,6 +340,7 @@ export default function App() {
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [showMobileInstallModal, setShowMobileInstallModal] = useState(false);
   const [feedFocusTarget, setFeedFocusTarget] = useState(null);
+  const [classesFocusTarget, setClassesFocusTarget] = useState(null);
   const [showPolicyReadOnly, setShowPolicyReadOnly] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showDeleteAccountConfirm, setShowDeleteAccountConfirm] = useState(false);
@@ -936,7 +937,9 @@ export default function App() {
       isAdminBroadcast = false,
       relatedPostId = null,
       relatedCommentId = null,
-      relatedUserId = null
+      relatedUserId = null,
+      relatedClassId = null,
+      relatedClassCode = null
     }) => {
       const entry = {
         id: 'noti_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -948,6 +951,8 @@ export default function App() {
         relatedPostId,
         relatedCommentId,
         relatedUserId,
+        relatedClassId,
+        relatedClassCode,
         readBy: [],
         createdAt: new Date().toISOString()
       };
@@ -1282,6 +1287,49 @@ export default function App() {
         setDockChatPeerId(noti.relatedUserId);
         setDockPanel('chat');
       } else if (
+        noti.type === 'classroom_access_request' ||
+        noti.type === 'classroom_access_result' ||
+        /yêu cầu xin cấp quyền vào phòng học|quyền vào phòng học/i.test(String(noti.detail || ''))
+      ) {
+        let matchedClass = null;
+        if (noti.relatedClassId) {
+          matchedClass = classes.find((c) => c.id === noti.relatedClassId) || null;
+        }
+        if (!matchedClass && noti.detail) {
+          const parenMatch = String(noti.detail).match(/phòng học\s*\((.+)\)\s*\.?\s*$/i);
+          const rawLabel = (parenMatch ? parenMatch[1] : '').trim().normalize('NFC').toLowerCase();
+          if (rawLabel) {
+            matchedClass =
+              classes.find((c) => {
+                const code = String(c.code || '').trim().normalize('NFC').toLowerCase();
+                const title = String(c.title || '').trim().normalize('NFC').toLowerCase();
+                const combined = `${code} - ${title}`.trim();
+                return (
+                  rawLabel === code ||
+                  rawLabel === combined ||
+                  rawLabel.startsWith(`${code} -`) ||
+                  (code && rawLabel.includes(code))
+                );
+              }) || null;
+          }
+        }
+        if (!matchedClass && noti.relatedUserId) {
+          const reqUser = users.find((u) => u.id === noti.relatedUserId);
+          const fallbackClassId =
+            reqUser?.classroomAccessRequest?.classId || reqUser?.approvedClassroomId || '';
+          if (fallbackClassId) {
+            matchedClass = classes.find((c) => c.id === fallbackClassId) || null;
+          }
+        }
+
+        setClassesFocusTarget({
+          classId: matchedClass?.id || noti.relatedClassId || '',
+          category: matchedClass ? inferClassCategory(matchedClass) : '',
+          requesterId: noti.relatedUserId || '',
+          nonce: Date.now()
+        });
+        setActiveTab('classes');
+      } else if (
         noti.type === 'vault_request' ||
         noti.type === 'vault_request_result' ||
         /quyền truy cập đầy đủ|kho tài liệu/i.test(String(noti.detail || ''))
@@ -1301,7 +1349,7 @@ export default function App() {
         }
       }
     },
-    [handleMarkOneNotificationRead]
+    [handleMarkOneNotificationRead, classes, users]
   );
 
   const getFriendRelationWith = useCallback(
@@ -1351,6 +1399,7 @@ export default function App() {
       setProfileUser(null);
       setReportContext(null);
       setFeedFocusTarget(null);
+      setClassesFocusTarget(null);
       setHighlightedNotificationId(null);
       setLiveAlerts([]);
       setCurrentUserId(uid);
@@ -1416,6 +1465,7 @@ export default function App() {
     setShowNotificationsModal(false);
     setTeamsModalClass(null);
     setFeedFocusTarget(null);
+    setClassesFocusTarget(null);
     setWelfareTrack(null);
     setLessonsForcedSubTab(null);
     setHighlightedNotificationId(null);
@@ -2296,7 +2346,9 @@ export default function App() {
             type: 'classroom_access_request',
             detail: `${currentUser.name} (@${currentUser.username}) đã gửi yêu cầu xin cấp quyền vào phòng học${classLabel}.`,
             isAdminBroadcast: false,
-            relatedUserId: currentUser.id
+            relatedUserId: currentUser.id,
+            relatedClassId: targetClass?.id || '',
+            relatedClassCode: targetClass?.code || ''
           });
         });
       showToast('✓ Đã gửi yêu cầu chờ Admin duyệt');
@@ -2365,7 +2417,9 @@ export default function App() {
           targetUserId: targetUid,
           type: 'classroom_access_result',
           detail: `Yêu cầu quyền vào phòng học của bạn đã được ${currentUser.name} phê duyệt!`,
-          isAdminBroadcast: false
+          isAdminBroadcast: false,
+          relatedClassId: targetClassObj?.id || requestedClassId || '',
+          relatedClassCode: targetClassObj?.code || ''
         });
       }
       showToast(
@@ -3220,9 +3274,11 @@ export default function App() {
               classes={classes}
               users={users}
               currentUser={currentUser}
+              focusTarget={classesFocusTarget}
               onSelectTeamsClass={setTeamsModalClass}
               onUpdateClass={handleUpdateClass}
               onRequestClassroomAccess={handleRequestClassroomAccess}
+              onToggleClassroomAccess={handleToggleClassroomAccess}
               onViewProfile={setProfileUser}
             />
           )}

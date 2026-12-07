@@ -25,9 +25,11 @@ export function ClassesTab({
   classes,
   users,
   currentUser,
+  focusTarget = null,
   onSelectTeamsClass,
   onUpdateClass,
   onRequestClassroomAccess,
+  onToggleClassroomAccess,
   onViewProfile
 }) {
   const [now, setNow] = useState(() => new Date());
@@ -40,6 +42,9 @@ export function ClassesTab({
 
   // Hộp thoại xác nhận xin "Cấp quyền vào phòng học" (hỗ trợ cả xin lần đầu lẫn chuyển sang lớp khác)
   const [pendingAccessRequest, setPendingAccessRequest] = useState(null);
+  // Lớp học được điều hướng tới từ Thông báo & xác nhận duyệt nhanh quyền vào phòng học ngay trên thẻ lớp
+  const [highlightedClassId, setHighlightedClassId] = useState(null);
+  const [pendingApproveTeacher, setPendingApproveTeacher] = useState(null);
 
   // Giao diện chỉnh sửa lớp học (dành cho Phó Super Admin và Super Admin) + hộp thoại xác nhận lại
   const [editingClass, setEditingClass] = useState(null);
@@ -58,6 +63,53 @@ export function ClassesTab({
     const timer = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(timer);
   }, []);
+
+  // Tự động mở đúng thư mục & cuộn tới lớp học gốc khi bấm vào thông báo yêu cầu/duyệt quyền phòng học
+  useEffect(() => {
+    if (!focusTarget?.nonce) return undefined;
+    setClassSearch('');
+
+    let targetCls = focusTarget.classId
+      ? (classes || []).find((c) => c.id === focusTarget.classId) || null
+      : null;
+
+    if (!targetCls && focusTarget.requesterId) {
+      const reqUser = (users || []).find((u) => u.id === focusTarget.requesterId);
+      const fallbackCid =
+        reqUser?.classroomAccessRequest?.classId || reqUser?.approvedClassroomId || '';
+      if (fallbackCid) {
+        targetCls = (classes || []).find((c) => c.id === fallbackCid) || null;
+      }
+    }
+
+    const cat = targetCls ? inferClassCategory(targetCls) : focusTarget.category || '';
+    if (['N5', 'N4', 'N3', 'N2', 'N1'].includes(cat)) {
+      setMainCategory('japanese');
+      setJlptLevelFolder(cat);
+    } else if (cat === 'KAIGO') {
+      setMainCategory('kaigo');
+    } else if (['SELF_STUDY', 'ENGLISH', 'CHINESE'].includes(cat)) {
+      setMainCategory('self_study');
+    }
+
+    if (!targetCls?.id) return undefined;
+
+    setHighlightedClassId(targetCls.id);
+    const scrollTimer = setTimeout(() => {
+      const el = document.getElementById(`class-card-${targetCls.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 120);
+    const clearHighlightTimer = setTimeout(() => {
+      setHighlightedClassId((prev) => (prev === targetCls.id ? null : prev));
+    }, 4800);
+
+    return () => {
+      clearTimeout(scrollTimer);
+      clearTimeout(clearHighlightTimer);
+    };
+  }, [focusTarget?.nonce, focusTarget?.classId, focusTarget?.category, focusTarget?.requesterId, classes, users]);
 
   const effectiveRole = getEffectiveSystemRole(currentUser);
   // Vai trò từ Phó Admin trở lên (Phó Admin, Admin, Phó Super Admin, Super Admin) được trực tiếp vào phòng học
@@ -508,12 +560,27 @@ export function ClassesTab({
 
                 const teacherList = (cls.teacherIds || []).map(getUserById).filter(Boolean);
                 const classLiveNow = isScheduleOpenNow(cls.scheduleGroup || 'mon_wed_fri', now);
+                const isFocusedClass = highlightedClassId === cls.id;
+                const pendingTeachersForClass = canEditClasses
+                  ? (users || []).filter(
+                      (u) =>
+                        u.memberType === 'teacher' &&
+                        !u.classroomAccessApproved &&
+                        u.classroomAccessRequest?.status === 'pending' &&
+                        u.classroomAccessRequest?.classId === cls.id
+                    )
+                  : [];
 
                 return (
                   <div
+                    id={`class-card-${cls.id}`}
                     key={cls.id}
                     className={`bg-white rounded-2xl p-4 border shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 ${
-                      classLiveNow ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'
+                      isFocusedClass
+                        ? 'border-amber-500 ring-2 ring-amber-400 bg-amber-50/20'
+                        : classLiveNow
+                          ? 'border-emerald-300 ring-1 ring-emerald-200'
+                          : 'border-slate-200'
                     }`}
                   >
                     <div>
@@ -598,6 +665,38 @@ export function ClassesTab({
                       {cls.note && (
                         <div className="mt-2.5 bg-amber-50 border border-amber-100 rounded-xl p-2.5 text-xs text-amber-900">
                           <strong>{t.classes.noteLabel}</strong> {cls.note}
+                        </div>
+                      )}
+
+                      {pendingTeachersForClass.length > 0 && onToggleClassroomAccess && (
+                        <div className="mt-2.5 space-y-1.5">
+                          {pendingTeachersForClass.map((reqTeacher) => (
+                            <div
+                              key={reqTeacher.id}
+                              className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs"
+                            >
+                              <div className="min-w-0">
+                                <p className="font-bold text-rose-900 truncate">
+                                  📩 {reqTeacher.name} (@{reqTeacher.username})
+                                </p>
+                                <p className="text-[11px] text-rose-700">
+                                  Đang xin cấp quyền vào phòng học lớp này
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPendingApproveTeacher({
+                                    teacher: reqTeacher,
+                                    targetClass: cls
+                                  })
+                                }
+                                className="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-2xs transition"
+                              >
+                                Cấp quyền vào phòng học
+                              </button>
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>
@@ -949,6 +1048,68 @@ export function ClassesTab({
                 className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition"
               >
                 {t.classes.confirmEditClassBtn || 'Xác nhận thay đổi'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Hộp thoại xác nhận cấp quyền vào phòng học ngay trên thẻ lớp (Phó Super Admin & Super Admin) */}
+      {pendingApproveTeacher && onToggleClassroomAccess && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-200 space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                  <Video className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm sm:text-base">
+                    Xác nhận cấp quyền vào phòng học
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    {pendingApproveTeacher.targetClass.code} — {pendingApproveTeacher.targetClass.title}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingApproveTeacher(null)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p>
+                Bạn có chắc chắn muốn cấp quyền vào phòng học cho Giáo viên thiện nguyện{' '}
+                <strong>{pendingApproveTeacher.teacher.name}</strong> (@{pendingApproveTeacher.teacher.username}) không?
+              </p>
+            </div>
+
+            <div className="flex gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingApproveTeacher(null)}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+              >
+                {t.common.cancel}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const teacherId = pendingApproveTeacher.teacher.id;
+                  setPendingApproveTeacher(null);
+                  onToggleClassroomAccess(teacherId);
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition"
+              >
+                Xác nhận cấp quyền
               </button>
             </div>
           </div>
