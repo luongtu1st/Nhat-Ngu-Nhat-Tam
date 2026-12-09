@@ -80,10 +80,12 @@ import {
   subscribeUserFriendRequestsFromFirestore,
   saveChatMessageToFirestore,
   markChatMessagesReadInFirestore,
+  recallChatMessageInFirestore,
   subscribeUserChatMessagesFromFirestore,
   saveGroupToFirestore,
   deleteGroupFromFirestore,
   addGroupMessageToFirestore,
+  recallGroupMessageInFirestore,
   subscribeGroupsFromFirestore,
   saveNotificationToFirestore,
   markNotificationReadInFirestore,
@@ -399,6 +401,13 @@ export default function App() {
   postsRef.current = posts;
   const firstSnapshotRef = useRef(true);
   const seenChatIdsRef = useRef(new Set());
+  const recalledChatIdsRef = useRef(
+    new Set(
+      Array.isArray(loadLocalState('nt_recalled_chats_v29', []))
+        ? loadLocalState('nt_recalled_chats_v29', [])
+        : []
+    )
+  );
   const firstChatSnapshotRef = useRef(true);
   const seenNotiIdsRef = useRef(new Set());
   const firstNotiSnapshotRef = useRef(true);
@@ -843,11 +852,14 @@ export default function App() {
           }
         });
       }
-      cloudChats.forEach((m) => {
+      const visibleChats = cloudChats.filter(
+        (m) => m?.id && m.recalled !== true && !recalledChatIdsRef.current.has(m.id)
+      );
+      visibleChats.forEach((m) => {
         if (m?.id) seenChatIdsRef.current.add(m.id);
       });
       firstChatSnapshotRef.current = false;
-      setChatMessages(cloudChats);
+      setChatMessages(visibleChats);
     });
 
     // 6. Lắng nghe thông báo chung ('ALL') & thông báo riêng CỦA USER HIỆN TẠI
@@ -1989,6 +2001,31 @@ export default function App() {
     [currentUser, acceptedFriendIds]
   );
 
+  const handleRecallChatMessage = useCallback(
+    async (msgId) => {
+      if (!currentUser || !msgId) return;
+      const target = chatMessages.find((m) => m.id === msgId);
+      if (!target || target.fromId !== currentUser.id) return;
+
+      recalledChatIdsRef.current.add(msgId);
+      saveLocalState('nt_recalled_chats_v29', Array.from(recalledChatIdsRef.current).slice(-150));
+      setChatMessages((prev) => prev.filter((m) => m.id !== msgId));
+
+      if (isFirebaseConfigured) {
+        const res = await recallChatMessageInFirestore(msgId);
+        if (!res.ok) {
+          recalledChatIdsRef.current.delete(msgId);
+          saveLocalState('nt_recalled_chats_v29', Array.from(recalledChatIdsRef.current).slice(-150));
+          setChatMessages((prev) => (prev.some((m) => m.id === msgId) ? prev : [...prev, target]));
+          showToast('Không thể thu hồi tin nhắn lúc này. Vui lòng thử lại.');
+          return;
+        }
+      }
+      showToast('✓ Đã thu hồi tin nhắn.');
+    },
+    [currentUser, chatMessages, showToast]
+  );
+
   // --- STUDY GROUPS HANDLERS (Requirement 4 — Synced to Firestore) ---
   const handleCreateGroup = useCallback(
     (name, description) => {
@@ -2133,6 +2170,24 @@ export default function App() {
       addGroupMessageToFirestore(groupId, msg);
     },
     [currentUser, groups]
+  );
+
+  const handleRecallGroupMessage = useCallback(
+    async (groupId, msgId) => {
+      if (!currentUser || !groupId || !msgId) return;
+      const targetGroup = groups.find((g) => g.id === groupId);
+      if (!targetGroup) return;
+      const targetMsg = (targetGroup.messages || []).find((m) => m.id === msgId);
+      if (!targetMsg || targetMsg.senderId !== currentUser.id) return;
+
+      const nextMessages = (targetGroup.messages || []).filter((m) => m.id !== msgId);
+      setGroups((prev) =>
+        prev.map((g) => (g.id === groupId ? { ...g, messages: nextMessages } : g))
+      );
+      await recallGroupMessageInFirestore(groupId, nextMessages);
+      showToast('✓ Đã thu hồi tin nhắn.');
+    },
+    [currentUser, groups, showToast]
   );
 
   const handleLeaveGroup = useCallback(
@@ -2901,6 +2956,24 @@ export default function App() {
     [currentUser, showToast]
   );
 
+  const handleUpdateVaultFile = useCallback(
+    async (updatedDoc) => {
+      if (!currentUser || !updatedDoc?.id) return false;
+      const existing = vaultFiles.find((f) => f.id === updatedDoc.id);
+      if (!existing) return false;
+      if (!isAnyAdminRole(currentUser.systemRole) && existing.uploaderId !== currentUser.id) {
+        showToast('Bạn không có quyền chỉnh sửa tài liệu này.');
+        return false;
+      }
+      const mergedDoc = { ...existing, ...updatedDoc };
+      setVaultFiles((prev) => prev.map((f) => (f.id === mergedDoc.id ? mergedDoc : f)));
+      const ok = await saveVaultFileToFirestore(mergedDoc);
+      showToast(ok ? `✓ Đã cập nhật tài liệu "${mergedDoc.name}"!` : `✓ Đã lưu chỉnh sửa "${mergedDoc.name}" trên thiết bị.`);
+      return ok;
+    },
+    [currentUser, vaultFiles, showToast]
+  );
+
   const handleDeleteVaultFile = useCallback(
     async (fileId) => {
       if (!currentUser) return;
@@ -3290,7 +3363,68 @@ export default function App() {
   const isAnyAdmin = !!currentUser && isAnyAdminRole(currentUser.systemRole);
   // Vai trò từ Admin trở xuống (Thành viên, Phó Admin, Admin) sẽ KHÔNG có Tab "Quản trị"
   const canSeeAdminTab = !!currentUser && isSuperOrDeputy(getEffectiveSystemRole(currentUser));
+  const canCopySystemText = canSeeAdminTab;
   const userCanSeeMaterials = canUserSeeMaterialsTab(currentUser);
+
+  // Chặn sao chép văn bản toàn hệ thống một cách im lặng cho mọi tài khoản trừ Phó Super Admin & Super Admin
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+
+    if (canCopySystemText) {
+      document.documentElement.classList.remove('nt-copy-protected');
+      document.body.classList.remove('nt-copy-protected');
+      return undefined;
+    }
+
+    document.documentElement.classList.add('nt-copy-protected');
+    document.body.classList.add('nt-copy-protected');
+
+    const isEditableField = (el) => {
+      if (!el || !(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+    };
+
+    const blockCopyCut = (e) => {
+      e.preventDefault();
+    };
+
+    const blockNonEditableSelect = (e) => {
+      if (!isEditableField(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const blockCopyShortcuts = (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = String(e.key || '').toLowerCase();
+      if (key === 'c' || key === 'x') {
+        e.preventDefault();
+        return;
+      }
+      if (key === 'a' && !isEditableField(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('copy', blockCopyCut, true);
+    document.addEventListener('cut', blockCopyCut, true);
+    document.addEventListener('contextmenu', blockNonEditableSelect, true);
+    document.addEventListener('selectstart', blockNonEditableSelect, true);
+    document.addEventListener('dragstart', blockNonEditableSelect, true);
+    document.addEventListener('keydown', blockCopyShortcuts, true);
+
+    return () => {
+      document.documentElement.classList.remove('nt-copy-protected');
+      document.body.classList.remove('nt-copy-protected');
+      document.removeEventListener('copy', blockCopyCut, true);
+      document.removeEventListener('cut', blockCopyCut, true);
+      document.removeEventListener('contextmenu', blockNonEditableSelect, true);
+      document.removeEventListener('selectstart', blockNonEditableSelect, true);
+      document.removeEventListener('dragstart', blockNonEditableSelect, true);
+      document.removeEventListener('keydown', blockCopyShortcuts, true);
+    };
+  }, [canCopySystemText]);
 
   useEffect(() => {
     if (currentUser && !canSeeAdminTab && activeTab === 'admin') {
@@ -3331,6 +3465,7 @@ export default function App() {
           showPrompt={updater.showPrompt}
           updating={updater.updating}
           availableVersion={updater.availableVersion}
+          releaseInfo={updater.availableReleaseInfo}
           onAccept={updater.applyUpdateNow}
           onDecline={updater.handleDeclineUpdate}
         />
@@ -3358,6 +3493,7 @@ export default function App() {
         showPrompt={updater.showPrompt}
         updating={updater.updating}
         availableVersion={updater.availableVersion}
+        releaseInfo={updater.availableReleaseInfo}
         onAccept={updater.applyUpdateNow}
         onDecline={updater.handleDeclineUpdate}
       />
@@ -3646,6 +3782,7 @@ export default function App() {
               onRequestJoinGroup={handleRequestJoinGroup}
               onRespondJoinRequest={handleRespondJoinRequest}
               onSendGroupMessage={handleSendGroupMessage}
+              onRecallGroupMessage={handleRecallGroupMessage}
               onLeaveGroup={handleLeaveGroup}
               onDeleteGroup={handleDeleteGroup}
               onViewProfile={setProfileUser}
@@ -3677,6 +3814,7 @@ export default function App() {
               onCreateVaultFolder={handleCreateVaultFolder}
               onDeleteVaultFolder={handleDeleteVaultFolder}
               onUploadVaultFile={handleUploadVaultFile}
+              onUpdateVaultFile={handleUpdateVaultFile}
               onDeleteVaultFile={handleDeleteVaultFile}
               onToggleVaultPermission={handleToggleVaultPermission}
               forcedSubTab={lessonsForcedSubTab}
@@ -3791,6 +3929,7 @@ export default function App() {
         onRespondFriendRequest={handleRespondFriendRequest}
         onRemoveFriend={handleRemoveFriend}
         onSendChatMessage={handleSendChatMessage}
+        onRecallChatMessage={handleRecallChatMessage}
         onViewProfile={setProfileUser}
       />
 
@@ -3911,8 +4050,11 @@ export default function App() {
           onDeletePost={handleDeletePost}
           isAppInstalled={isAppInstalled}
           hasUpdateAvailable={updater.hasUpdateAvailable}
+          availableVersion={updater.availableVersion}
+          releaseInfo={updater.availableReleaseInfo}
           checkingUpdate={updater.checking}
           onCheckUpdate={() => updater.checkForUpdate({ manual: true })}
+          onApplyUpdateNow={updater.applyUpdateNow}
           onClose={() => setSettingsModalState({ open: false, section: 'theme' })}
           showToast={showToast}
         />
@@ -3931,6 +4073,7 @@ export default function App() {
           onRespondFriendRequest={handleRespondFriendRequest}
           onRemoveFriend={handleRemoveFriend}
           onSendMessage={handleSendChatMessage}
+          onRecallMessage={handleRecallChatMessage}
           onViewProfile={setProfileUser}
           onClose={() => setFriendsModalState({ open: false, chatUserId: null })}
         />

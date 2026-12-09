@@ -1,13 +1,16 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.28`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.29`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Cập nhật trong phiên bản `Ver.sw01.28`
-1. **Khắc phục triệt để lỗi không thể đăng ký tài khoản mới & nâng sức chứa lên hạn mức tối đa của gói miễn phí (~50.000+ tài khoản trên Firebase Spark 1 GiB):**
-   - Chuyển hoàn toàn xác thực đăng nhập & kiểm tra trùng ID sang truy vấn trực tiếp **1 lượt đọc Firestore** (`findUserByUsernameInFirestore` + `usernameLower`) thay vì tải toàn bộ bảng `users` vào trình duyệt; gỡ bỏ giới hạn trần 2.000 tài khoản.
-   - Nâng cấp `registerUserAccountInFirestore` tự động chuẩn hóa độ dài hợp lệ theo `firestore.rules`, tự thử lại khi mạng di động yếu, hiển thị lỗi rõ ràng trong `AuthModal.jsx` và giữ tài liệu user siêu gọn (~0,7 KB/tài khoản).
-2. **Tối ưu chịu tải 100+ User đăng nhập, đăng bài & tương tác đồng thời không giật lag (giảm >85% lượt đọc/ghi Firestore):**
-   - **0 lượt đọc Firestore trên màn hình Đăng nhập/Đăng ký** (chỉ mở kết nối thời gian thực sau khi đăng nhập).
-   - Loại bỏ `onSnapshot` toàn bảng `users` / `avatars` / `profiles` gây bão fan-out $N^2$; thay bằng lắng nghe riêng tài liệu của chính user + chỉ user đang `isOnline == true` kèm **debounce 450ms** và **ghi gộp 1 giao dịch IndexedDB duy nhất** (`saveAvatarsBatchToCache`, `saveProfilesBatchToCache`).
-   - Cô lập luồng `chats`, `friendRequests`, `notifications`, `reports`, `supportRequests` theo đúng `userId` và kích hoạt **Lazy Tab Listeners** (chỉ tải dữ liệu Lớp học / Nhóm / Kho tài liệu / Phúc lợi khi user mở đúng tab đó).
-   - Gộp sự kiện ẩn/hiện ứng dụng 15 giây & làm mát ghi trạng thái Online 3 phút để triệt tiêu bão ghi Firestore trên điện thoại.
+## Cập nhật trong phiên bản `Ver.sw01.29`
+1. **Mở rộng ô nhập mô tả tài liệu & khung soạn tin nhắn (4 dòng) kèm xác nhận lưu Kho tài liệu:**
+   - Mở rộng ô nhập mô tả trong mục **Chia sẻ tài liệu** (`<textarea rows={4}>`) và bổ sung hộp thoại xác nhận lại trước khi nhấn **Lưu vào Kho tài liệu**.
+   - Mở rộng ô nhập tin nhắn lên 4 dòng trong toàn bộ khung chat 1-1 (**Chat nổi**, **Bạn bè & Chat**) và **Thảo luận Nhóm** để nhập tin nhắn dài thoải mái.
+2. **Thu hồi tin nhắn cho tất cả User (xóa hoàn toàn khỏi hệ thống + xác nhận lại):**
+   - Mọi người dùng có thể bấm **Thu hồi** trên tin nhắn do mình gửi, xác nhận trong hộp thoại và xóa hoàn toàn tin nhắn khỏi hệ thống (`deleteDoc` trên Firestore kèm dự phòng xóa mềm).
+3. **Chỉnh sửa tài liệu trong mục Chia sẻ tài liệu (có xác nhận trước khi hoàn thành):**
+   - Bổ sung nút **Sửa** cho từng tài liệu trong Kho tài liệu để cập nhật tên, thư mục, đường dẫn và mô tả 4 dòng kèm hộp thoại xác nhận trước khi áp dụng.
+4. **Chặn sao chép văn bản im lặng toàn hệ thống (miễn trừ Phó Super Admin & Super Admin):**
+   - Chặn sao chép (`copy`, `cut`, chọn văn bản ngoài ô nhập, phím tắt `Ctrl/Cmd+C`) một cách im lặng không hiển thị thông báo cho toàn bộ tài khoản từ Admin trở xuống và thành viên.
+5. **Giao diện giới thiệu tính năng mới trực quan trong mục Cập nhật phiên bản mới:**
+   - Nâng cấp hộp thoại **Đã có phiên bản mới** và mục **Cài đặt → Cập nhật** với thẻ mô tả tính năng ngắn gọn, dễ hiểu, đồng bộ tự động từ `public/version.json`.

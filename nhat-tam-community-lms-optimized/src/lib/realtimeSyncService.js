@@ -480,6 +480,28 @@ export async function markChatMessagesReadInFirestore(messageIds) {
   );
 }
 
+// Thu hồi tin nhắn 1-1: xóa hoàn toàn bản ghi trên Firestore (kèm cơ chế dự phòng xóa mềm nếu Rules cũ chưa bật allow delete)
+export async function recallChatMessageInFirestore(msgId) {
+  if (!isFirebaseConfigured || !db || !msgId) return { ok: false, mode: 'none' };
+  const docRef = doc(db, getEnvCollection('chats'), String(msgId));
+  try {
+    await deleteDoc(docRef);
+    return { ok: true, mode: 'hard' };
+  } catch (hardErr) {
+    console.warn('[Sync] recallChatMessage deleteDoc fallback:', hardErr?.code || hardErr);
+    try {
+      await updateDoc(docRef, {
+        recalled: true,
+        recalledAt: Date.now()
+      });
+      return { ok: true, mode: 'soft' };
+    } catch (softErr) {
+      console.error('[Sync] recallChatMessage failed:', softErr);
+      return { ok: false, mode: 'error', code: softErr?.code || 'unknown' };
+    }
+  }
+}
+
 export function subscribeUserChatMessagesFromFirestore(userId, callback) {
   if (!isFirebaseConfigured || !db || !userId) return () => {};
   const collRef = collection(db, getEnvCollection('chats'));
@@ -499,7 +521,7 @@ export function subscribeUserChatMessagesFromFirestore(userId, callback) {
   const unsubSent = onSnapshot(
     query(collRef, where('fromId', '==', userId), limit(150)),
     (snap) => {
-      sentMsgs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      sentMsgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((m) => m.recalled !== true);
       emitMerged();
     },
     (err) => console.warn('[Sync] subscribeUserChats (sent):', err?.code || err?.message)
@@ -508,7 +530,7 @@ export function subscribeUserChatMessagesFromFirestore(userId, callback) {
   const unsubRecv = onSnapshot(
     query(collRef, where('toId', '==', userId), limit(150)),
     (snap) => {
-      recvMsgs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      recvMsgs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((m) => m.recalled !== true);
       emitMerged();
     },
     (err) => console.warn('[Sync] subscribeUserChats (recv):', err?.code || err?.message)
@@ -526,7 +548,7 @@ export function subscribeChatMessagesFromFirestore(callback) {
   return onSnapshot(
     q,
     (snap) => {
-      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((m) => m.recalled !== true);
       callback(list);
     },
     (err) => console.error('[Sync] subscribeChatMessages:', err)
@@ -565,6 +587,20 @@ export async function addGroupMessageToFirestore(groupId, message) {
     });
   } catch (err) {
     console.error('[Sync] addGroupMessage:', err);
+  }
+}
+
+export async function recallGroupMessageInFirestore(groupId, nextMessages) {
+  if (!isFirebaseConfigured || !db || !groupId || !Array.isArray(nextMessages)) return false;
+  try {
+    await updateDoc(doc(db, getEnvCollection('groups'), groupId), {
+      messages: nextMessages,
+      updatedAt: serverTimestamp()
+    });
+    return true;
+  } catch (err) {
+    console.error('[Sync] recallGroupMessage:', err);
+    return false;
   }
 }
 
