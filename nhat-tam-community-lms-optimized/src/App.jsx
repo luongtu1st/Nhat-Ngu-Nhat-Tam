@@ -99,6 +99,7 @@ import {
   subscribeUserSupportRequestsFromFirestore,
   saveClassToFirestore,
   deleteClassFromFirestore,
+  saveAttendanceFormsToFirestore,
   subscribeClassesFromFirestore,
   saveReportToFirestore,
   subscribeUserReportsFromFirestore
@@ -261,6 +262,11 @@ export default function App() {
   const usersLastDocRef = useRef(null);
   const usersDirFetchedAtRef = useRef(0);
   const [classes, setClasses] = useState(() => loadLocalState('nt_classes_v8', INITIAL_CLASSES));
+  const [attendanceForms, setAttendanceForms] = useState(() =>
+    loadLocalState('nt_attendance_forms_v34', [])
+  );
+  const attendanceFormsRef = useRef(attendanceForms);
+  attendanceFormsRef.current = attendanceForms;
   const [posts, setPosts] = useState(() =>
     isFirebaseConfigured ? [] : loadLocalState('nt_posts_v8', INITIAL_POSTS)
   );
@@ -662,6 +668,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [users]);
   useEffect(() => saveLocalState('nt_classes_v8', classes), [classes]);
+  useEffect(() => saveLocalState('nt_attendance_forms_v34', attendanceForms), [attendanceForms]);
   useEffect(() => {
     if (!isFirebaseConfigured) saveLocalState('nt_posts_v8', posts);
   }, [posts]);
@@ -1026,6 +1033,8 @@ export default function App() {
         String(b.id || '').localeCompare(String(a.id || ''))
       );
       setClasses(mergedList);
+    }, (cloudForms) => {
+      setAttendanceForms(Array.isArray(cloudForms) ? cloudForms : []);
     });
     return () => unsubClasses();
   }, [needClassesSync]);
@@ -2799,6 +2808,20 @@ export default function App() {
     [currentUser, showToast, t.common.delete]
   );
 
+  const handleSaveAttendanceForms = useCallback(
+    async (nextForms, toastText = '✓ Đã cập nhật mục Điểm danh!') => {
+      if (!currentUser) return false;
+      const effectiveRole = getEffectiveSystemRole(currentUser);
+      if (!isSuperOrDeputy(effectiveRole)) return false;
+      const safeList = Array.isArray(nextForms) ? nextForms : [];
+      setAttendanceForms(safeList);
+      await saveAttendanceFormsToFirestore(safeList);
+      showToast(toastText);
+      return true;
+    },
+    [currentUser, showToast]
+  );
+
   // Giáo viên thiện nguyện xin "Cấp quyền vào phòng học" (tối đa 1 lớp trên toàn hệ thống)
   const handleRequestClassroomAccess = useCallback(
     async (targetClass = null, previousClass = null) => {
@@ -3889,6 +3912,8 @@ export default function App() {
             <ClassesTab
               t={t}
               classes={classes}
+              attendanceForms={attendanceForms}
+              onSaveAttendanceForms={handleSaveAttendanceForms}
               users={users}
               currentUser={currentUser}
               focusTarget={classesFocusTarget}

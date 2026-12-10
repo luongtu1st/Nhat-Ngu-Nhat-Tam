@@ -255,7 +255,7 @@ export function HeaderMenuDropdown({
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold text-xs text-slate-900 truncate">
-                    {m.userGuideTitle || 'Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm'}
+                    {m.userGuideTitle || 'Hướng dẫn sử dụng Cộng đồng'}
                   </p>
                   <p className="text-[10px] text-slate-500 truncate">
                     {m.userGuideSub || 'Khám phá nhanh các tính năng hỗ trợ học tập'}

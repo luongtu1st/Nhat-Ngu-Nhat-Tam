@@ -47,7 +47,8 @@ export function LessonsTab({
 
   const [section, setSection] = useState(canSeeMaterials ? 'lessons' : 'vocab');
   // Bên trong mục "Giáo án": chuyển đổi giữa "Kho tài liệu" (giống Google Drive) và "Bài giảng"
-  const [lessonsSubTab, setLessonsSubTab] = useState(canAccessVault && !canSeeLessons ? 'vault' : 'plans');
+  const hasLessonPlans = Array.isArray(lessons) && lessons.length > 0;
+  const [lessonsSubTab, setLessonsSubTab] = useState(canAccessVault && (!canSeeLessons || !hasLessonPlans) ? 'vault' : 'plans');
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [lessonLevel, setLessonLevel] = useState('Tất cả');
   const [lessonQuery, setLessonQuery] = useState('');
@@ -82,10 +83,10 @@ export function LessonsTab({
       setSection('vocab');
       setSelectedLesson(null);
     }
-    if (!canSeeLessons && canAccessVault && lessonsSubTab === 'plans') {
+    if ((!canSeeLessons || !hasLessonPlans) && canAccessVault && lessonsSubTab === 'plans') {
       setLessonsSubTab('vault');
     }
-  }, [canSeeMaterials, canSeeLessons, canAccessVault, section, lessonsSubTab]);
+  }, [canSeeMaterials, canSeeLessons, hasLessonPlans, canAccessVault, section, lessonsSubTab]);
 
   const activeTopic = useMemo(
     () => vocabTopics.find((tp) => tp.id === selectedTopicId) || null,
@@ -192,7 +193,8 @@ export function LessonsTab({
       {/* MỤC 1: GIÁO ÁN (BÊN TRONG GỒM "BÀI GIẢNG" VÀ "KHO TÀI LIỆU") */}
       {canSeeMaterials && section === 'lessons' && (
         <div className="space-y-4">
-          {/* Sub-tab chọn Bài giảng / Kho tài liệu ngay bên trong mục Giáo án */}
+          {/* Sub-tab chọn Bài giảng / Kho tài liệu ngay bên trong mục Giáo án (ẩn tab bài giảng khi đã xoá giáo án mẫu) */}
+          {canSeeLessons && hasLessonPlans && (
           <div className="bg-white/95 rounded-2xl p-1.5 border border-slate-200 shadow-xs flex items-center gap-1.5">
             {canSeeLessons && (
               <button
@@ -226,6 +228,7 @@ export function LessonsTab({
               </button>
             )}
           </div>
+          )}
 
           {lessonsSubTab === 'vault' && canAccessVault ? (
             <DocumentVaultSection

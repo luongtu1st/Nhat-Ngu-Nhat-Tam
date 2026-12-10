@@ -113,10 +113,10 @@ function WelfareVisualCard() {
       <div className="rounded-xl bg-white border border-emerald-200 p-2.5 space-y-1 text-[10.5px]">
         <div className="flex items-center gap-1.5 font-extrabold text-emerald-800">
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-          <span>Giải thích chi tiết 100% câu hỏi &amp; chỉ rõ vì sao sai</span>
+          <span>Giải thích chi tiết 100%</span>
         </div>
         <p className="text-slate-600 leading-snug">
-          Ôn thi JLPT (N5–N1), 介護福祉士, 社会福祉士 kèm bộ lọc xem lại <strong>Câu sai</strong> giúp nhớ lâu ngay sau khi làm bài.
+          Ôn thi JLPT (N5–N1), 介護福祉士.
         </p>
       </div>
     </div>
@@ -171,7 +171,7 @@ export function UserGuideModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm"
+      aria-label="Hướng dẫn sử dụng Cộng đồng"
       className="fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
     >
       <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
@@ -187,7 +187,7 @@ export function UserGuideModal({
                 <span>Cẩm nang học tập trực quan</span>
               </div>
               <h3 className="font-extrabold text-base sm:text-lg leading-snug">
-                Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm
+                Hướng dẫn sử dụng Cộng đồng
               </h3>
               <p className="text-xs text-sky-100/90 mt-0.5">
                 Các tính năng nổi bật giúp bạn học tiếng Nhật hiệu quả mỗi ngày
@@ -235,7 +235,7 @@ export function UserGuideModal({
             <CommunityVisualCard />
 
             <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-              Bạn có thể đăng câu hỏi tiếng Nhật, chia sẻ mẹo học tập, đính kèm tối đa <strong>2 hình ảnh</strong> và gắn <strong>hashtag chủ đề</strong> (<code>#Hỏi &amp; đáp</code>, <code>#JLPT</code>, <code>#介護</code>, <code>#社会</code> hoặc tự tạo chủ đề mới) để mọi người dễ dàng tìm thấy và hỗ trợ nhanh nhất.
+              Bạn có thể đăng câu hỏi tiếng Nhật, chia sẻ mẹo học tập, đính kèm hình ảnh và gắn hashtag để mọi người dễ dàng tìm thấy và hỗ trợ nhanh nhất.
             </p>
           </section>
 
@@ -307,13 +307,13 @@ export function UserGuideModal({
 
             <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
               <li>
-                • <strong>🈴 Trung tâm Luyện đề:</strong> Thực hành <strong>100 bộ đề JLPT (N5–N1)</strong>, <strong>10 bộ đề 介護福祉士</strong> và <strong>10 bộ đề 社会福祉士</strong> kèm chế độ thi bấm giờ và lời giải chi tiết từng câu.
+                • <strong>🈴 Trung tâm Luyện đề:</strong> Thực hành 100 bộ đề JLPT (N5–N1), 10 bộ đề 介護福祉士 kèm lời giải chi tiết từng câu.
               </li>
               <li>
                 • <strong>📒 Tài liệu học tập:</strong> Mở và tải các giáo trình, đường dẫn học tập hữu ích được Ban quản trị chọn lọc chia sẻ.
               </li>
               <li>
-                • <strong>👑 Bảng xếp hạng (21 Bộ Quiz):</strong> Làm nhanh 20 câu ngẫu nhiên mỗi chủ đề để tích điểm, xem rõ <strong>vì sao chọn sai</strong> và đua Top cùng cộng đồng.
+                • <strong>👑 Bảng xếp hạng (Quiz):</strong> Làm nhanh 20 câu ngẫu nhiên mỗi chủ đề, và đua Top cùng cộng đồng.
               </li>
             </ul>
           </section>
@@ -337,7 +337,7 @@ export function UserGuideModal({
             <StudyToolsVisualCard />
 
             <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-              Lưu từ mới vào <strong>Từ vựng theo chủ đề</strong>, tạo <strong>Nhóm học tập</strong> cùng bạn bè, nhắn tin thoải mái bằng khung soạn <strong>4 dòng</strong> (hỗ trợ <strong>Thu hồi tin nhắn</strong> nếu gửi nhầm) và gửi yêu cầu bất cứ lúc nào qua nút <strong>☎️ Liên hệ Admin</strong>.
+              Lưu từ mới vào Từ vựng theo chủ đề, tạo Nhóm học tập cùng bạn bè, nhắn tin thoải mái và gửi yêu cầu bất cứ lúc nào qua nút ☎️ Liên hệ Admin.
             </p>
           </section>
         </div>

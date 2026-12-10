@@ -1,15 +1,15 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.33`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.34`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Cập nhật & Vá lỗi trong phiên bản `Ver.sw01.33`
-1. **Nâng cấp Kho tài liệu (`DocumentVaultSection.jsx`, `WelfareTab.jsx`, `App.jsx`):**
-   - Đổi nút **“Đã chia sẻ (Phúc lợi)”** thành **“Huỷ chia sẻ”** và bổ sung hộp thoại xác nhận khi huỷ chia sẻ khỏi mục `📒 Tài liệu học tập`.
-   - Phân quyền chặt chẽ: chỉ **Phó Super Admin** và **Super Admin** nhìn thấy và sử dụng các nút **Chia sẻ**, **Huỷ chia sẻ** và **Sửa**; từ Admin trở xuống ẩn hoàn toàn.
-   - Đổi chữ **“Mở / Tải về”** thành **“Mở”**.
-   - Bổ sung chức năng **cập nhật ảnh đại diện cho Tệp** (tự nén gọn `240×240`) trong cả khung chia sẻ mới lẫn chỉnh sửa, hiển thị đồng bộ ở Kho tài liệu và tab Phúc lợi.
-2. **Sửa triệt để lỗi chỉnh sửa không hiển thị ngay phải tải lại trang (`uiTranslator.js`, `documentVaultService.js`, `App.jsx`):**
-   - Tối ưu `UiDomTranslator` không ghi đè văn bản React vừa cập nhật và tắt `MutationObserver` khi đang ở tiếng Việt, kết hợp `vaultFilesRef` và lọc trường `undefined` khi ghi Firestore.
-3. **Đổi khung màu đen trong mục Giáo án sang xanh navy đậm dịu mắt (`LessonsTab.jsx`, `DocumentVaultSection.jsx`)** và đồng bộ cơ chế chặn copy im lặng.
-4. **Thay mục “Cập nhật phiên bản mới” trong Menu bằng “Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm” (`HeaderMenuDropdown.jsx`, `UserGuideModal.jsx`, `i18n.js`):**
-   - Giao diện hướng dẫn trực quan kèm hình minh họa cho các tính năng học tập nổi bật (Cộng đồng + Hashtag, Lớp học + Liên hệ Admin xếp lớp, Tab Phúc lợi, Sổ từ vựng & Nhóm/Chat).
+## Cập nhật trong phiên bản `Ver.sw01.34`
+1. **Xoá toàn bộ “giáo án bài giảng” mẫu (`lessonsArchive.js`, `initialData.js`, `LessonsTab.jsx`):**
+   - Dọn sạch dữ liệu giáo án mẫu và tự động mở thẳng **📚 Kho tài liệu** trong mục Giáo án.
+2. **Tinh gọn văn bản “Hướng dẫn sử dụng Cộng đồng” & khung đăng bài (`UserGuideModal.jsx`, `HeaderMenuDropdown.jsx`, `i18n.js`):**
+   - Đổi tên mục thành **“Hướng dẫn sử dụng Cộng đồng”**, rút gọn toàn bộ mô tả ngắn gọn, rõ ràng và tối giản placeholder đăng bài Cộng đồng.
+3. **Tối giản bộ chọn trình độ tiếng Nhật (`ClassesTab.jsx`):**
+   - Gỡ bỏ các ký tự đặc biệt `5⃣ 4⃣ 3⃣ 2⃣ 1⃣`, chỉ giữ lại chữ **N5, N4, N3, N2, N1** sắc nét, dễ nhìn.
+4. **Rà soát & chuẩn hóa 100% nội dung tiếng Nhật trên toàn hệ thống (`nhatTamQuizCollections.js`, `jlptExamBank.js`, `welfareData.js`):**
+   - Sửa chuẩn ngữ pháp N1 (`嬉しさのあまり`, `信頼するに足る人物`), sửa chuẩn ngữ pháp N4 (`テーブルの上に資料が並べてあります`), sửa thuật ngữ văn hóa (`立て箸`), cập nhật độ chính xác câu `成人の日 / 二十歳のつどい` và làm rõ phạm vi y tế `喀痰吸引`.
+5. **Thêm mục “Điểm danh” kèm link Google Form (`ClassesTab.jsx`, `realtimeSyncService.js`, `App.jsx`):**
+   - Chèn mục **Điểm danh** với giao diện xanh ngọc dịu mắt ngay dưới **Lịch Lớp Học Trực Tuyến** và trên **Lớp tiếng Nhật**, cho phép Phó Super Admin / Super Admin thêm, sửa, xoá link Google Form đồng bộ thời gian thực cho tất cả người dùng cùng sử dụng.

@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.33",
-  "releasedAt": "2026-12-11T00:50:00.000Z",
-  "headline": "Kho tài liệu thông minh hơn với ảnh đại diện Tệp, Huỷ chia sẻ, cập nhật tức thì & Hướng dẫn trực quan!",
+  "version": "Ver.sw01.34",
+  "releasedAt": "2026-12-11T02:15:00.000Z",
+  "headline": "Thêm mục Điểm danh Google Form trực quan, tối giản N5–N1 & chuẩn hóa 100% tiếng Nhật!",
   "highlights": [
     {
-      "icon": "🖼️",
-      "title": "Ảnh đại diện cho Tệp & Huỷ chia sẻ có xác nhận",
-      "desc": "Cập nhật ảnh đại diện trực quan cho tài liệu, thêm nút Huỷ chia sẻ có xác nhận và phân quyền chặt cho Phó / Super Admin."
+      "icon": "📋",
+      "title": "Mục Điểm danh Google Form ngay trong Lớp học",
+      "desc": "Đặt ngay dưới Lịch Lớp Học Trực Tuyến để Admin gắn link Google Form và tất cả thành viên điểm danh nhanh chóng."
     },
     {
-      "icon": "⚡",
-      "title": "Chỉnh sửa hiển thị tức thì (0ms) không cần tải lại trang",
-      "desc": "Khắc phục triệt để lỗi đồng bộ DOM khiến chỉnh sửa tài liệu, lớp học và bài đăng không cập nhật ngay."
+      "icon": "✨",
+      "title": "Giao diện chọn trình độ N5 – N1 tối giản, gọn đẹp",
+      "desc": "Gỡ bỏ các ký tự đặc biệt thừa, chỉ giữ nhãn N5, N4, N3, N2, N1 rõ ràng và dễ nhìn trên mọi thiết bị."
     },
     {
-      "icon": "📘",
-      "title": "Khung mục Giáo án xanh đậm dịu mắt",
-      "desc": "Thay toàn bộ khung đen sang màu xanh navy đậm tinh tế, dễ nhìn trên cả điện thoại và máy tính."
+      "icon": "🇯🇵",
+      "title": "Rà soát chuẩn xác 100% nội dung tiếng Nhật",
+      "desc": "Chỉnh sửa các điểm ngữ pháp, thuật ngữ văn hóa & y tế tiếng Nhật trong Quiz, JLPT và 介護福祉士."
     },
     {
       "icon": "🧭",
-      "title": "Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm trực quan trong Menu",
-      "desc": "Giới thiệu nhanh các tính năng hỗ trợ học tập kèm hình minh họa sinh động cho học viên mới."
+      "title": "Gọn nhẹ hơn với Hướng dẫn sử dụng Cộng đồng",
+      "desc": "Xoá toàn bộ giáo án bài giảng mẫu và tinh gọn văn bản hướng dẫn, khung đăng bài dễ hiểu."
     }
   ]
 }
