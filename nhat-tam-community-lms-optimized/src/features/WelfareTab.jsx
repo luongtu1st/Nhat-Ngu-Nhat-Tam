@@ -1,4 +1,4 @@
-import React, { useState, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   BookOpen, HeartHandshake, GraduationCap, ChevronRight,
   Loader2, ExternalLink, ArrowLeft, Download, Search
@@ -53,6 +53,12 @@ export function WelfareTab({
 }) {
   const [activeFolder, setActiveFolder] = useState(() => (selectedTrack ? 'exams' : null));
   const [materialQuery, setMaterialQuery] = useState('');
+
+  useEffect(() => {
+    if (selectedTrack) {
+      setActiveFolder('exams');
+    }
+  }, [selectedTrack]);
 
   const sharedStudyMaterials = useMemo(() => {
     const q = materialQuery.trim().toLowerCase();

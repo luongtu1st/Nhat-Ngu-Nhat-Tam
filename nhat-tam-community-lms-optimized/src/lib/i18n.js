@@ -186,7 +186,6 @@ export const TRANSLATIONS = {
     },
     welfare: {
       hubTitle: 'Trung tâm Luyện đề',
-      hubSubtitle: '',
       folderExamsTitle: 'Trung tâm Luyện đề',
       folderExamsDesc: '120 bộ đề luyện thi JLPT (N5–N1), 介護福祉士 và 社会福祉士 chuẩn Quốc gia.',
       folderMaterialsTitle: 'Tài liệu học tập',
@@ -585,7 +584,6 @@ export const TRANSLATIONS = {
     },
     welfare: {
       hubTitle: '試験対策センター',
-      hubSubtitle: '',
       folderExamsTitle: '試験対策センター',
       folderExamsDesc: 'JLPT（N5〜N1）・介護福祉士・社会福祉士の厳選問題セット全120回分。',
       folderMaterialsTitle: '学習資料',
@@ -984,7 +982,6 @@ export const TRANSLATIONS = {
     },
     welfare: {
       hubTitle: 'Exam Prep Center',
-      hubSubtitle: '',
       folderExamsTitle: 'Exam Practice Center',
       folderExamsDesc: '120 official-style practice sets for JLPT (N5–N1), Kaigo Fukushishi, and Shakai Fukushishi.',
       folderMaterialsTitle: 'Study Materials',
@@ -1383,7 +1380,6 @@ export const TRANSLATIONS = {
     },
     welfare: {
       hubTitle: '考试备考中心',
-      hubSubtitle: '',
       folderExamsTitle: '真题训练中心',
       folderExamsDesc: 'JLPT（N5–N1）、介护福祉士与社会福祉士共 120 套精选真题。',
       folderMaterialsTitle: '学习资料',

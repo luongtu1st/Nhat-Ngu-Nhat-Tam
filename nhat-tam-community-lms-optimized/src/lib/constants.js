@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.31';
+export const APP_VERSION = 'Ver.sw01.32';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Giao diện Phúc lợi tinh gọn tập trung & Khung Chat xanh nhạt dịu mắt, dễ đọc!',
+  headline: 'Rà soát & vá triệt để 10 lỗi hệ thống — ổn định build, đa ngôn ngữ & báo cáo chuẩn xác!',
   highlights: [
     {
-      icon: '🎯',
-      title: 'Không gian Phúc lợi & Luyện đề tinh gọn',
-      desc: 'Loại bỏ các nhãn thừa, rút gọn nút Quay lại và tiêu đề Trung tâm Luyện đề giúp tập trung tối đa khi ôn thi.'
+      icon: '🛠️',
+      title: 'Ổn định bản dựng & đa ngôn ngữ sau đăng nhập',
+      desc: 'Sửa triệt để lỗi kiểm tra khóa i18n khi build và bật dịch tự động toàn giao diện ngay sau khi đăng nhập.'
     },
     {
-      icon: '🛡️',
-      title: 'Xác nhận an toàn khi làm đề & rời đề',
-      desc: 'Bổ sung hộp thoại xác nhận trước khi Bắt đầu làm đề và khi bấm quay lại Danh sách bộ đề.'
+      icon: '📊',
+      title: 'Báo cáo tổng kết Quiz & đồng bộ phân trang chuẩn xác',
+      desc: 'Khắc phục số câu nắm vững Quiz trong Excel/CSV và chống hoàn tác bài viết/tài liệu cũ đã phân trang.'
+    },
+    {
+      icon: '🔗',
+      title: 'Sửa lỗi Copy link mời bạn & tối ưu quyền Admin',
+      desc: 'Nút Copy link hoạt động mượt trên iOS/WebView và miễn trừ copy chuẩn cho Phó Super Admin & Super Admin.'
     },
     {
       icon: '💬',
-      title: 'Nút Chat & Khung tin nhắn xanh nhạt dịu mắt',
-      desc: 'Chuyển sang nền xanh nhạt nhẹ nhàng với chữ đậm rõ nét giúp đọc tin nhắn lâu không mỏi mắt.'
-    },
-    {
-      icon: '⚡',
-      title: 'Trải nghiệm mượt mà trên mọi thiết bị',
-      desc: 'Tối ưu thao tác trên điện thoại và máy tính cho học viên & giáo viên thiện nguyện.'
+      title: 'Đồng bộ giao diện Chat & thông báo xanh nhạt dịu mắt',
+      desc: 'Hoàn thiện đồng hồ thi bấm giờ an toàn, điều hướng Luyện đề nhanh và popup tin nhắn xanh nhạt dễ đọc.'
     }
   ]
 };

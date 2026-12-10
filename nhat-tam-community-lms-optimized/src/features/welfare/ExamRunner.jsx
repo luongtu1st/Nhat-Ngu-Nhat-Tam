@@ -36,23 +36,24 @@ export function ExamRunner({
   }, [examSet.id, examSet.durationSec]);
 
   useEffect(() => {
-    if (!mockRunning || mockSubmitted) return;
+    if (!mockRunning || mockSubmitted) return undefined;
     const timer = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          setMockSubmitted(true);
-          setMockRunning(false);
-          const allChecked = {};
-          questions.forEach((q) => { allChecked[q.id] = true; });
-          setCheckedMap(allChecked);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(timer);
-  }, [mockRunning, mockSubmitted, questions]);
+  }, [mockRunning, mockSubmitted]);
+
+  // Tự động nộp bài & chấm điểm an toàn khi đồng hồ về 0
+  useEffect(() => {
+    if (!mockRunning || mockSubmitted || secondsLeft > 0) return;
+    setMockSubmitted(true);
+    setMockRunning(false);
+    const allChecked = {};
+    questions.forEach((q) => {
+      allChecked[q.id] = true;
+    });
+    setCheckedMap(allChecked);
+  }, [mockRunning, mockSubmitted, secondsLeft, questions]);
 
   const isQuestionCorrect = (q, ansMap = selectedAnswers) => {
     const chosen = [...(ansMap[q.id] || [])].sort((a, b) => a - b);
