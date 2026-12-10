@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.32",
-  "releasedAt": "2026-12-10T14:35:00.000Z",
-  "headline": "Rà soát & vá triệt để 10 lỗi hệ thống — ổn định build, đa ngôn ngữ & báo cáo chuẩn xác!",
+  "version": "Ver.sw01.33",
+  "releasedAt": "2026-12-11T00:50:00.000Z",
+  "headline": "Kho tài liệu thông minh hơn với ảnh đại diện Tệp, Huỷ chia sẻ, cập nhật tức thì & Hướng dẫn trực quan!",
   "highlights": [
     {
-      "icon": "🛠️",
-      "title": "Ổn định bản dựng & đa ngôn ngữ sau đăng nhập",
-      "desc": "Sửa triệt để lỗi kiểm tra khóa i18n khi build và bật dịch tự động toàn giao diện ngay sau khi đăng nhập."
+      "icon": "🖼️",
+      "title": "Ảnh đại diện cho Tệp & Huỷ chia sẻ có xác nhận",
+      "desc": "Cập nhật ảnh đại diện trực quan cho tài liệu, thêm nút Huỷ chia sẻ có xác nhận và phân quyền chặt cho Phó / Super Admin."
     },
     {
-      "icon": "📊",
-      "title": "Báo cáo tổng kết Quiz & đồng bộ phân trang chuẩn xác",
-      "desc": "Khắc phục số câu nắm vững Quiz trong Excel/CSV và chống hoàn tác bài viết/tài liệu cũ đã phân trang."
+      "icon": "⚡",
+      "title": "Chỉnh sửa hiển thị tức thì (0ms) không cần tải lại trang",
+      "desc": "Khắc phục triệt để lỗi đồng bộ DOM khiến chỉnh sửa tài liệu, lớp học và bài đăng không cập nhật ngay."
     },
     {
-      "icon": "🔗",
-      "title": "Sửa lỗi Copy link mời bạn & tối ưu quyền Admin",
-      "desc": "Nút Copy link hoạt động mượt trên iOS/WebView và miễn trừ copy chuẩn cho Phó Super Admin & Super Admin."
+      "icon": "📘",
+      "title": "Khung mục Giáo án xanh đậm dịu mắt",
+      "desc": "Thay toàn bộ khung đen sang màu xanh navy đậm tinh tế, dễ nhìn trên cả điện thoại và máy tính."
     },
     {
-      "icon": "💬",
-      "title": "Đồng bộ giao diện Chat & thông báo xanh nhạt dịu mắt",
-      "desc": "Hoàn thiện đồng hồ thi bấm giờ an toàn, điều hướng Luyện đề nhanh và popup tin nhắn xanh nhạt dễ đọc."
+      "icon": "🧭",
+      "title": "Hướng dẫn sử dụng Nhật Ngữ Nhất Tâm trực quan trong Menu",
+      "desc": "Giới thiệu nhanh các tính năng hỗ trợ học tập kèm hình minh họa sinh động cho học viên mới."
     }
   ]
 }
