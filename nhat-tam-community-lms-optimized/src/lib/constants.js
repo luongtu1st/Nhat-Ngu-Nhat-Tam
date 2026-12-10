@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.30';
+export const APP_VERSION = 'Ver.sw01.31';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Chuẩn hóa 100% kho câu hỏi Quiz & Luyện đề kèm giải thích chi tiết từng câu!',
+  headline: 'Giao diện Phúc lợi tinh gọn tập trung & Khung Chat xanh nhạt dịu mắt, dễ đọc!',
   highlights: [
     {
-      icon: '✅',
-      title: 'Rà soát & chuẩn hóa 628 câu hỏi',
-      desc: 'Sửa triệt để các câu hỏi sai ngữ pháp, mơ hồ hoặc lệch số đáp án trong Quiz, JLPT, 介護 và 社会福祉士.'
+      icon: '🎯',
+      title: 'Không gian Phúc lợi & Luyện đề tinh gọn',
+      desc: 'Loại bỏ các nhãn thừa, rút gọn nút Quay lại và tiêu đề Trung tâm Luyện đề giúp tập trung tối đa khi ôn thi.'
     },
     {
-      icon: '💡',
-      title: 'Giải thích rõ ràng & chỉ rõ vì sao sai',
-      desc: '100% câu hỏi đều có lời giải tiếng Việt ngắn gọn, kèm mục phân tích nhanh lý do chọn sai và bộ lọc xem lại câu sai.'
+      icon: '🛡️',
+      title: 'Xác nhận an toàn khi làm đề & rời đề',
+      desc: 'Bổ sung hộp thoại xác nhận trước khi Bắt đầu làm đề và khi bấm quay lại Danh sách bộ đề.'
     },
     {
-      icon: '🔕',
-      title: 'Hết lặp thông báo đã xem khi tải lại trang',
-      desc: 'Khắc phục triệt để lỗi tự bật lại popup tin nhắn và thông báo cũ mỗi khi làm mới ứng dụng.'
+      icon: '💬',
+      title: 'Nút Chat & Khung tin nhắn xanh nhạt dịu mắt',
+      desc: 'Chuyển sang nền xanh nhạt nhẹ nhàng với chữ đậm rõ nét giúp đọc tin nhắn lâu không mỏi mắt.'
     },
     {
-      icon: '🚀',
-      title: 'Trải nghiệm học tập tập trung, mượt mà',
-      desc: 'Tối ưu đồng bộ thời gian thực trên điện thoại giúp học viên ôn luyện nhanh và chính xác hơn.'
+      icon: '⚡',
+      title: 'Trải nghiệm mượt mà trên mọi thiết bị',
+      desc: 'Tối ưu thao tác trên điện thoại và máy tính cho học viên & giáo viên thiện nguyện.'
     }
   ]
 };
