@@ -674,7 +674,7 @@ export const FeedTab = memo(function FeedTab({
         </div>
 
         <p className="rounded-xl bg-white/12 border border-white/20 p-3 text-xs leading-relaxed text-white/95">
-          {t.freeNoticeBody}
+          {renderHighlightedFreeNotice(t.freeNoticeBody)}
         </p>
       </section>
 
