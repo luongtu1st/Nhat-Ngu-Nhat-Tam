@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.40';
+export const APP_VERSION = 'Ver.sw01.41';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Sửa lỗi mở 💬 🌐 trên máy tính, phóng to nút xoay ⭐️ & bảo vệ tài khoản khi chuyển thiết bị!',
+  headline: 'Sắp xếp vị trí tài liệu, thư mục con phân quyền & Học cùng Nhất Tâm (chế độ Khách)!',
   highlights: [
     {
-      icon: '🛡️',
-      title: 'Bảo vệ tài khoản an toàn khi đăng nhập thiết bị khác',
-      desc: 'Tự động đồng bộ & giữ vẹn nguyên dữ liệu tài khoản trên Firestore và bộ nhớ đệm khi đăng xuất và chuyển sang thiết bị mới.'
+      icon: '↕️',
+      title: 'Sắp xếp lại vị trí dữ liệu & tài liệu toàn hệ thống',
+      desc: 'Phó Super Admin & Super Admin có thể sắp xếp lại thứ tự thư mục, tệp tài liệu, bài giảng và chủ đề kèm 2 lớp xác nhận an toàn.'
     },
     {
-      icon: '💬',
-      title: 'Mở mượt khung 💬 Chat & 🌐 Thông báo trên máy tính',
-      desc: 'Khắc phục hoàn toàn lỗi xung đột transform nút xoay khiến khung 💬 và 🌐 không bật lên trên trình duyệt PC.'
+      icon: '📂',
+      title: 'Mở rộng Thư mục con & Duyệt quyền từng thư mục',
+      desc: 'Tạo thư mục mới, up tài liệu và chia sẻ tài liệu ngay bên trong thư mục có sẵn, kèm quy trình duyệt quyền riêng cho Giáo viên thiện nguyện.'
     },
     {
-      icon: '⭐️',
-      title: 'Phóng to cân đối 4 nút 💬 🌐 ☎️ ❤️ & chống biến mất khi bấm lệch',
-      desc: 'Nâng kích thước nút ⭐️ (48px) và 4 nút con (44px) kèm vùng đệm đón chạm bán nguyệt giúp bấm chính xác, không bị thu gọn nhầm.'
+      icon: '✨',
+      title: 'Ra mắt mục “Học cùng Nhất Tâm” & Chia sẻ bài học',
+      desc: 'Học từ vựng miễn phí ngay cả khi chưa tạo tài khoản (chế độ Khách) qua đường link chia sẻ riêng theo từng bài học.'
     },
     {
-      icon: '📚',
-      title: 'Giữ trọn 100 bộ đề JLPT (20 câu/đề, random mỗi lượt)',
-      desc: 'Bao gồm đầy đủ nâng cấp 310 câu hỏi JLPT học thuật (N5–N1) xáo trộn ngẫu nhiên ở từng lượt làm bài.'
+      icon: '🌐',
+      title: 'Đồng bộ 4 ngôn ngữ (VI / JP / EN / ZH) & Vận hành mượt mà',
+      desc: 'Toàn bộ tính năng mới được dịch chuẩn bản xứ và tối ưu bộ nhớ chống giật, rung, lag trên Web, iOS và Android.'
     }
   ]
 };
