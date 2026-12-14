@@ -495,7 +495,17 @@ export const TRANSLATIONS = {
       guideFeedDesc: 'Đăng bài hỏi đáp ngữ pháp, JLPT, 介護, 社会 và chia sẻ kinh nghiệm học tiếng Nhật cùng cộng đồng.',
       guideClassesDesc: 'Lớp học tiếng Nhật (N5–N1), Lớp 介護 và Lớp Tự học trực tuyến miễn phí 100% khung giờ 21:00–22:30 giờ Nhật.',
       guideWelfareDesc: '120 bộ đề luyện thi JLPT / 介護福祉士 / 社会福祉士, Kho tài liệu học tập và 21 Bộ sưu tập Quiz xếp hạng.',
-      guideVocabDesc: 'Học từ vựng chọn lọc trong “Học cùng Nhất Tâm” và tự xây dựng Sổ tay từ vựng cá nhân.'
+      guideVocabDesc: 'Học từ vựng chọn lọc trong “Học cùng Nhất Tâm” và tự xây dựng Sổ tay từ vựng cá nhân.',
+      comingSoonLabel: 'Đang chờ ra mắt',
+      comingSoonShort: 'Đang chờ ra mắt — Nội dung đang được đội ngũ Nhất Tâm biên soạn.',
+      comingSoonDesc: 'Đội ngũ giáo viên thiện nguyện Nhật Ngữ Nhất Tâm đang biên soạn bộ bài học và Flashcard cho mục này. Vui lòng quay lại sau nhé!',
+      lessonsUnit: 'bài học',
+      openFolderBtn: 'Mở thư mục',
+      weekPrefix: 'Tuần',
+      dayPrefix: 'Ngày',
+      searchLessonPlaceholder: 'Tìm bài học, chữ Hán, cách đọc hoặc âm Hán Việt...',
+      noMatchingLesson: 'Không tìm thấy bài học phù hợp.',
+      shuffleCardsBtn: 'Xáo trộn thẻ'
     },
     adminConfirm: {
       title: 'Xác nhận thay đổi quyền tài khoản',
@@ -1047,7 +1057,17 @@ export const TRANSLATIONS = {
       guideFeedDesc: '日本語の疑問を質問したり、JLPT・介護・社会福祉の学習体験を仲間と共有できます。',
       guideClassesDesc: '日本語クラス（N5〜N1）・介護クラス・自習クラスを完全無料で受講できます（日本時間 21:00〜22:30）。',
       guideWelfareDesc: 'JLPT・介護福祉士・社会福祉士の全120問題セット、共有学習資料、21テーマのランキングクイズを搭載。',
-      guideVocabDesc: '「一心と学ぼう」の厳選レッスンに加え、自分だけのマイ単語帳を作成できます。'
+      guideVocabDesc: '「一心と学ぼう」の厳選レッスンに加え、自分だけのマイ単語帳を作成できます。',
+      comingSoonLabel: '公開予定（準備中）',
+      comingSoonShort: '公開予定 — 一心講師チームが丁寧に教材を作成しています。',
+      comingSoonDesc: '一心日本語ボランティア講師チームが本カテゴリーのレッスンとフラッシュカードを準備中です。公開までしばらくお待ちください！',
+      lessonsUnit: '課',
+      openFolderBtn: 'フォルダを開く',
+      weekPrefix: '第',
+      dayPrefix: '日',
+      searchLessonPlaceholder: 'レッスン・漢字・読み方で検索...',
+      noMatchingLesson: '該当するレッスンが見つかりません。',
+      shuffleCardsBtn: 'カードをシャッフル'
     },
     adminConfirm: {
       title: 'アカウント権限変更の確認',
@@ -1599,7 +1619,17 @@ export const TRANSLATIONS = {
       guideFeedDesc: 'Ask grammar, JLPT, Kaigo, and Shakai questions and share study tips with the community.',
       guideClassesDesc: 'Join 100% free Japanese (N5–N1), Kaigo, and Self-Study live classes (21:00–22:30 JST).',
       guideWelfareDesc: '120 exam sets for JLPT / Kaigo / Shakai, shared study materials, and 21 ranked Quiz collections.',
-      guideVocabDesc: 'Study curated lessons in “Learn with Nhat Tam” and build your personal vocabulary notebook.'
+      guideVocabDesc: 'Study curated lessons in “Learn with Nhat Tam” and build your personal vocabulary notebook.',
+      comingSoonLabel: 'Coming Soon',
+      comingSoonShort: 'Coming Soon — Lessons & flashcards are being crafted by Nhat Tam teachers.',
+      comingSoonDesc: 'Our volunteer teaching team is preparing curated lessons and flashcards for this section. Please check back soon!',
+      lessonsUnit: 'lessons',
+      openFolderBtn: 'Open Folder',
+      weekPrefix: 'Week',
+      dayPrefix: 'Day',
+      searchLessonPlaceholder: 'Search lessons, Kanji, readings, or meanings...',
+      noMatchingLesson: 'No matching lessons found.',
+      shuffleCardsBtn: 'Shuffle Cards'
     },
     adminConfirm: {
       title: 'Confirm Account Role Change',
@@ -2151,7 +2181,17 @@ export const TRANSLATIONS = {
       guideFeedDesc: '发布语法、JLPT、介护与社会福祉问答，与社区伙伴互动交流。',
       guideClassesDesc: '免费参与日语（N5–N1）、介护与自习在线直播课（日本时间 21:00–22:30）。',
       guideWelfareDesc: '涵盖 JLPT/介护/社会福祉士共 120 套真题、共享学习资料及 21 套积分排行榜问答。',
-      guideVocabDesc: '在「与一心同行学习」中精学核心词汇，并随时积累个人专属生词本。'
+      guideVocabDesc: '在「与一心同行学习」中精学核心词汇，并随时积累个人专属生词本。',
+      comingSoonLabel: '敬请期待',
+      comingSoonShort: '敬请期待 — 一心志愿教师团队正在精心编写本模块内容。',
+      comingSoonDesc: '一心志愿教师团队正在编写该分类的精选课程与记忆闪卡，敬请期待后续更新！',
+      lessonsUnit: '课',
+      openFolderBtn: '打开文件夹',
+      weekPrefix: '第',
+      dayPrefix: '天',
+      searchLessonPlaceholder: '按课程、汉字、读音或释义搜索...',
+      noMatchingLesson: '未找到符合条件的课程。',
+      shuffleCardsBtn: '打乱闪卡顺序'
     },
     adminConfirm: {
       title: '确认更改账号权限',

@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { TRANSLATIONS } from '../lib/i18n';
 import { loadAuthSession, loadLocalState, saveLocalState } from '../lib/storage';
-import { getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
+import { getLearnFolderById, getLearnFolderParamFromUrl, getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
 import { LearnWithNhatTamSection } from '../features/LearnWithNhatTamSection';
 import { AboutTab } from '../features/AboutTab';
 import { LanguageFlagSwitcher } from './LanguageFlagSwitcher';
@@ -18,6 +18,9 @@ import { getThemeById } from '../lib/themes';
 export function GuestLearnEntryGate({ children }) {
   const sharedLessonId = useMemo(() => getLearnLessonParamFromUrl(), []);
   const sharedLesson = useMemo(() => getLearnLessonById(sharedLessonId), [sharedLessonId]);
+  const sharedFolderId = useMemo(() => getLearnFolderParamFromUrl(), []);
+  const sharedFolder = useMemo(() => getLearnFolderById(sharedFolderId), [sharedFolderId]);
+  const hasSharedEntry = Boolean(sharedLesson || sharedFolder);
   const [hasAuthSession] = useState(() => Boolean(loadAuthSession()));
   const [handoffToAppLogin, setHandoffToAppLogin] = useState(false);
 
@@ -29,7 +32,7 @@ export function GuestLearnEntryGate({ children }) {
   const [toastMsg, setToastMsg] = useState('');
   const menuRef = useRef(null);
 
-  const isGuestSessionActive = Boolean(sharedLesson && !hasAuthSession && !handoffToAppLogin);
+  const isGuestSessionActive = Boolean(hasSharedEntry && !hasAuthSession && !handoffToAppLogin);
 
   useEffect(() => {
     saveLocalState('nt_lang_v14', lang);
@@ -58,7 +61,7 @@ export function GuestLearnEntryGate({ children }) {
     setTimeout(() => setToastMsg(''), 3000);
   };
 
-  if (!sharedLesson || hasAuthSession) {
+  if (!hasSharedEntry || hasAuthSession) {
     return children;
   }
 
@@ -403,7 +406,8 @@ export function GuestLearnEntryGate({ children }) {
               lang={lang}
               currentUser={null}
               isGuestMode
-              lockedLessonId={sharedLesson.id}
+              lockedLessonId={sharedLesson ? sharedLesson.id : null}
+              lockedFolderId={sharedFolder ? sharedFolder.id : null}
               onRequireLogin={openLoginForLockedTab}
               showToast={showToast}
             />

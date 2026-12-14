@@ -1,13 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   ArrowLeft, Share2, Copy, Check, X, Sparkles, BookOpen,
-  RotateCw, BookmarkPlus, CheckCircle2, ChevronLeft, ChevronRight, Lock
+  RotateCw, BookmarkPlus, CheckCircle2, ChevronLeft, ChevronRight,
+  Lock, Search, Shuffle, Clock, Lightbulb
 } from 'lucide-react';
 import {
-  LEARN_WITH_NHAT_TAM_LESSONS,
+  LEARN_LEVELS,
+  buildLearnFolderShareUrl,
   buildLearnShareUrl,
+  getLearnFolderById,
   getLearnLessonById,
-  getLocalizedLessonField
+  getLessonsForSubfolder,
+  getLocalizedLessonField,
+  getSubfoldersByLevel
 } from '../data/learnWithNhatTamData';
 import { TOPIC_COLOR_STYLES } from '../data/vocabTopics';
 import { copyTextSafely } from '../lib/deviceNotifications';
@@ -18,72 +23,172 @@ import {
   useReorderController
 } from '../components/ReorderControls';
 
+function shuffleArrayCopy(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function LearnWithNhatTamSection({
   t,
   lang = 'vi',
   currentUser = null,
   isGuestMode = false,
   lockedLessonId = null,
+  lockedFolderId = null,
   initialLessonId = null,
+  initialFolderId = null,
   onBackToVocab,
   onSaveWordToPersonal,
   onRequireLogin,
   showToast
 }) {
   const lt = t?.learnTogether || {};
-  const [selectedLessonId, setSelectedLessonId] = useState(() => lockedLessonId || initialLessonId || null);
+
+  const initialResolvedLesson = useMemo(
+    () => getLearnLessonById(lockedLessonId || initialLessonId),
+    [lockedLessonId, initialLessonId]
+  );
+  const initialResolvedFolder = useMemo(
+    () => getLearnFolderById(lockedFolderId || initialFolderId || initialResolvedLesson?.folderId),
+    [lockedFolderId, initialFolderId, initialResolvedLesson]
+  );
+
+  // Dòng đầu tiên: 5 thư mục N5 | N4 | N3 | N2 | N1 xếp thẳng hàng ngang
+  const [selectedLevel, setSelectedLevel] = useState(
+    () => initialResolvedFolder?.level || initialResolvedLesson?.level || 'N3'
+  );
+  // Thư mục con đang mở (VD: 'kanji_N3', 'vocab_N5'...)
+  const [selectedFolderId, setSelectedFolderId] = useState(
+    () => lockedFolderId || initialFolderId || initialResolvedLesson?.folderId || null
+  );
+  // Bài học cụ thể đang mở (VD: 'n3_k_w1_d1')
+  const [selectedLessonId, setSelectedLessonId] = useState(
+    () => lockedLessonId || initialLessonId || null
+  );
+
+  const [selectedWeek, setSelectedWeek] = useState(0); // 0 = Tất cả, 1..6 = Tuần 1..6
+  const [lessonSearch, setLessonSearch] = useState('');
+
   const [studyMode, setStudyMode] = useState('list'); // 'list' | 'flashcard'
+  const [flashcardWords, setFlashcardWords] = useState([]);
   const [cardIdx, setCardIdx] = useState(0);
   const [cardFlipped, setCardFlipped] = useState(false);
   const [knownWordIds, setKnownWordIds] = useState({});
-  const [shareLesson, setShareLesson] = useState(null);
+
+  // Share modal hỗ trợ chia sẻ cả Thư mục (Hán tự/Từ vựng N5..N1) lẫn từng Bài học cụ thể
+  const [shareTarget, setShareTarget] = useState(null); // { kind: 'lesson' | 'folder', id, title, url }
   const [copiedMode, setCopiedMode] = useState('');
 
+  useEffect(() => {
+    if (lockedLessonId) {
+      const lObj = getLearnLessonById(lockedLessonId);
+      setSelectedLessonId(lockedLessonId);
+      if (lObj?.folderId) setSelectedFolderId(lObj.folderId);
+      if (lObj?.level) setSelectedLevel(lObj.level);
+    } else if (lockedFolderId) {
+      const fObj = getLearnFolderById(lockedFolderId);
+      setSelectedFolderId(lockedFolderId);
+      if (fObj?.level) setSelectedLevel(fObj.level);
+    }
+  }, [lockedLessonId, lockedFolderId]);
+
+  const activeFolder = useMemo(
+    () => getLearnFolderById(selectedFolderId),
+    [selectedFolderId]
+  );
+
+  const activeLesson = useMemo(
+    () => getLearnLessonById(selectedLessonId),
+    [selectedLessonId]
+  );
+
+  useEffect(() => {
+    if (activeLesson) {
+      setFlashcardWords(activeLesson.words || []);
+      setCardIdx(0);
+      setCardFlipped(false);
+    }
+  }, [activeLesson]);
+
+  const rawFolderLessons = useMemo(
+    () => (selectedFolderId ? getLessonsForSubfolder(selectedFolderId) : []),
+    [selectedFolderId]
+  );
+
   const reorderCtrl = useReorderController({
-    scopeKey: 'learn_nhattam_lessons',
-    items: LEARN_WITH_NHAT_TAM_LESSONS,
+    scopeKey: `learn_nhattam_${selectedFolderId || 'default'}`,
+    items: rawFolderLessons,
     currentUser: isGuestMode ? null : currentUser,
     t,
     showToast
   });
 
-  useEffect(() => {
-    if (lockedLessonId) {
-      setSelectedLessonId(lockedLessonId);
-    } else if (initialLessonId) {
-      setSelectedLessonId(initialLessonId);
-    }
-  }, [lockedLessonId, initialLessonId]);
+  const orderedFolderLessons = reorderCtrl.orderedItems;
 
-  const activeLesson = useMemo(() => {
-    if (!selectedLessonId) return null;
-    return getLearnLessonById(selectedLessonId) || LEARN_WITH_NHAT_TAM_LESSONS[0];
-  }, [selectedLessonId]);
+  const availableWeeks = useMemo(() => {
+    const wks = Array.from(new Set(rawFolderLessons.map((l) => l.week).filter(Boolean))).sort((a, b) => a - b);
+    return wks;
+  }, [rawFolderLessons]);
 
-  const handleOpenLesson = (lessonId) => {
-    if (isGuestMode && lockedLessonId && lessonId !== lockedLessonId) {
-      if (onRequireLogin) onRequireLogin();
-      return;
-    }
-    setSelectedLessonId(lessonId);
-    setStudyMode('list');
-    setCardIdx(0);
-    setCardFlipped(false);
+  const visibleFolderLessons = useMemo(() => {
+    const q = lessonSearch.trim().toLowerCase();
+    return orderedFolderLessons
+      .filter((l) => (selectedWeek === 0 ? true : l.week === selectedWeek))
+      .filter((l) => {
+        if (!q) return true;
+        const titleStr = getLocalizedLessonField(l.title, lang).toLowerCase();
+        if (titleStr.includes(q)) return true;
+        return (l.words || []).some(
+          (w) =>
+            (w.word || '').toLowerCase().includes(q) ||
+            (w.reading || '').toLowerCase().includes(q) ||
+            (w.hanViet || '').toLowerCase().includes(q) ||
+            getLocalizedLessonField(w.meaning, lang).toLowerCase().includes(q)
+        );
+      });
+  }, [orderedFolderLessons, selectedWeek, lessonSearch, lang]);
+
+  const openShareForLesson = (lesson) => {
+    if (!lesson) return;
+    const folderObj = getLearnFolderById(lesson.folderId);
+    const folderPrefix = folderObj ? `${getLocalizedLessonField(folderObj.title, lang)} — ` : '';
+    const lessonName = getLocalizedLessonField(lesson.title, lang);
+    setCopiedMode('');
+    setShareTarget({
+      kind: 'lesson',
+      id: lesson.id,
+      title: `${folderPrefix}${lessonName}`,
+      url: buildLearnShareUrl(lesson.id)
+    });
   };
 
-  const buildShareText = (lesson) => {
-    const titleStr = getLocalizedLessonField(lesson.title, lang);
-    const urlStr = buildLearnShareUrl(lesson.id);
+  const openShareForFolder = (folder) => {
+    if (!folder) return;
+    setCopiedMode('');
+    setShareTarget({
+      kind: 'folder',
+      id: folder.id,
+      title: getLocalizedLessonField(folder.title, lang),
+      url: buildLearnFolderShareUrl(folder.id)
+    });
+  };
+
+  const buildShareText = (target) => {
+    if (!target) return '';
     const introPrefix = lt.shareIntroPrefix || '🌸 Học cùng Nhất Tâm —';
     const introBody =
       lt.shareIntroBody ||
-      'Trải nghiệm học từ vựng tiếng Nhật miễn phí ngay (không cần đăng ký tài khoản):';
-    return `${introPrefix} ${titleStr}\n${introBody}\n${urlStr}`;
+      'Trải nghiệm học Hán tự & từ vựng tiếng Nhật miễn phí ngay (không cần đăng ký tài khoản):';
+    return `${introPrefix} ${target.title}\n${introBody}\n${target.url}`;
   };
 
   const handleCopyFullShare = async () => {
-    if (!shareLesson) return;
-    const ok = await copyTextSafely(buildShareText(shareLesson));
+    if (!shareTarget) return;
+    const ok = await copyTextSafely(buildShareText(shareTarget));
     if (ok) {
       setCopiedMode('full');
       if (showToast) showToast(lt.copiedFullToast || '✓ Đã sao chép mô tả & đường link bài học!');
@@ -92,35 +197,33 @@ export function LearnWithNhatTamSection({
   };
 
   const handleCopyLinkOnly = async () => {
-    if (!shareLesson) return;
-    const ok = await copyTextSafely(buildLearnShareUrl(shareLesson.id));
+    if (!shareTarget) return;
+    const ok = await copyTextSafely(shareTarget.url);
     if (ok) {
       setCopiedMode('link');
-      if (showToast) showToast(lt.copiedLinkToast || '✓ Đã sao chép đường link bài học!');
+      if (showToast) showToast(lt.copiedLinkToast || '✓ Đã sao chép đường link!');
       setTimeout(() => setCopiedMode(''), 2400);
     }
   };
 
   const handleNativeShare = async () => {
-    if (!shareLesson || typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+    if (!shareTarget || typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
       handleCopyFullShare();
       return;
     }
-    const titleStr = getLocalizedLessonField(shareLesson.title, lang);
-    const urlStr = buildLearnShareUrl(shareLesson.id);
     try {
       await navigator.share({
-        title: `${lt.brandTitle || 'Học cùng Nhất Tâm'} — ${titleStr}`,
-        text: `${lt.shareIntroPrefix || '🌸 Học cùng Nhất Tâm —'} ${titleStr}\n${lt.shareIntroBody || 'Học từ vựng tiếng Nhật miễn phí tại Nhật Ngữ Nhất Tâm:'}`,
-        url: urlStr
+        title: `${lt.brandTitle || 'Học cùng Nhất Tâm'} — ${shareTarget.title}`,
+        text: `${lt.shareIntroPrefix || '🌸 Học cùng Nhất Tâm —'} ${shareTarget.title}\n${lt.shareIntroBody || 'Học tiếng Nhật miễn phí tại Nhật Ngữ Nhất Tâm:'}`,
+        url: shareTarget.url
       });
     } catch {
-      // Người dùng đóng bảng chia sẻ gốc
+      // Người dùng đóng bảng chia sẻ hệ thống
     }
   };
 
   const renderShareModal = () => {
-    if (!shareLesson) return null;
+    if (!shareTarget) return null;
     return (
       <div
         role="dialog"
@@ -130,23 +233,23 @@ export function LearnWithNhatTamSection({
       >
         <div className="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-rose-200 space-y-4">
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <Share2 className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
-                  {lt.shareModalTitle || 'Chia sẻ bài học từ vựng'}
+                  {lt.shareModalTitle || 'Chia sẻ bài học'}
                 </h4>
                 <p className="text-xs text-rose-700 font-bold truncate">
-                  {getLocalizedLessonField(shareLesson.title, lang)}
+                  {shareTarget.title}
                 </p>
               </div>
             </div>
             <button
               type="button"
-              onClick={() => setShareLesson(null)}
-              className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+              onClick={() => setShareTarget(null)}
+              className="p-1 text-slate-400 hover:text-slate-700 rounded-lg shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -157,7 +260,7 @@ export function LearnWithNhatTamSection({
               {lt.sharePreviewLabel || 'Nội dung & đường link chia sẻ (người nhận chưa có tài khoản vẫn xem ngay được bài học này):'}
             </p>
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 whitespace-pre-line break-all leading-relaxed select-all">
-              {buildShareText(shareLesson)}
+              {buildShareText(shareTarget)}
             </div>
           </div>
 
@@ -201,25 +304,98 @@ export function LearnWithNhatTamSection({
     );
   };
 
+  // ===========================================================================
+  // DÒNG ĐẦU TIÊN CỦA GIAO DIỆN: 5 THƯ MỤC N5 | N4 | N3 | N2 | N1 THẲNG HÀNG NGANG
+  // ===========================================================================
+  const renderLevelTopRow = () => {
+    if (isGuestMode && (lockedLessonId || lockedFolderId)) return null;
+    return (
+      <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs space-y-2">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="flex items-center gap-2 min-w-0">
+            {onBackToVocab && (
+              <button
+                type="button"
+                onClick={onBackToVocab}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{t?.common?.back || 'Quay lại'}</span>
+              </button>
+            )}
+            <span className="font-extrabold text-xs sm:text-sm text-slate-900 truncate flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-rose-600 shrink-0" />
+              <span>{lt.brandTitle || 'Học cùng Nhất Tâm'}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* 5 thư mục N5, N4, N3, N2, N1 xếp thành 1 hàng ngang thẳng hàng */}
+        <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+          {LEARN_LEVELS.map((lv) => {
+            const active = selectedLevel === lv;
+            const lvFolders = getSubfoldersByLevel(lv);
+            const hasContent = lvFolders.some((sf) => getLessonsForSubfolder(sf.id).length > 0);
+            return (
+              <button
+                key={lv}
+                type="button"
+                onClick={() => {
+                  setSelectedLevel(lv);
+                  setSelectedFolderId(null);
+                  setSelectedLessonId(null);
+                  setSelectedWeek(0);
+                  setLessonSearch('');
+                }}
+                className={`relative py-2.5 px-1 rounded-xl border-2 text-center font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1 ${
+                  active
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white hover:border-indigo-300'
+                }`}
+              >
+                <span>{lv}</span>
+                {hasContent && (
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      active ? 'bg-amber-300' : 'bg-emerald-500'
+                    }`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  // ===========================================================================
+  // CHẾ ĐỘ 3: ĐANG HỌC 1 BÀI HỌC CỤ THỂ (DANH SÁCH TỪ VỰNG + FLASHCARD 1-1)
+  // ===========================================================================
   if (activeLesson) {
     const style = TOPIC_COLOR_STYLES[activeLesson.colorKey] || TOPIC_COLOR_STYLES.indigo;
     const lessonTitle = getLocalizedLessonField(activeLesson.title, lang);
     const lessonSummary = getLocalizedLessonField(activeLesson.summary, lang);
+    const folderLabel = activeFolder ? getLocalizedLessonField(activeFolder.title, lang) : activeLesson.level;
     const words = activeLesson.words || [];
-    const currentCard = words[cardIdx] || words[0];
+    const cardsList = flashcardWords.length > 0 ? flashcardWords : words;
+    const currentCard = cardsList[cardIdx] || cardsList[0];
     const masteredCount = words.filter((w) => knownWordIds[w.id]).length;
+    const canGoBackToFolderList = !isGuestMode || Boolean(lockedFolderId && !lockedLessonId);
 
     return (
       <div className="space-y-4">
+        {renderLevelTopRow()}
+
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {!isGuestMode ? (
+          {canGoBackToFolderList ? (
             <button
               type="button"
               onClick={() => setSelectedLessonId(null)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{lt.backToLessonsList || 'Danh sách bài học Nhất Tâm'}</span>
+              <span>{folderLabel}</span>
             </button>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
@@ -230,10 +406,7 @@ export function LearnWithNhatTamSection({
 
           <button
             type="button"
-            onClick={() => {
-              setCopiedMode('');
-              setShareLesson(activeLesson);
-            }}
+            onClick={() => openShareForLesson(activeLesson)}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition"
           >
             <Share2 className="w-3.5 h-3.5" />
@@ -249,7 +422,7 @@ export function LearnWithNhatTamSection({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap mb-1">
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white/25">
-                  {lt.brandTitle || 'Học cùng Nhất Tâm'}
+                  {folderLabel}
                 </span>
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-900/35">
                   {activeLesson.level}
@@ -292,16 +465,34 @@ export function LearnWithNhatTamSection({
         </div>
 
         {studyMode === 'flashcard' && currentCard ? (
-          <div className="max-w-xl mx-auto space-y-4">
+          <div className="max-w-xl mx-auto space-y-3.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="text-xs font-bold text-slate-600">
+                {cardIdx + 1} / {cardsList.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setFlashcardWords(shuffleArrayCopy(words));
+                  setCardIdx(0);
+                  setCardFlipped(false);
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-indigo-700 transition"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span>{lt.shuffleCardsBtn || 'Xáo trộn thẻ'}</span>
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setCardFlipped((v) => !v)}
-              className="w-full min-h-[250px] p-6 rounded-3xl bg-white border-2 border-indigo-200 hover:border-indigo-400 shadow-md text-center flex flex-col items-center justify-center gap-3 transition"
+              className="w-full min-h-[275px] p-6 rounded-3xl bg-white border-2 border-indigo-200 hover:border-indigo-400 shadow-md text-center flex flex-col items-center justify-center gap-3 transition"
             >
               <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
                 {cardFlipped
-                  ? (lt.flashcardBackLabel || 'Nghĩa & Ví dụ')
-                  : (lt.flashcardFrontLabel || 'Từ vựng tiếng Nhật — Chạm để lật thẻ')}
+                  ? (lt.flashcardBackLabel || 'Nghĩa, Ví dụ & Giải thích')
+                  : (lt.flashcardFrontLabel || 'Mặt trước — Chạm để lật thẻ')}
               </span>
 
               {!cardFlipped ? (
@@ -309,23 +500,34 @@ export function LearnWithNhatTamSection({
                   <p className="font-black text-3xl sm:text-4xl text-slate-900 tracking-wide">
                     {currentCard.word}
                   </p>
-                  <p className="text-sm font-semibold text-indigo-700">
-                    {currentCard.reading}
-                  </p>
+                  {currentCard.hanViet && (
+                    <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                      {currentCard.hanViet}
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1 text-xs text-slate-400 mt-2">
                     <RotateCw className="w-3.5 h-3.5" />
-                    <span>{lt.tapToFlip || 'Nhấn vào thẻ để xem nghĩa'}</span>
+                    <span>{lt.tapToFlip || 'Nhấn vào thẻ để xem cách đọc & nghĩa'}</span>
                   </span>
                 </>
               ) : (
                 <>
-                  <p className="font-extrabold text-lg sm:text-xl text-rose-700">
-                    {getLocalizedLessonField(currentCard.meaning, lang)}
-                  </p>
-                  <div className="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1 mt-1">
+                  <div className="space-y-1">
+                    <p className="text-lg font-extrabold text-indigo-700">{currentCard.reading}</p>
+                    <p className="font-extrabold text-base sm:text-lg text-rose-700">
+                      {getLocalizedLessonField(currentCard.meaning, lang)}
+                    </p>
+                  </div>
+                  <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
                     <p className="text-xs sm:text-sm font-bold text-slate-900">{currentCard.exampleJa}</p>
                     <p className="text-xs text-slate-600">{currentCard.exampleVi}</p>
                   </div>
+                  {currentCard.note && (
+                    <div className="w-full p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-left text-xs text-amber-950 flex items-start gap-1.5">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{currentCard.note}</span>
+                    </div>
+                  )}
                 </>
               )}
             </button>
@@ -365,9 +567,9 @@ export function LearnWithNhatTamSection({
 
               <button
                 type="button"
-                disabled={cardIdx >= words.length - 1}
+                disabled={cardIdx >= cardsList.length - 1}
                 onClick={() => {
-                  setCardIdx((i) => Math.min(words.length - 1, i + 1));
+                  setCardIdx((i) => Math.min(cardsList.length - 1, i + 1));
                   setCardFlipped(false);
                 }}
                 className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs font-bold text-white inline-flex items-center gap-1"
@@ -391,12 +593,17 @@ export function LearnWithNhatTamSection({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
                           #{idx + 1}
                         </span>
                         <span className="font-extrabold text-base text-slate-900">{w.word}</span>
-                        <span className="text-xs font-medium text-indigo-700">{w.reading}</span>
+                        <span className="text-xs font-semibold text-indigo-700">{w.reading}</span>
+                        {w.hanViet && (
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                            {w.hanViet}
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs sm:text-sm font-bold text-rose-700 mt-1">
                         {meaningStr}
@@ -423,6 +630,13 @@ export function LearnWithNhatTamSection({
                     <p className="font-semibold text-slate-800">{w.exampleJa}</p>
                     <p className="text-slate-500">{w.exampleVi}</p>
                   </div>
+
+                  {w.note && (
+                    <div className="p-2 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-950 flex items-start gap-1.5 leading-relaxed">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                      <span>{w.note}</span>
+                    </div>
+                  )}
 
                   {!isGuestMode && onSaveWordToPersonal && (
                     <div className="pt-0.5 flex justify-end">
@@ -478,106 +692,314 @@ export function LearnWithNhatTamSection({
     );
   }
 
-  const displayLessons = reorderCtrl.orderedItems;
+  // ===========================================================================
+  // CHẾ ĐỘ 2: BÊN TRONG 1 THƯ MỤC CON (VD: "Hán tự N3" HOẶC MỤC "Đang chờ ra mắt")
+  // ===========================================================================
+  if (activeFolder) {
+    const style = TOPIC_COLOR_STYLES[activeFolder.colorKey] || TOPIC_COLOR_STYLES.indigo;
+    const folderTitle = getLocalizedLessonField(activeFolder.title, lang);
+    const folderDesc = getLocalizedLessonField(activeFolder.desc, lang);
+
+    return (
+      <div className="space-y-4">
+        {renderLevelTopRow()}
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {!isGuestMode ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedFolderId(null);
+                setSelectedWeek(0);
+                setLessonSearch('');
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{selectedLevel}</span>
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>{lt.guestViewingBanner || 'Chế độ trải nghiệm dành cho Khách'}</span>
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={() => openShareForFolder(activeFolder)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span>{lt.shareBtn || 'Chia sẻ'}</span>
+          </button>
+        </div>
+
+        <div className={`rounded-3xl p-5 text-white bg-gradient-to-br ${style.header} shadow-md space-y-2`}>
+          <div className="flex items-start gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+              {activeFolder.icon}
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-black text-lg sm:text-xl">{folderTitle}</h2>
+              <p className="text-xs sm:text-sm text-white/90 mt-0.5 leading-relaxed">{folderDesc}</p>
+            </div>
+          </div>
+        </div>
+
+        {rawFolderLessons.length === 0 ? (
+          <div className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-dashed border-slate-200 text-center space-y-3 shadow-2xs">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
+              <Clock className="w-7 h-7" />
+            </div>
+            <h3 className="font-extrabold text-base sm:text-lg text-slate-900">
+              {lt.comingSoonLabel || 'Đang chờ ra mắt'}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+              {lt.comingSoonDesc ||
+                'Đội ngũ giáo viên thiện nguyện Nhật Ngữ Nhất Tâm đang biên soạn bộ bài học và Flashcard cho mục này. Vui lòng quay lại sau nhé!'}
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Thanh lọc theo Tuần (Tuần 1 ~ Tuần 6) + Tìm kiếm nhanh + Sắp xếp */}
+            <div className="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs space-y-2.5">
+              {availableWeeks.length > 0 && (
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedWeek(0)}
+                    className={`shrink-0 px-3 py-1.5 rounded-xl border transition ${
+                      selectedWeek === 0
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {t?.common?.all || 'Tất cả'} ({rawFolderLessons.length})
+                  </button>
+                  {availableWeeks.map((wk) => (
+                    <button
+                      key={wk}
+                      type="button"
+                      onClick={() => setSelectedWeek(wk)}
+                      className={`shrink-0 px-3 py-1.5 rounded-xl border transition ${
+                        selectedWeek === wk
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {lt.weekPrefix || 'Tuần'} {wk}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={lessonSearch}
+                    onChange={(e) => setLessonSearch(e.target.value)}
+                    placeholder={lt.searchLessonPlaceholder || 'Tìm bài học, chữ Hán, cách đọc hoặc âm Hán Việt...'}
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  />
+                </div>
+                <ReorderToolbar controller={reorderCtrl} t={t} />
+              </div>
+            </div>
+
+            {visibleFolderLessons.length === 0 ? (
+              <div className="bg-white rounded-2xl p-8 border border-slate-200 text-center text-xs text-slate-500">
+                {lt.noMatchingLesson || 'Không tìm thấy bài học phù hợp.'}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {visibleFolderLessons.map((lesson, idx) => {
+                  const cardStyle = TOPIC_COLOR_STYLES[lesson.colorKey] || TOPIC_COLOR_STYLES.indigo;
+                  const titleStr = getLocalizedLessonField(lesson.title, lang);
+                  const summaryStr = getLocalizedLessonField(lesson.summary, lang);
+                  return (
+                    <div
+                      key={lesson.id}
+                      className={`rounded-2xl p-4 border-2 shadow-2xs transition flex flex-col justify-between gap-3 ${cardStyle.card}`}
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                              {lesson.icon}
+                            </span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${cardStyle.badge}`}>
+                                {lt.weekPrefix || 'Tuần'} {lesson.week} • {lt.dayPrefix || 'Ngày'} {lesson.day}
+                              </span>
+                              <span className="text-[11px] font-semibold text-slate-500">
+                                {(lesson.words || []).length} {lt.wordsUnit || 'từ vựng'}
+                              </span>
+                            </div>
+                          </div>
+
+                          {reorderCtrl.isReordering && (
+                            <ReorderItemButtons
+                              itemId={lesson.id}
+                              index={idx}
+                              total={visibleFolderLessons.length}
+                              onMove={reorderCtrl.moveItem}
+                              t={t}
+                            />
+                          )}
+                        </div>
+
+                        <h3 className="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
+                          {titleStr}
+                        </h3>
+                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          {summaryStr}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          disabled={reorderCtrl.isReordering}
+                          onClick={() => {
+                            setSelectedLessonId(lesson.id);
+                            setStudyMode('list');
+                          }}
+                          className="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>{lt.openLessonBtn || 'Vào học ngay'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={reorderCtrl.isReordering}
+                          onClick={() => openShareForLesson(lesson)}
+                          className="py-2 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 disabled:opacity-50 text-rose-700 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition shrink-0"
+                        >
+                          <Share2 className="w-3.5 h-3.5" />
+                          <span>{lt.shareBtn || 'Chia sẻ'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+
+        {isGuestMode && (
+          <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-rose-50 via-amber-50/70 to-indigo-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <p className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
+                <Lock className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>{lt.guestUnlockTitle || 'Đăng nhập để mở khoá toàn bộ bài học & 120 bộ đề miễn phí'}</span>
+              </p>
+              <p className="text-xs text-slate-600">
+                {lt.guestUnlockDesc ||
+                  'Bạn đang xem mục này với tư cách Khách. Đăng nhập bằng ID hoặc tạo tài khoản miễn phí để sử dụng đầy đủ hệ thống Nhất Tâm.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onRequireLogin}
+              className="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition"
+            >
+              {t?.auth?.loginBtn || 'Đăng nhập'}
+            </button>
+          </div>
+        )}
+
+        {renderShareModal()}
+        <ReorderConfirmModals controller={reorderCtrl} t={t} />
+      </div>
+    );
+  }
+
+  // ===========================================================================
+  // CHẾ ĐỘ 1: MÀN HÌNH CHÍNH "HỌC CÙNG NHẤT TÂM"
+  // Dòng 1: N5 | N4 | N3 | N2 | N1  --->  2 Thư mục con: "Hán tự Nx" & "Từ vựng Nx"
+  // ===========================================================================
+  const levelSubfolders = getSubfoldersByLevel(selectedLevel);
 
   return (
     <div className="space-y-4">
-      <div className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 text-white rounded-3xl p-5 shadow-md space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {onBackToVocab && (
-            <button
-              type="button"
-              onClick={onBackToVocab}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold transition"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{t?.common?.back || 'Quay lại'}</span>
-            </button>
-          )}
-          <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/20">
-            ✨ {displayLessons.length} {lt.lessonsCountLabel || 'bài học chọn lọc'}
-          </span>
-        </div>
+      {renderLevelTopRow()}
 
-        <div className="space-y-1">
-          <h2 className="font-black text-lg sm:text-xl flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-200 shrink-0" />
-            <span>{lt.brandTitle || 'Học cùng Nhất Tâm'}</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-rose-50 leading-relaxed">
-            {lt.catalogSubtitle ||
-              'Kho bài học từ vựng biên soạn bởi Nhất Tâm — hỗ trợ học qua thẻ Flashcard và chia sẻ link trực tiếp cho bạn bè trải nghiệm ngay cả khi chưa tạo tài khoản!'}
-          </p>
-        </div>
-      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {levelSubfolders.map((sf) => {
+          const sfLessons = getLessonsForSubfolder(sf.id);
+          const sfWordsTotal = sfLessons.reduce((acc, l) => acc + (l.words?.length || 0), 0);
+          const hasData = sfLessons.length > 0;
+          const style = TOPIC_COLOR_STYLES[sf.colorKey] || TOPIC_COLOR_STYLES.indigo;
+          const titleStr = getLocalizedLessonField(sf.title, lang);
+          const descStr = getLocalizedLessonField(sf.desc, lang);
 
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        <ReorderToolbar controller={reorderCtrl} t={t} />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {displayLessons.map((lesson, idx) => {
-          const style = TOPIC_COLOR_STYLES[lesson.colorKey] || TOPIC_COLOR_STYLES.indigo;
-          const titleStr = getLocalizedLessonField(lesson.title, lang);
-          const summaryStr = getLocalizedLessonField(lesson.summary, lang);
           return (
             <div
-              key={lesson.id}
-              className={`rounded-2xl p-4 border-2 shadow-2xs transition flex flex-col justify-between gap-3 ${style.card}`}
+              key={sf.id}
+              className={`rounded-3xl p-5 border-2 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 ${style.card}`}
             >
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xl shrink-0">
-                      {lesson.icon}
-                    </span>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${style.badge}`}>
-                        {lesson.level}
-                      </span>
-                      <span className="text-[11px] font-semibold text-slate-500">
-                        {lesson.words.length} {lt.wordsUnit || 'từ vựng'}
-                      </span>
-                    </div>
+                  <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
+                    {sf.icon}
                   </div>
-
-                  {reorderCtrl.isReordering && (
-                    <ReorderItemButtons
-                      itemId={lesson.id}
-                      index={idx}
-                      total={displayLessons.length}
-                      onMove={reorderCtrl.moveItem}
-                      t={t}
-                    />
+                  {hasData ? (
+                    <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full ${style.badge}`}>
+                      {sfLessons.length} {lt.lessonsUnit || 'bài học'} • {sfWordsTotal} {lt.wordsUnit || 'từ'}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                      <Clock className="w-3 h-3" />
+                      <span>{lt.comingSoonLabel || 'Đang chờ ra mắt'}</span>
+                    </span>
                   )}
                 </div>
 
-                <h3 className="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
-                  {titleStr}
-                </h3>
-                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                  {summaryStr}
-                </p>
+                <div>
+                  <h3 className="font-extrabold text-base sm:text-lg text-slate-900">
+                    {titleStr}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    {hasData ? descStr : (lt.comingSoonShort || 'Đang chờ ra mắt — Nội dung đang được đội ngũ Nhất Tâm biên soạn.')}
+                  </p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
-                  disabled={reorderCtrl.isReordering}
-                  onClick={() => handleOpenLesson(lesson.id)}
-                  className="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{lt.openLessonBtn || 'Vào học ngay'}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={reorderCtrl.isReordering}
                   onClick={() => {
-                    setCopiedMode('');
-                    setShareLesson(lesson);
+                    setSelectedFolderId(sf.id);
+                    setSelectedWeek(0);
+                    setLessonSearch('');
                   }}
-                  className="py-2 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 disabled:opacity-50 text-rose-700 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition shrink-0"
+                  className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition ${
+                    hasData
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  {hasData ? (
+                    <>
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{lt.openFolderBtn || 'Mở thư mục'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{lt.comingSoonLabel || 'Đang chờ ra mắt'}</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openShareForFolder(sf)}
+                  className="py-2.5 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition shrink-0"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>{lt.shareBtn || 'Chia sẻ'}</span>
@@ -589,7 +1011,6 @@ export function LearnWithNhatTamSection({
       </div>
 
       {renderShareModal()}
-      <ReorderConfirmModals controller={reorderCtrl} t={t} />
     </div>
   );
 }

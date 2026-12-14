@@ -8,7 +8,7 @@ import { DocumentVaultSection } from './DocumentVaultSection';
 import { LearnWithNhatTamSection } from './LearnWithNhatTamSection';
 import { LESSON_LEVELS } from '../data/lessonsArchive';
 import { TOPIC_COLOR_STYLES } from '../data/vocabTopics';
-import { getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
+import { getLearnFolderById, getLearnFolderParamFromUrl, getLearnLessonById, getLearnLessonParamFromUrl } from '../data/learnWithNhatTamData';
 import { loadLocalState } from '../lib/storage';
 import { TranslatableText } from '../components/TranslatableText';
 import {
@@ -58,16 +58,21 @@ export function LessonsTab({
     const param = getLearnLessonParamFromUrl();
     return getLearnLessonById(param) ? param : '';
   }, []);
+  const urlLearnFolderId = useMemo(() => {
+    const param = getLearnFolderParamFromUrl();
+    return getLearnFolderById(param) ? param : '';
+  }, []);
+  const hasUrlLearnEntry = Boolean(urlLearnLessonId || urlLearnFolderId);
 
   const [section, setSection] = useState(() =>
-    urlLearnLessonId ? 'vocab' : (canSeeMaterials ? 'lessons' : 'vocab')
+    hasUrlLearnEntry ? 'vocab' : (canSeeMaterials ? 'lessons' : 'vocab')
   );
   const [lessonsSubTab, setLessonsSubTab] = useState(canAccessVault && !canSeeLessons ? 'vault' : 'plans');
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [lessonLevel, setLessonLevel] = useState('Tất cả');
   const [lessonQuery, setLessonQuery] = useState('');
 
-  const [openLearnWithNhatTam, setOpenLearnWithNhatTam] = useState(() => Boolean(urlLearnLessonId));
+  const [openLearnWithNhatTam, setOpenLearnWithNhatTam] = useState(() => Boolean(hasUrlLearnEntry));
 
   const [selectedTopicId, setSelectedTopicId] = useState(null);
   const [vocabQuery, setVocabQuery] = useState('');
@@ -464,6 +469,7 @@ export function LessonsTab({
             currentUser={currentUser}
             isGuestMode={false}
             initialLessonId={urlLearnLessonId || null}
+            initialFolderId={urlLearnFolderId || null}
             onBackToVocab={() => setOpenLearnWithNhatTam(false)}
             onSaveWordToPersonal={(entry) => {
               if (onAddVocab) onAddVocab(entry);

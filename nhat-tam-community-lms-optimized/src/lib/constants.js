@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.41';
+export const APP_VERSION = 'Ver.sw01.42';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Sắp xếp vị trí tài liệu, thư mục con phân quyền & Học cùng Nhất Tâm (chế độ Khách)!',
+  headline: 'Nâng cấp “Học cùng Nhất Tâm” 5 cấp độ N5–N1 & trọn bộ 42 bài Hán tự N3 (598 từ + Flashcard)!',
   highlights: [
     {
-      icon: '↕️',
-      title: 'Sắp xếp lại vị trí dữ liệu & tài liệu toàn hệ thống',
-      desc: 'Phó Super Admin & Super Admin có thể sắp xếp lại thứ tự thư mục, tệp tài liệu, bài giảng và chủ đề kèm 2 lớp xác nhận an toàn.'
+      icon: '📚',
+      title: 'Thanh 5 cấp độ N5 – N4 – N3 – N2 – N1 gọn gàng trên 1 hàng ngang',
+      desc: 'Mỗi cấp độ chia sẵn 2 thư mục “Hán tự” & “Từ vựng”, giữ nguyên nút Chia sẻ và hiển thị “Đang chờ ra mắt” với mục chưa có dữ liệu.'
     },
     {
-      icon: '📂',
-      title: 'Mở rộng Thư mục con & Duyệt quyền từng thư mục',
-      desc: 'Tạo thư mục mới, up tài liệu và chia sẻ tài liệu ngay bên trong thư mục có sẵn, kèm quy trình duyệt quyền riêng cho Giáo viên thiện nguyện.'
+      icon: '🈷️',
+      title: 'Trọn bộ 42 bài học Hán tự N3 theo 漢字テスト (Tuần 1–6)',
+      desc: 'Đầy đủ 42 bài học (598 từ vựng đã hiệu đính sạch lỗi từ đề gốc), kèm âm Hán Việt, giải thích ngắn gọn và thẻ Flashcard 1-1.'
     },
     {
-      icon: '✨',
-      title: 'Ra mắt mục “Học cùng Nhất Tâm” & Chia sẻ bài học',
-      desc: 'Học từ vựng miễn phí ngay cả khi chưa tạo tài khoản (chế độ Khách) qua đường link chia sẻ riêng theo từng bài học.'
+      icon: '🔗',
+      title: 'Chia sẻ linh hoạt từng thư mục & từng bài học (Chế độ Khách)',
+      desc: 'Hỗ trợ chia sẻ đường link theo từng thư mục Hán tự/Từ vựng hoặc từng bài học cụ thể cho cả người chưa có tài khoản trải nghiệm.'
     },
     {
       icon: '🌐',
       title: 'Đồng bộ 4 ngôn ngữ (VI / JP / EN / ZH) & Vận hành mượt mà',
-      desc: 'Toàn bộ tính năng mới được dịch chuẩn bản xứ và tối ưu bộ nhớ chống giật, rung, lag trên Web, iOS và Android.'
+      desc: 'Tích hợp đầy đủ tất cả tính năng từ Ver.sw01.38 – Ver.sw01.41, không giật lag trên Web, iOS và Android.'
     }
   ]
 };
