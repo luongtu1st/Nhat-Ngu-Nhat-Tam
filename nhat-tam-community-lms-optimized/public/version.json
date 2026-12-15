@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.47",
-  "releasedAt": "2026-12-15T10:04:00.000Z",
-  "headline": "Tự động bảo trì hệ thống hằng ngày (23:30 – 03:59:59 JST) kèm đồng hồ đếm ngược!",
+  "version": "Ver.sw01.49",
+  "releasedAt": "2026-12-15T17:15:00.000Z",
+  "headline": "Sổ tay câu làm sai, dọn dẹp Firestore > 90 ngày, xác nhận xóa bài & icon ⭐ 3D!",
   "highlights": [
     {
-      "icon": "🛠️",
-      "title": "Lịch bảo trì tự động hằng ngày theo giờ Nhật Bản (23:30 – 03:59:59 JST)",
-      "desc": "Tự động đăng xuất an toàn toàn bộ tài khoản (trừ Super Admin luongtu1st) vào khung giờ bảo trì và mở lại bình thường từ 04:00."
+      "icon": "📕",
+      "title": "Sổ tay ôn tập câu làm sai trong Trung tâm Luyện đề",
+      "desc": "Tự động lưu các câu trả lời sai từ JLPT, 介護福祉士 và 社会福祉士 để học viên mở lại luyện riêng trước ngày thi."
     },
     {
-      "icon": "⏳",
-      "title": "Màn hình “Hệ thống đang bảo trì” kèm đếm ngược trực tiếp",
-      "desc": "Hiển thị đồng hồ giờ Nhật Bản hiện tại và đếm ngược từng giây đến 04:00 JST để thành viên chủ động sắp xếp thời gian học tập."
+      "icon": "🗄️",
+      "title": "Công cụ lưu trữ & dọn dẹp dữ liệu cũ quá 90 ngày trên Firestore",
+      "desc": "Phó Super Admin & Super Admin có thể tải bản lưu trữ và dọn thông báo, tin nhắn cũ quá 90 ngày ngay trong tab Quản trị."
     },
     {
-      "icon": "🔑",
-      "title": "Bảo toàn quyền truy cập riêng cho ID luongtu1st",
-      "desc": "Tài khoản Super Admin gốc (luongtu1st) vẫn hoạt động bình thường xuyên suốt khung giờ bảo trì để kiểm tra và vận hành hệ thống."
+      "icon": "🛡️",
+      "title": "Xác nhận khi xóa bài đăng Cộng đồng & Gỡ bỏ nút dịch thừa",
+      "desc": "Hiển thị hộp thoại xác nhận trước khi xóa bài đăng Cộng đồng; bỏ hoàn toàn mục “Dịch sang ngôn ngữ khác” trên toàn hệ thống."
     },
     {
-      "icon": "🌐",
-      "title": "Đồng bộ 4 ngôn ngữ (VI / JP / EN / ZH) & Kế thừa trọn vẹn Ver.sw01.46",
-      "desc": "Bao gồm Huy hiệu ⭐ 4 cấp màu lấp lánh, cụm nút xoay dịu mắt, giới hạn 2 thiết bị và toàn bộ đường dẫn trực tiếp các tab."
+      "icon": "⭐",
+      "title": "Nâng cấp icon ⭐ 3D nổi bật rung lắc cực nhẹ nhàng",
+      "desc": "Thiết kế biểu tượng ⭐ 3D sắc nét có ánh bóng và chuyển động lắc nhẹ liên tục tại chỗ, mượt mà không gây lag."
     }
   ]
 }
