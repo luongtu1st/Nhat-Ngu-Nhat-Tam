@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.50",
-  "releasedAt": "2026-12-15T21:00:00.000Z",
-  "headline": "Tự xóa bình luận có xác nhận, chỉnh sửa bài học “Học cùng Nhất Tâm” & trải nghiệm gọn mượt hơn!",
+  "version": "Ver.sw01.51",
+  "releasedAt": "2026-12-15T22:00:00.000Z",
+  "headline": "Nâng cấp trọn bộ Từ vựng & Ngữ pháp N3 chuẩn giáo trình Soumatome N3 (939 từ vựng + 132 mẫu ngữ pháp)!",
   "highlights": [
     {
-      "icon": "🗑️",
-      "title": "Tự xóa bình luận & Xác nhận khi xóa bài đăng / bình luận",
-      "desc": "Mọi thành viên có thể tự xóa bình luận của mình (Phó Admin trở lên xóa mọi bình luận), luôn kèm hộp thoại xác nhận an toàn."
+      "icon": "📘",
+      "title": "Trọn bộ 36 bài Từ vựng N3 chuẩn Soumatome N3 (939 từ)",
+      "desc": "Thay thế hoàn toàn dữ liệu cũ 10 từ/bài bằng đầy đủ 20–44 từ/bài (Tuần 1 Ngày 1 đủ 44 từ) kèm Hiragana, Hán Việt, ví dụ Nhật–Việt và ghi chú."
+    },
+    {
+      "icon": "📐",
+      "title": "Chuẩn hóa 36 bài Ngữ pháp N3 (132 mẫu câu Soumatome N3)",
+      "desc": "Đối chiếu trực tiếp từng ngày từ Tuần 1 đến Tuần 6 theo giáo trình Soumatome N3 kèm cấu trúc kết nối, ví dụ gốc và phân biệt lỗi dễ nhầm."
     },
     {
       "icon": "✏️",
-      "title": "Chỉnh sửa nội dung bài học trong mục “Học cùng Nhất Tâm”",
-      "desc": "Cập nhật tiêu đề, mô tả, từ vựng/Hán tự/ngữ pháp đồng bộ toàn hệ thống với xác nhận trước khi sửa và trước khi lưu."
+      "title": "Hỗ trợ chỉnh sửa & cập nhật bài học đồng bộ thời gian thực",
+      "desc": "Phó Super Admin & Super Admin có thể chỉnh sửa bổ sung trực tiếp trên từng bài học với xác nhận 2 bước an toàn."
     },
     {
-      "icon": "⚡",
-      "title": "Quay lại mục “Từ vựng” tức thì & Tinh gọn hồ sơ lần đầu",
-      "desc": "Bỏ bước xác nhận khi quay lại Từ vựng, làm gọn nút Hoàn thành và lời chào mừng thân thiện hơn."
-    },
-    {
-      "icon": "⭐",
-      "title": "Kế thừa trọn vẹn Sổ tay câu sai, Lưu trữ 90 ngày & Icon ⭐ 3D",
-      "desc": "Vận hành mượt mà, đồng bộ thời gian thực trên Web, iOS & Android."
+      "icon": "🛡️",
+      "title": "Giữ nguyên toàn bộ nâng cấp từ Ver.sw01.50",
+      "desc": "Tự xóa bình luận có xác nhận, Sổ tay câu làm sai, Lưu trữ Firestore 90 ngày và Icon ⭐ 3D."
     }
   ]
 }
