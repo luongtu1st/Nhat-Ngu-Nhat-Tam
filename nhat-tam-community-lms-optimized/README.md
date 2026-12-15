@@ -1,16 +1,15 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.37`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.50`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Cập nhật & Vá lỗi hệ thống trong phiên bản `Ver.sw01.37`
-1. **Khắc phục triệt để lỗi chưa đồng bộ Mục “Điểm danh” & “Bảng Tin Lớp Học” trên toàn hệ thống (`realtimeSyncService.js`, `App.jsx`):**
-   - Sửa nguyên nhân gốc: thay Document ID bị Firestore cấm (`__nt_attendance_forms_v1__` & `__nt_class_bulletins_v1__`, trùng mẫu bảo lưu `__.*__`) sang ID hợp lệ `nt_config_attendance_forms_v1` & `nt_config_class_bulletins_v1`.
-   - Bổ sung listener thời gian thực trực tiếp (`subscribeAttendanceFormsFromFirestore`, `subscribeClassBulletinsFromFirestore`), tự động đẩy dữ liệu cục bộ đã tạo lên đám mây ở lần mở đầu tiên của Admin và kiểm tra kết quả lưu thực tế.
-2. **Sửa các lỗi liên quan đồng bộ Chat & Tin nhắn (`App.jsx`):**
-   - Gắn `ts: Date.now()` ngay khi gửi tin nhắn mới (1-1 & nhóm) để kiểm tra mốc thu hồi 48h tức thì.
-   - Lọc bỏ tin nhắn đã xoá/thu hồi ngay từ lúc khởi tạo từ `localStorage` để không còn nháy lại tin cũ khi tải lại trang.
-3. **Tinh gọn thông tin phiên bản & chuẩn hóa thông điệp cộng đồng (`SettingsModal.jsx`, `FeedTab.jsx`, `AuthModal.jsx`, `i18n.js`):**
-   - Bỏ chữ **“đang chạy”** (chỉ hiển thị `Phiên bản: Ver.sw01.37`) và xoá hoàn toàn dòng `Máy chủ: ... • DB: ...`.
-   - Cập nhật thông điệp thống nhất: *“Tất cả hoạt động **Giảng dạy** và **Học tập** trên Nhật Ngữ Nhất Tâm đều hoàn toàn miễn phí và phi lợi nhuận vì cộng đồng.”* (in đậm nổi bật **Giảng dạy** và **Học tập**).
-
-4. **Sửa lỗi hiển thị `renderHighlightedFreeNotice is not defined` trên tab Cộng đồng (`src/features/FeedTab.jsx`).**
+## Cập nhật trong phiên bản `Ver.sw01.50`
+1. **Tự xoá bình luận trên Cộng đồng & Xác nhận khi xoá bình luận / bài đăng (`FeedTab.jsx`, `App.jsx`, `postsService.js`, `SettingsModal.jsx`, `PostDeleteConfirmGuard.jsx`, `constants.js`, `i18n.js`):**
+   - Tất cả user có thể tự xoá bình luận của chính mình; các vai trò từ **Phó Admin trở lên** (`Phó Admin`, `Admin`, `Phó Super Admin`, `Super Admin`) có quyền xoá mọi bình luận và bài đăng trên trang Cộng đồng.
+   - Luôn hiển thị hộp thoại xác nhận rõ ràng (kèm xem trước nội dung) trước khi xoá bình luận hoặc xoá bài đăng.
+2. **Chỉnh sửa nội dung bài học trong mục “Học cùng Nhất Tâm” (`LearnWithNhatTamSection.jsx`, `learnLessonOverridesService.js`, `firestore.rules`):**
+   - Cho phép chỉnh sửa tiêu đề, mô tả, từng mục từ vựng / Hán tự / ngữ pháp (thêm, sửa, xoá mục) đồng bộ thời gian thực qua Firestore + `localStorage`.
+   - Hiển thị hộp thoại xác nhận lại ở cả 2 bước: **trước khi vào chỉnh sửa** và **trước khi nhấn hoàn thành chỉnh sửa**.
+3. **Tinh chỉnh điều hướng & văn bản giao diện (`LearnWithNhatTamSection.jsx`, `OnboardingProfileModal.jsx`, `uiTranslator.js`):**
+   - Bỏ hộp thoại xác nhận khi nhấn quay lại mục **“Từ vựng”** trong *Học cùng Nhất Tâm*.
+   - Đổi nút **“Hoàn tất & Vào ứng dụng”** thành **“Hoàn thành”**.
+   - Đổi lời chào thành **“Chào mừng bạn tham gia Cộng đồng Nhất Tâm!”** và xoá dòng chữ **“(Bắt buộc chọn)”**.
