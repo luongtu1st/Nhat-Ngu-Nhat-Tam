@@ -20,6 +20,7 @@ export function PostDeleteConfirmGuard() {
     const handleCaptureClick = (e) => {
       const btn = e.target?.closest?.('button');
       if (!btn) return;
+      if (btn.getAttribute('data-native-delete-confirm') === 'true') return;
 
       // Cho phép đi qua đúng 1 lần sau khi người dùng đã bấm "Xác nhận xóa" trong modal
       if (bypassButtonRef.current && btn === bypassButtonRef.current) {

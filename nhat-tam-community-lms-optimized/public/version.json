@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.49",
-  "releasedAt": "2026-12-15T17:15:00.000Z",
-  "headline": "Sổ tay câu làm sai, dọn dẹp Firestore > 90 ngày, xác nhận xóa bài & icon ⭐ 3D!",
+  "version": "Ver.sw01.50",
+  "releasedAt": "2026-12-15T21:00:00.000Z",
+  "headline": "Tự xóa bình luận có xác nhận, chỉnh sửa bài học “Học cùng Nhất Tâm” & trải nghiệm gọn mượt hơn!",
   "highlights": [
     {
-      "icon": "📕",
-      "title": "Sổ tay ôn tập câu làm sai trong Trung tâm Luyện đề",
-      "desc": "Tự động lưu các câu trả lời sai từ JLPT, 介護福祉士 và 社会福祉士 để học viên mở lại luyện riêng trước ngày thi."
+      "icon": "🗑️",
+      "title": "Tự xóa bình luận & Xác nhận khi xóa bài đăng / bình luận",
+      "desc": "Mọi thành viên có thể tự xóa bình luận của mình (Phó Admin trở lên xóa mọi bình luận), luôn kèm hộp thoại xác nhận an toàn."
     },
     {
-      "icon": "🗄️",
-      "title": "Công cụ lưu trữ & dọn dẹp dữ liệu cũ quá 90 ngày trên Firestore",
-      "desc": "Phó Super Admin & Super Admin có thể tải bản lưu trữ và dọn thông báo, tin nhắn cũ quá 90 ngày ngay trong tab Quản trị."
+      "icon": "✏️",
+      "title": "Chỉnh sửa nội dung bài học trong mục “Học cùng Nhất Tâm”",
+      "desc": "Cập nhật tiêu đề, mô tả, từ vựng/Hán tự/ngữ pháp đồng bộ toàn hệ thống với xác nhận trước khi sửa và trước khi lưu."
     },
     {
-      "icon": "🛡️",
-      "title": "Xác nhận khi xóa bài đăng Cộng đồng & Gỡ bỏ nút dịch thừa",
-      "desc": "Hiển thị hộp thoại xác nhận trước khi xóa bài đăng Cộng đồng; bỏ hoàn toàn mục “Dịch sang ngôn ngữ khác” trên toàn hệ thống."
+      "icon": "⚡",
+      "title": "Quay lại mục “Từ vựng” tức thì & Tinh gọn hồ sơ lần đầu",
+      "desc": "Bỏ bước xác nhận khi quay lại Từ vựng, làm gọn nút Hoàn thành và lời chào mừng thân thiện hơn."
     },
     {
       "icon": "⭐",
-      "title": "Nâng cấp icon ⭐ 3D nổi bật rung lắc cực nhẹ nhàng",
-      "desc": "Thiết kế biểu tượng ⭐ 3D sắc nét có ánh bóng và chuyển động lắc nhẹ liên tục tại chỗ, mượt mà không gây lag."
+      "title": "Kế thừa trọn vẹn Sổ tay câu sai, Lưu trữ 90 ngày & Icon ⭐ 3D",
+      "desc": "Vận hành mượt mà, đồng bộ thời gian thực trên Web, iOS & Android."
     }
   ]
 }

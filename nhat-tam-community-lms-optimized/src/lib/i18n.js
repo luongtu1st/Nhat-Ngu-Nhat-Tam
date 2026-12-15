@@ -567,6 +567,12 @@ export const TRANSLATIONS = {
       desc: 'Bạn có chắc chắn muốn xóa bài đăng này khỏi Cộng đồng không? Thao tác này không thể khôi phục.',
       confirmBtn: 'Xác nhận xóa'
     },
+    commentDeleteConfirm: {
+      btnTitle: 'Xóa bình luận',
+      title: 'Xác nhận xóa bình luận',
+      desc: 'Bạn có chắc chắn muốn xóa bình luận này không? Thao tác này không thể khôi phục.',
+      confirmBtn: 'Xác nhận xóa'
+    },
     logoutModal: {
       title: 'Xác nhận đăng xuất',
       message: 'Bạn có chắc chắn muốn đăng xuất khỏi tài khoản',
@@ -1173,6 +1179,12 @@ export const TRANSLATIONS = {
       title: '投稿削除の確認',
       subtitle: '誤操作防止のための確認',
       desc: 'この投稿をコミュニティから削除してもよろしいですか？削除後は元に戻せません。',
+      confirmBtn: '削除を確定'
+    },
+    commentDeleteConfirm: {
+      btnTitle: 'コメントを削除',
+      title: 'コメント削除の確認',
+      desc: 'このコメントを削除してもよろしいですか？削除後は元に戻せません。',
       confirmBtn: '削除を確定'
     },
     logoutModal: {
@@ -1783,6 +1795,12 @@ export const TRANSLATIONS = {
       desc: 'Are you sure you want to delete this post from the Community? This action cannot be undone.',
       confirmBtn: 'Confirm Delete'
     },
+    commentDeleteConfirm: {
+      btnTitle: 'Delete comment',
+      title: 'Confirm Delete Comment',
+      desc: 'Are you sure you want to delete this comment? This action cannot be undone.',
+      confirmBtn: 'Confirm Delete'
+    },
     logoutModal: {
       title: 'Confirm Sign Out',
       message: 'Are you sure you want to sign out of',
@@ -2389,6 +2407,12 @@ export const TRANSLATIONS = {
       title: '确认删除帖子',
       subtitle: '防止社区误操作删除',
       desc: '确定要将这条帖子从社区中删除吗？删除后将无法恢复。',
+      confirmBtn: '确认删除'
+    },
+    commentDeleteConfirm: {
+      btnTitle: '删除评论',
+      title: '确认删除评论',
+      desc: '确定要删除这条评论吗？删除后将无法恢复。',
       confirmBtn: '确认删除'
     },
     logoutModal: {
