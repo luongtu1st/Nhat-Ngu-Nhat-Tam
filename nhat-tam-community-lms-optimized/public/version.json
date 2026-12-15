@@ -1,27 +1,27 @@
 {
-  "version": "Ver.sw01.51",
-  "releasedAt": "2026-12-15T22:00:00.000Z",
-  "headline": "Nâng cấp trọn bộ Từ vựng & Ngữ pháp N3 chuẩn giáo trình Soumatome N3 (939 từ vựng + 132 mẫu ngữ pháp)!",
+  "version": "Ver.sw01.52",
+  "releasedAt": "2026-12-15T22:30:00.000Z",
+  "headline": "Khắc phục lỗi hiển thị Cộng đồng & đồng bộ phân quyền toàn hệ thống trên Ver.sw01.52!",
   "highlights": [
     {
+      "icon": "🛠️",
+      "title": "Sửa triệt để lỗi getEffectiveSystemRole trên trang Cộng đồng",
+      "desc": "Bổ sung đầy đủ khai báo import và kiểm tra an toàn cho bình luận, bài đăng và vai trò quản trị trên toàn hệ thống."
+    },
+    {
       "icon": "📘",
-      "title": "Trọn bộ 36 bài Từ vựng N3 chuẩn Soumatome N3 (939 từ)",
-      "desc": "Thay thế hoàn toàn dữ liệu cũ 10 từ/bài bằng đầy đủ 20–44 từ/bài (Tuần 1 Ngày 1 đủ 44 từ) kèm Hiragana, Hán Việt, ví dụ Nhật–Việt và ghi chú."
+      "title": "Trọn bộ 36 bài Từ vựng N3 (939 từ) & 36 bài Ngữ pháp N3 (132 mẫu)",
+      "desc": "Chuẩn giáo trình Soumatome N3 kèm Hiragana, Hán Việt, ví dụ Nhật–Việt và chỉnh sửa bài học đồng bộ 2 bước xác nhận."
     },
     {
-      "icon": "📐",
-      "title": "Chuẩn hóa 36 bài Ngữ pháp N3 (132 mẫu câu Soumatome N3)",
-      "desc": "Đối chiếu trực tiếp từng ngày từ Tuần 1 đến Tuần 6 theo giáo trình Soumatome N3 kèm cấu trúc kết nối, ví dụ gốc và phân biệt lỗi dễ nhầm."
+      "icon": "🗑️",
+      "title": "Tự xóa bình luận có xác nhận & phân quyền từ Phó Admin trở lên",
+      "desc": "Bảo vệ an toàn thao tác xóa bài đăng và bình luận trên Cộng đồng cũng như Lịch sử bài đăng."
     },
     {
-      "icon": "✏️",
-      "title": "Hỗ trợ chỉnh sửa & cập nhật bài học đồng bộ thời gian thực",
-      "desc": "Phó Super Admin & Super Admin có thể chỉnh sửa bổ sung trực tiếp trên từng bài học với xác nhận 2 bước an toàn."
-    },
-    {
-      "icon": "🛡️",
-      "title": "Giữ nguyên toàn bộ nâng cấp từ Ver.sw01.50",
-      "desc": "Tự xóa bình luận có xác nhận, Sổ tay câu làm sai, Lưu trữ Firestore 90 ngày và Icon ⭐ 3D."
+      "icon": "⭐",
+      "title": "Vận hành ổn định, tự động làm mới bộ nhớ đệm khi cập nhật",
+      "desc": "Đồng bộ mượt mà trên Web, iOS & Android."
     }
   ]
 }
