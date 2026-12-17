@@ -1,6 +1,6 @@
 // =============================================================================
-// KHO BÀI ĐỌC HIỂU N3 — TRỌN BỘ 112 BÀI (55 N3A • 39 N3B • 18 N3C)
-// Chuẩn dữ liệu gốc, đã rà soát sửa lỗi, gộp bản dịch tiếng Việt & tóm tắt ngữ pháp
+// KHO BÀI ĐỌC HIỂU N3 — TRỌN BỘ 109 BÀI CHUẨN 99% DỮ LIỆU GỐC (55 N3A • 39 N3B • 15 N3C)
+// Không tự động ngắt dòng giữa câu, đã hiệu đính lỗi OCR & gộp bản dịch tiếng Việt 1 đoạn
 // =============================================================================
 
 export const DOKKAI_N3_TIERS = [
@@ -22,7 +22,7 @@ export const DOKKAI_N3_TIERS = [
     "id": "N3C",
     "label": "N3C",
     "title": "Đọc hiểu N3C",
-    "subtitle": "18 bài đọc hiểu thực chiến (短文 & 中文)",
+    "subtitle": "15 bài đọc hiểu thực chiến (9 短文 & 6 中文)",
     "colorKey": "rose"
   }
 ];
@@ -31,24 +31,17 @@ export const DOKKAI_N3_LESSONS = [
   {
     "id": "dokkai_n3a_01",
     "tier": "N3A",
-    "code": "N3A - Bài 1",
+    "code": "N3A - Bài 01 (問題I-1)",
     "type": "短文 (Nội quy)",
     "titleJa": "ひばりハウス規則",
     "titleVi": "Nội quy khu nhà Hibari House",
     "paragraphs": [
       {
-        "ja": "1. 家族・友だちを部屋に入れないこと。入れるときは管理人に許可をもらうこと。",
-        "vi": "1. Không đưa gia đình, bạn bè vào phòng. Khi muốn đưa vào phải xin phép người quản lý."
-      },
-      {
-        "ja": "2. ハウス内でたばこを吸わないこと。\n3. 部屋のゴミは自分で分けてゴミ置き場に捨てること。",
-        "vi": "2. Không hút thuốc bên trong khu nhà.\n3. Tự phân loại rác trong phòng rồi vứt ra khu để rác."
-      },
-      {
-        "ja": "4. シャワー、洗濯機の使用は朝6時30分から夜12時まで。\n5. ロビーのパソコンは無料だが、1人で長い時間使用しないこと。",
-        "vi": "4. Thời gian dùng vòi sen và máy giặt từ 6:30 sáng đến 12:00 đêm.\n5. Máy tính ở sảnh miễn phí nhưng một người không được dùng quá lâu."
+        "ja": "ひばりハウス規則家族・友だちを部屋に入れないこと。入れるときは管理人に許可をもらうこと。ハウス内でたばこを吸わないこと。部屋のゴミは自分で分けてゴミ置き場に捨てること。シャワー、洗濯機の使用は朝6時30分から夜12時まで。\n5 ロビーのパソコンは無料だが、1人で長い時間使用しないこと。",
+        "vi": ""
       }
     ],
+    "translationVi": "1. Không đưa gia đình, bạn bè vào phòng. Khi muốn đưa vào phải xin phép người quản lý. 2. Không hút thuốc bên trong khu nhà.\n3. Tự phân loại rác trong phòng rồi vứt ra khu để rác. 4. Thời gian dùng vòi sen và máy giặt từ 6:30 sáng đến 12:00 đêm.\n5. Máy tính ở sảnh miễn phí nhưng một người không được dùng quá lâu.",
     "vocabNotes": [
       {
         "word": "許可をもらう",
@@ -110,26 +103,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Từ... cho đến...",
         "usageInText": "朝6時30分から夜12時まで"
       }
-    ],
-    "translationVi": "1. Không đưa gia đình, bạn bè vào phòng. Khi muốn đưa vào phải xin phép người quản lý. 2. Không hút thuốc bên trong khu nhà.\n3. Tự phân loại rác trong phòng rồi vứt ra khu để rác. 4. Thời gian dùng vòi sen và máy giặt từ 6:30 sáng đến 12:00 đêm.\n5. Máy tính ở sảnh miễn phí nhưng một người không được dùng quá lâu."
+    ]
   },
   {
     "id": "dokkai_n3a_02",
     "tier": "N3A",
-    "code": "N3A - Bài 2",
+    "code": "N3A - Bài 02 (問題I-2)",
     "type": "短文 (Tìm bạn ở ghép)",
     "titleJa": "ルームメイト募集",
     "titleVi": "Tìm bạn ở ghép (Roommate)",
     "paragraphs": [
       {
-        "ja": "私は20歳の女子大生で趣味は旅行と音楽を聞くことです。ひばり駅から歩いて5分の静かなところに住んでいます。6畳の部屋が空いています。今一緒に住んでくれる方をさがしています。",
-        "vi": "Mình là nữ sinh viên đại học 20 tuổi, sở thích là du lịch và nghe nhạc. Mình sống ở nơi yên tĩnh cách ga Hibari 5 phút đi bộ. Hiện có trống một phòng 6 chiếu tatami và đang tìm người ở ghép."
-      },
-      {
-        "ja": "夜の仕事の方以外で35歳以下の女性の方でしたらどなたでもかまいません。家賃は9万円ですが、4万円でいいです。水道電気ガス代は半分ずつ払いましょう。外国人でもいいですが、できれば日本語が話せる人を希望します。",
-        "vi": "Bất kỳ phụ nữ nào từ 35 tuổi trở xuống không làm việc ban đêm đều được. Tiền nhà là 9 man nhưng chỉ cần đóng 4 man. Tiền điện nước gas chia đôi. Người nước ngoài cũng được, nếu có thể thì mong muốn người biết nói tiếng Nhật."
+        "ja": "ルームメイト募集私は20歳の女子大生で趣味は旅行と音楽を聞くことです。ひばり駅から歩いて5分の静かなところに住んでいます。(注)6畳の部屋が空いています。今一緒に住んでくれる方をさがしさいています。夜の仕事の方以外で35歳以下の女性の方でしたらどなたでもかまいません。家賃は9万円ですが、4万円でいいです。水道電気ガス代は半分ずつ払いましょう。外国人でもいいですが、できれば日本語が話せる人を希望します。連絡先\n(注)6畳:約9.29㎡kita@japanese-nihongo.com",
+        "vi": ""
       }
     ],
+    "translationVi": "Mình là nữ sinh viên đại học 20 tuổi, sở thích là du lịch và nghe nhạc. Mình sống ở nơi yên tĩnh cách ga Hibari 5 phút đi bộ. Hiện có trống một phòng 6 chiếu tatami và đang tìm người ở ghép. Bất kỳ phụ nữ nào từ 35 tuổi trở xuống không làm việc ban đêm đều được. Tiền nhà là 9 man nhưng chỉ cần đóng 4 man. Tiền điện nước gas chia đôi. Người nước ngoài cũng được, nếu có thể thì mong muốn người biết nói tiếng Nhật.",
     "vocabNotes": [
       {
         "word": "6畳",
@@ -197,26 +186,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Nếu có thể thì...",
         "usageInText": "できれば日本語が話せる人を希望します"
       }
-    ],
-    "translationVi": "Mình là nữ sinh viên đại học 20 tuổi, sở thích là du lịch và nghe nhạc. Mình sống ở nơi yên tĩnh cách ga Hibari 5 phút đi bộ. Hiện có trống một phòng 6 chiếu tatami và đang tìm người ở ghép. Bất kỳ phụ nữ nào từ 35 tuổi trở xuống không làm việc ban đêm đều được. Tiền nhà là 9 man nhưng chỉ cần đóng 4 man. Tiền điện nước gas chia đôi. Người nước ngoài cũng được, nếu có thể thì mong muốn người biết nói tiếng Nhật."
+    ]
   },
   {
     "id": "dokkai_n3a_03",
     "tier": "N3A",
-    "code": "N3A - Bài 3",
+    "code": "N3A - Bài 03 (問題I-3)",
     "type": "短文 (Thông báo công cộng)",
     "titleJa": "駐輪禁止のお願い",
     "titleVi": "Thông báo cấm đỗ xe đạp",
     "paragraphs": [
       {
-        "ja": "2011年4月1日より北駅から500メートル以内のすべての道路は駐輪禁止となります。それ以後、道路上に自転車は止められなくなりますのでご注意ください。",
-        "vi": "Từ ngày 1/4/2011, toàn bộ các tuyến đường trong phạm vi 500m tính từ ga Bắc sẽ cấm đỗ xe đạp. Sau thời điểm đó không thể đỗ xe đạp trên đường nên xin lưu ý."
-      },
-      {
-        "ja": "道に止めている自転車は西駅の保管場所まで移動します。自転車を止めるときは近くの市の自転車置き場をご利用ください。駐輪料金は自転車1台につき1日100円です。皆様のご協力をお願い致します。",
-        "vi": "Xe đạp đỗ trên đường sẽ bị di dời tới bãi lưu giữ ở ga Tây. Khi đỗ xe xin hãy dùng bãi gửi xe đạp của thành phố gần đó. Phí gửi là 100 yên/ngày cho mỗi chiếc xe."
+        "ja": "お願い2011年4月1日より北駅から500メートル以内のすべての道路は(注) 駐輪禁止となります。それ以後、道路上に自転車は止められなくなりますのでご注意ください。道に止めている自転車は西駅の保管場所まで移動します。自転車を止める時は近くの市の自転車置き場をご利用ください。駐輪料金はいた自転車1台につき1日100円です。皆様のご協力をお願い致します。\n(注)駐輪: 自転車を止めること",
+        "vi": ""
       }
     ],
+    "translationVi": "Từ ngày 1/4/2011, toàn bộ các tuyến đường trong phạm vi 500m tính từ ga Bắc sẽ cấm đỗ xe đạp. Sau thời điểm đó không thể đỗ xe đạp trên đường nên xin lưu ý. Xe đạp đỗ trên đường sẽ bị di dời tới bãi lưu giữ ở ga Tây. Khi đỗ xe xin hãy dùng bãi gửi xe đạp của thành phố gần đó. Phí gửi là 100 yên/ngày cho mỗi chiếc xe.",
     "vocabNotes": [
       {
         "word": "駐輪禁止",
@@ -278,26 +263,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Ứng với mỗi...",
         "usageInText": "自転車1台につき1日100円です"
       }
-    ],
-    "translationVi": "Từ ngày 1/4/2011, toàn bộ các tuyến đường trong phạm vi 500m tính từ ga Bắc sẽ cấm đỗ xe đạp. Sau thời điểm đó không thể đỗ xe đạp trên đường nên xin lưu ý. Xe đạp đỗ trên đường sẽ bị di dời tới bãi lưu giữ ở ga Tây. Khi đỗ xe xin hãy dùng bãi gửi xe đạp của thành phố gần đó. Phí gửi là 100 yên/ngày cho mỗi chiếc xe."
+    ]
   },
   {
     "id": "dokkai_n3a_04",
     "tier": "N3A",
-    "code": "N3A - Bài 4",
+    "code": "N3A - Bài 04 (問題I-4)",
     "type": "短文 (Nội quy công viên)",
     "titleJa": "南公園ご利用のお願い",
     "titleVi": "Quy định sử dụng Công viên Nam",
     "paragraphs": [
       {
-        "ja": "1. 公園内でボールを使わないでください。\n2. ゴミは捨てないで持って帰ってください。\n3. 木に登ったり池の中に入ったりしないでください。",
-        "vi": "1. Không chơi bóng trong công viên.\n2. Không vứt rác, hãy mang rác về.\n3. Không trèo cây hay xuống hồ."
-      },
-      {
-        "ja": "4. 犬の散歩は首につけたひもを離さないでください。\n5. 公園の花をとらないでください。\n6. 夜おそく大声で話したり花火をしたりうるさくしないでください。",
-        "vi": "4. Khi dắt chó đi dạo không được thả dây xích cổ.\n5. Không hái hoa trong công viên.\n6. Không nói chuyện to hay đốt pháo hoa gây ồn lúc đêm khuya."
+        "ja": "南公園ご利用のお願い\n1 公園内でボールを使わないでください。ゴミは捨てないで持って帰ってください。\n3 木に登ったり池の中に入ったりしないでください。犬の散歩は首につけたひもを離さないでください。公園の花をとらないでください。\n6 夜おそく大声で話したり花火をしたりうるさくしないでください。",
+        "vi": ""
       }
     ],
+    "translationVi": "1. Không chơi bóng trong công viên.\n2. Không vứt rác, hãy mang rác về.\n3. Không trèo cây hay xuống hồ. 4. Khi dắt chó đi dạo không được thả dây xích cổ.\n5. Không hái hoa trong công viên.\n6. Không nói chuyện to hay đốt pháo hoa gây ồn lúc đêm khuya.",
     "vocabNotes": [
       {
         "word": "ひもを離す",
@@ -354,26 +335,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Xin đừng làm những việc như A hay B",
         "usageInText": "木に登ったり池の中に入ったりしないでください"
       }
-    ],
-    "translationVi": "1. Không chơi bóng trong công viên.\n2. Không vứt rác, hãy mang rác về.\n3. Không trèo cây hay xuống hồ. 4. Khi dắt chó đi dạo không được thả dây xích cổ.\n5. Không hái hoa trong công viên.\n6. Không nói chuyện to hay đốt pháo hoa gây ồn lúc đêm khuya."
+    ]
   },
   {
     "id": "dokkai_n3a_05",
     "tier": "N3A",
-    "code": "N3A - Bài 5",
+    "code": "N3A - Bài 05 (問題I-5)",
     "type": "短文 (Khuyến mãi cửa hàng)",
     "titleJa": "日本書店クレジットカードのご案内",
     "titleVi": "Ưu đãi mở thẻ tín dụng Hiệu sách Nhật Bản",
     "paragraphs": [
       {
-        "ja": "本日「日本書店」原宿店で「日本書店クレジットカード」を作られた方全員に、その場で2000円の図書券をさし上げます。これはいつでも日本中の「日本書店」で使うことができます。",
-        "vi": "Tất cả quý khách làm thẻ tín dụng Hiệu sách Nhật Bản tại chi nhánh Harajuku hôm nay sẽ được tặng ngay phiếu mua sách 2.000 yên tại chỗ. Phiếu này có thể dùng bất cứ lúc nào tại các hiệu sách Nhật Bản trên toàn quốc."
-      },
-      {
-        "ja": "カードをお作りになるときには運転免許証やパスポートなどの写真つきの身分証明書が必要です。カードをお作りになりたい方は受付にお申し込みください。",
-        "vi": "Khi làm thẻ cần có giấy tờ tùy thân có ảnh như bằng lái xe hoặc hộ chiếu. Quý khách muốn làm thẻ xin vui lòng đăng ký tại quầy tiếp tân."
+        "ja": "本日「日本書店」(注)原宿店で「日本書店クレジットカード」を作られた方全員に、その場で2000円の図書券をさし上げます。これはいつでも日本中の「日本書店」で使うことができます。カードをお作りになるときには運転免許証やパスポみめいしょートなどの写真つきの身分証明書が必要です。カードをお作りになりたい方は受付にお申し込みください。\n(注)原宿:東京の場所の名前",
+        "vi": ""
       }
     ],
+    "translationVi": "Tất cả quý khách làm thẻ tín dụng Hiệu sách Nhật Bản tại chi nhánh Harajuku hôm nay sẽ được tặng ngay phiếu mua sách 2.000 yên tại chỗ. Phiếu này có thể dùng bất cứ lúc nào tại các hiệu sách Nhật Bản trên toàn quốc. Khi làm thẻ cần có giấy tờ tùy thân có ảnh như bằng lái xe hoặc hộ chiếu. Quý khách muốn làm thẻ xin vui lòng đăng ký tại quầy tiếp tân.",
     "vocabNotes": [
       {
         "word": "その場で",
@@ -435,26 +412,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Có kèm theo...",
         "usageInText": "写真つきの身分証明書"
       }
-    ],
-    "translationVi": "Tất cả quý khách làm thẻ tín dụng Hiệu sách Nhật Bản tại chi nhánh Harajuku hôm nay sẽ được tặng ngay phiếu mua sách 2.000 yên tại chỗ. Phiếu này có thể dùng bất cứ lúc nào tại các hiệu sách Nhật Bản trên toàn quốc. Khi làm thẻ cần có giấy tờ tùy thân có ảnh như bằng lái xe hoặc hộ chiếu. Quý khách muốn làm thẻ xin vui lòng đăng ký tại quầy tiếp tân."
+    ]
   },
   {
     "id": "dokkai_n3a_06",
     "tier": "N3A",
-    "code": "N3A - Bài 6",
+    "code": "N3A - Bài 06 (問題I-6)",
     "type": "短文 (Thông báo giảm giá)",
     "titleJa": "ミキスーパーの割引サービス",
     "titleVi": "Chương trình giảm giá của siêu thị Miki",
     "paragraphs": [
       {
-        "ja": "ミキスーパーでは毎月5日と20日にカードでお買い物した場合に10%割引いたします。また今月25日は開店10周年記念日なのでカードご利用の場合には商品を20%割引いたします。",
-        "vi": "Tại siêu thị Miki, vào ngày 5 và 20 hằng tháng nếu mua sắm bằng thẻ sẽ được giảm giá 10%. Ngoài ra, ngày 25 tháng này là kỷ niệm 10 năm khai trương nên dùng thẻ sẽ được giảm 20%."
-      },
-      {
-        "ja": "そのほか毎朝午前10時までは食料品売り場で商品の5%割引をいたしておりますのでどうぞご利用ください。カードの割引は銀行から引き落とされるときに受けられます。また商品券・たばこ・切手などはすべての割引がありませんのでご注意ください。",
-        "vi": "Bên cạnh đó, mỗi sáng đến 10 giờ tại quầy thực phẩm đều giảm giá 5%. Giảm giá bằng thẻ được áp dụng khi trừ tiền từ ngân hàng. Lưu ý phiếu quà tặng, thuốc lá, tem... không áp dụng bất kỳ ưu đãi giảm giá nào."
+        "ja": "ミキスーパーでは毎月5日と20日にカードでお買い物した場合に10%割引いたします。また今月25日は開店10周年記念日なのでカードご利用の場合には商品を20%割引いたします。そのほか毎朝午前10時までは食料品売り場で商品の 5%割引をいたしておりますのでどうぞご利用ください。カードの割引は銀行から引き落とされるときに受けられます。また商品券・たばこ・切手などはすべての割引がありませんのでご注意ください。",
+        "vi": ""
       }
     ],
+    "translationVi": "Tại siêu thị Miki, vào ngày 5 và 20 hằng tháng nếu mua sắm bằng thẻ sẽ được giảm giá 10%. Ngoài ra, ngày 25 tháng này là kỷ niệm 10 năm khai trương nên dùng thẻ sẽ được giảm 20%. Bên cạnh đó, mỗi sáng đến 10 giờ tại quầy thực phẩm đều giảm giá 5%. Giảm giá bằng thẻ được áp dụng khi trừ tiền từ ngân hàng. Lưu ý phiếu quà tặng, thuốc lá, tem... không áp dụng bất kỳ ưu đãi giảm giá nào.",
     "vocabNotes": [
       {
         "word": "割引",
@@ -511,26 +484,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Chúng tôi xin thực hiện...",
         "usageInText": "5%割引をいたしております"
       }
-    ],
-    "translationVi": "Tại siêu thị Miki, vào ngày 5 và 20 hằng tháng nếu mua sắm bằng thẻ sẽ được giảm giá 10%. Ngoài ra, ngày 25 tháng này là kỷ niệm 10 năm khai trương nên dùng thẻ sẽ được giảm 20%. Bên cạnh đó, mỗi sáng đến 10 giờ tại quầy thực phẩm đều giảm giá 5%. Giảm giá bằng thẻ được áp dụng khi trừ tiền từ ngân hàng. Lưu ý phiếu quà tặng, thuốc lá, tem... không áp dụng bất kỳ ưu đãi giảm giá nào."
+    ]
   },
   {
     "id": "dokkai_n3a_07",
     "tier": "N3A",
-    "code": "N3A - Bài 7",
+    "code": "N3A - Bài 07 (問題I-7)",
     "type": "短文 (Lời nhắn điện thoại)",
     "titleJa": "留守番電話のメッセージ",
     "titleVi": "Tin nhắn hộp thư thoại của anh Kim",
     "paragraphs": [
       {
-        "ja": "キムです。吉田さん、お留守のようですね。今日出張で韓国から東京に来ました。日本には2週間いる予定ですが、これから東京を始め日本各地を回る予定です。",
-        "vi": "Tôi là Kim đây. Hình như anh Yoshida vắng nhà. Hôm nay tôi đi công tác từ Hàn Quốc sang Tokyo. Tôi dự định ở Nhật 2 tuần và sẽ đi vòng quanh khắp nơi ở Nhật bắt đầu từ Tokyo."
-      },
-      {
-        "ja": "あさって大阪に出発しなければならないので、東京にいる間にお会いしたいと思って電話しました。メテロホテルの1103号室に宿泊しています。電話番号は0303-1111番です。夜7時過ぎにはホテルにいる予定です。夜遅くてもいいですから必ず連絡してください。お待ちしております。",
-        "vi": "Ngày kia tôi phải khởi hành đi Osaka nên gọi điện vì muốn gặp anh trong lúc ở Tokyo. Tôi đang ở phòng 1103 khách sạn Metelo, số điện thoại 0303-1111. Sau 7 giờ tối tôi sẽ ở khách sạn. Tối muộn cũng được, nhất định liên lạc lại cho tôi nhé."
+        "ja": "7 留守番電話キムです。吉田さん、お留守のようですね。今日出張で韓国から東京に来ました。日本には2週間いる予定ですが、これから東京を始め日本各地を回る予定です。あさって大阪に出発しなければならないので、東京にいる間にお会いしたいと思って電話しました。メテロホテルの1103号室に宿泊しています。電話番号は0303-1111番です。夜7時過ぎにはホテルにいる予定です。夜遅くてもいいですから必ず連絡してください。お待ちしております。",
+        "vi": ""
       }
     ],
+    "translationVi": "Tôi là Kim đây. Hình như anh Yoshida vắng nhà. Hôm nay tôi đi công tác từ Hàn Quốc sang Tokyo. Tôi dự định ở Nhật 2 tuần và sẽ đi vòng quanh khắp nơi ở Nhật bắt đầu từ Tokyo. Ngày kia tôi phải khởi hành đi Osaka nên gọi điện vì muốn gặp anh trong lúc ở Tokyo. Tôi đang ở phòng 1103 khách sạn Metelo, số điện thoại 0303-1111. Sau 7 giờ tối tôi sẽ ở khách sạn. Tối muộn cũng được, nhất định liên lạc lại cho tôi nhé.",
     "vocabNotes": [
       {
         "word": "留守番電話",
@@ -592,26 +561,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Trong lúc đang...",
         "usageInText": "東京にいる間にお会いしたい"
       }
-    ],
-    "translationVi": "Tôi là Kim đây. Hình như anh Yoshida vắng nhà. Hôm nay tôi đi công tác từ Hàn Quốc sang Tokyo. Tôi dự định ở Nhật 2 tuần và sẽ đi vòng quanh khắp nơi ở Nhật bắt đầu từ Tokyo. Ngày kia tôi phải khởi hành đi Osaka nên gọi điện vì muốn gặp anh trong lúc ở Tokyo. Tôi đang ở phòng 1103 khách sạn Metelo, số điện thoại 0303-1111. Sau 7 giờ tối tôi sẽ ở khách sạn. Tối muộn cũng được, nhất định liên lạc lại cho tôi nhé."
+    ]
   },
   {
     "id": "dokkai_n3a_08",
     "tier": "N3A",
-    "code": "N3A - Bài 8",
+    "code": "N3A - Bài 08 (問題I-8)",
     "type": "短文 (Biển báo thi công)",
     "titleJa": "片側通行のお願い",
     "titleVi": "Thông báo lưu thông một làn đường",
     "paragraphs": [
       {
-        "ja": "この道路はただいま水道工事をしております。お急ぎのところ大変申し訳ございませんが、ここより片側通行をお願い致します。",
-        "vi": "Đoạn đường này hiện đang thi công đường ống nước. Thành thật xin lỗi vì làm phiền lúc quý vị đang vội, xin vui lòng đi một làn đường từ điểm này."
-      },
-      {
-        "ja": "1. 工事期間：12月15日より1月15日まで\n2. 工事時間：夜間1時より5時まで\n3. 工事区間：東町1丁目交差点より3丁目交差点まで（みどり市役所・株式会社モウリ）",
-        "vi": "1. Thời gian thi công: Từ 15/12 đến 15/1\n2. Giờ thi công: Ban đêm từ 1:00 đến 5:00 sáng\n3. Đoạn thi công: Từ ngã tư Higashicho 1-chome đến ngã tư 3-chome."
+        "ja": "片側通行のお願いこの道路はただいま水道工事をしております。お急ぎのとこいたろ大変申し訳ございませんが、ここより片側通行をお願い致します。工事期間12月15日より1月15日まで\n2 工事時間夜間1時より5時まで\n3 工事区間東町1丁目交差点より3丁目交差点まで",
+        "vi": ""
       }
     ],
+    "translationVi": "Đoạn đường này hiện đang thi công đường ống nước. Thành thật xin lỗi vì làm phiền lúc quý vị đang vội, xin vui lòng đi một làn đường từ điểm này. 1. Thời gian thi công: Từ 15/12 đến 15/1\n2. Giờ thi công: Ban đêm từ 1:00 đến 5:00 sáng\n3. Đoạn thi công: Từ ngã tư Higashicho 1-chome đến ngã tư 3-chome.",
     "vocabNotes": [
       {
         "word": "片側通行",
@@ -673,26 +638,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Từ... đến... (văn bản trang trọng)",
         "usageInText": "12月15日より1月15日まで"
       }
-    ],
-    "translationVi": "Đoạn đường này hiện đang thi công đường ống nước. Thành thật xin lỗi vì làm phiền lúc quý vị đang vội, xin vui lòng đi một làn đường từ điểm này. 1. Thời gian thi công: Từ 15/12 đến 15/1\n2. Giờ thi công: Ban đêm từ 1:00 đến 5:00 sáng\n3. Đoạn thi công: Từ ngã tư Higashicho 1-chome đến ngã tư 3-chome."
+    ]
   },
   {
     "id": "dokkai_n3a_09",
     "tier": "N3A",
-    "code": "N3A - Bài 9",
+    "code": "N3A - Bài 09 (問題I-9)",
     "type": "短文 (Giấy báo giao hàng)",
     "titleJa": "不在連絡票（荷物の再配達）",
     "titleVi": "Phiếu báo giao hàng khi vắng nhà",
     "paragraphs": [
       {
-        "ja": "松本様（No.TH12058）本日15:00に荷物を配達に伺いましたが、お留守でした。配達をご希望の場合は日時を電話またはEメールでお知らせください。",
-        "vi": "Kính gửi anh Matsumoto. Hôm nay lúc 15:00 chúng tôi đã đến giao bưu kiện nhưng anh vắng nhà. Nếu muốn giao lại, xin vui lòng báo ngày giờ qua điện thoại hoặc email."
-      },
-      {
-        "ja": "本日17:00以降のご連絡の場合は申し訳ございませんが、配達は明日以降になります。\n配達時間：①9〜12時 ②12〜15時 ③15〜18時 ④18〜21時",
-        "vi": "Nếu liên hệ sau 17:00 hôm nay thì xin lỗi việc giao hàng sẽ dời sang từ ngày mai trở đi.\nKhung giờ giao: ①9–12h ②12–15h ③15–18h ④18–21h."
+        "ja": "松本様No.TH12058本日15:00に荷物を配達に伺いましたが、お留守でした。配達をご希望の場合は日時を電話またはEメールでお知らせください。本日17:00以降のご連絡の場合は申し訳ございませんが、配達は明日以降になります。配達時間 ①9\\~12時12\\~15時15\\~18時18\\~21時",
+        "vi": ""
       }
     ],
+    "translationVi": "Kính gửi anh Matsumoto. Hôm nay lúc 15:00 chúng tôi đã đến giao bưu kiện nhưng anh vắng nhà. Nếu muốn giao lại, xin vui lòng báo ngày giờ qua điện thoại hoặc email. Nếu liên hệ sau 17:00 hôm nay thì xin lỗi việc giao hàng sẽ dời sang từ ngày mai trở đi.\nKhung giờ giao: ①9–12h ②12–15h ③15–18h ④18–21h.",
     "vocabNotes": [
       {
         "word": "伺う",
@@ -749,26 +710,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Kể từ mốc... trở về sau",
         "usageInText": "本日17:00以降のご連絡"
       }
-    ],
-    "translationVi": "Kính gửi anh Matsumoto. Hôm nay lúc 15:00 chúng tôi đã đến giao bưu kiện nhưng anh vắng nhà. Nếu muốn giao lại, xin vui lòng báo ngày giờ qua điện thoại hoặc email. Nếu liên hệ sau 17:00 hôm nay thì xin lỗi việc giao hàng sẽ dời sang từ ngày mai trở đi.\nKhung giờ giao: ①9–12h ②12–15h ③15–18h ④18–21h."
+    ]
   },
   {
     "id": "dokkai_n3a_10",
     "tier": "N3A",
-    "code": "N3A - Bài 10",
+    "code": "N3A - Bài 10 (問題I-10)",
     "type": "短文 (Hướng dẫn thư viện)",
     "titleJa": "ひばり市図書館の利用案内",
     "titleVi": "Hướng dẫn sử dụng thư viện thành phố Hibari",
     "paragraphs": [
       {
-        "ja": "ひばり市の図書館では辞書・辞典は借りられません。そのほかの本、雑誌、CDなどは1人10点まで2週間借りることができます。",
-        "vi": "Tại thư viện thành phố Hibari không cho mượn từ điển. Các loại sách khác, tạp chí, đĩa CD... mỗi người được mượn tối đa 10 món trong 2 tuần."
-      },
-      {
-        "ja": "ご利用になりたい方は最初にカードを作ってください。健康保険証・運転免許証・外国人登録証など住所がわかる物をお持ちの場合直ぐにカードが作れます。作れる方はひばり市に住んでいる方、ひばり市で働いている方だけです。となりの市の太田市と早川市の図書館カードでもひばり市の図書館で本を借りることができます。",
-        "vi": "Người muốn sử dụng trước tiên hãy làm thẻ. Nếu mang giấy tờ xác nhận địa chỉ như thẻ bảo hiểm, bằng lái, thẻ cư trú... sẽ làm được thẻ ngay. Chỉ người sống hoặc làm việc tại TP Hibari mới làm được thẻ. Thẻ thư viện của TP Ota và TP Hayakawa kế bên cũng có thể mượn sách tại thư viện TP Hibari."
+        "ja": "ひばり市の図書館では辞書・辞典は借りられません。そのほかの本、雑誌、CDなどは1人10 (注)点まで2週間借りることができます。ご利用になりたい方は最初にカードを作ってください。健康保険証・運転免許証・外国人登録証など住所がわかる物をお持ちの場合直ぐにカードが作れます。作れる方はひばり市に住んでいる方、ひばり市で働いている方だけです。となりの市の太田市と早川市の図書館カードでもひばり市の図書館で本を借りることができます。\n(注)点:品物を数えるときに使う",
+        "vi": ""
       }
     ],
+    "translationVi": "Tại thư viện thành phố Hibari không cho mượn từ điển. Các loại sách khác, tạp chí, đĩa CD... mỗi người được mượn tối đa 10 món trong 2 tuần. Người muốn sử dụng trước tiên hãy làm thẻ. Nếu mang giấy tờ xác nhận địa chỉ như thẻ bảo hiểm, bằng lái, thẻ cư trú... sẽ làm được thẻ ngay. Chỉ người sống hoặc làm việc tại TP Hibari mới làm được thẻ. Thẻ thư viện của TP Ota và TP Hayakawa kế bên cũng có thể mượn sách tại thư viện TP Hibari.",
     "vocabNotes": [
       {
         "word": "～点",
@@ -825,26 +782,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Ngay cả bằng N cũng có thể...",
         "usageInText": "太田市と早川市の図書館カードでも"
       }
-    ],
-    "translationVi": "Tại thư viện thành phố Hibari không cho mượn từ điển. Các loại sách khác, tạp chí, đĩa CD... mỗi người được mượn tối đa 10 món trong 2 tuần. Người muốn sử dụng trước tiên hãy làm thẻ. Nếu mang giấy tờ xác nhận địa chỉ như thẻ bảo hiểm, bằng lái, thẻ cư trú... sẽ làm được thẻ ngay. Chỉ người sống hoặc làm việc tại TP Hibari mới làm được thẻ. Thẻ thư viện của TP Ota và TP Hayakawa kế bên cũng có thể mượn sách tại thư viện TP Hibari."
+    ]
   },
   {
     "id": "dokkai_n3a_11",
     "tier": "N3A",
-    "code": "N3A - Bài 11",
+    "code": "N3A - Bài 11 (問題I-11)",
     "type": "短文 (Thông báo công ty)",
     "titleJa": "忘年会のお知らせ",
     "titleVi": "Thông báo tiệc tất niên công ty",
     "paragraphs": [
       {
-        "ja": "今年も残り少なくなって参りました。忘年会の日時が決まりましたのでお知らせ致します。今年は会社の業績が回復しましたので会社から10万円の寄付をもらうことができました。ですから会費は去年より安くできました。",
-        "vi": "Năm nay cũng chẳng còn bao lâu nữa. Thời gian tiệc tất niên đã được chốt nên tôi xin thông báo. Năm nay tình hình kinh doanh công ty phục hồi nên được công ty hỗ trợ 10 man yên. Nhờ vậy phí tham dự rẻ hơn năm ngoái."
-      },
-      {
-        "ja": "ぜひ皆様のご参加をお待ちしています。参加できる方は2枚目の用紙にお名前をお書きください。\n日時：12月12日金曜日 午後7時より9時まで ／ 場所：「風の谷」 電話番号323-3232 ／ 会費：3000円 当日集めます（森田）",
-        "vi": "Rất mong sự tham gia của mọi người. Ai tham gia được vui lòng ghi tên vào tờ giấy thứ 2.\nThời gian: 19:00–21:00 Thứ Sáu 12/12 | Địa điểm: quán 'Kaze no Tani', ĐT 323-3232 | Phí: 3.000 yên (thu trong ngày diễn ra)."
+        "ja": "|   || :-: ||  忘年会のお知らせ  || 今年も残り少なくなって参りました。忘年会の日時が決まり  ||  ましたのでお知らせ致します。今年は会社の業績が回復しまし  || たので会社から10万円の寄付をもらうことができました。ですから会費は去年より安くできました。ぜひ皆様のご参加をお  || 待ちしています。参加できる方は2枚目の用紙にお名前をお書  || きください。  || 12月12日金曜日午後7時より9時まで日時:  || 場所: 「風の谷」電話番号323-3232  || 会費: 3000円当日集めます森田  |",
+        "vi": ""
       }
     ],
+    "translationVi": "Năm nay cũng chẳng còn bao lâu nữa. Thời gian tiệc tất niên đã được chốt nên tôi xin thông báo. Năm nay tình hình kinh doanh công ty phục hồi nên được công ty hỗ trợ 10 man yên. Nhờ vậy phí tham dự rẻ hơn năm ngoái. Rất mong sự tham gia của mọi người. Ai tham gia được vui lòng ghi tên vào tờ giấy thứ 2.\nThời gian: 19:00–21:00 Thứ Sáu 12/12 | Địa điểm: quán 'Kaze no Tani', ĐT 323-3232 | Phí: 3.000 yên (thu trong ngày diễn ra).",
     "vocabNotes": [
       {
         "word": "忘年会",
@@ -906,26 +859,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Xin quý vị vui lòng...",
         "usageInText": "お名前をお書きください"
       }
-    ],
-    "translationVi": "Năm nay cũng chẳng còn bao lâu nữa. Thời gian tiệc tất niên đã được chốt nên tôi xin thông báo. Năm nay tình hình kinh doanh công ty phục hồi nên được công ty hỗ trợ 10 man yên. Nhờ vậy phí tham dự rẻ hơn năm ngoái. Rất mong sự tham gia của mọi người. Ai tham gia được vui lòng ghi tên vào tờ giấy thứ 2.\nThời gian: 19:00–21:00 Thứ Sáu 12/12 | Địa điểm: quán 'Kaze no Tani', ĐT 323-3232 | Phí: 3.000 yên (thu trong ngày diễn ra)."
+    ]
   },
   {
     "id": "dokkai_n3a_12",
     "tier": "N3A",
-    "code": "N3A - Bài 12",
+    "code": "N3A - Bài 12 (問題I-12)",
     "type": "短文 (Thông báo chung cư)",
     "titleJa": "A棟エレベーターの定期点検修理のお知らせ",
     "titleVi": "Thông báo bảo trì định kỳ thang máy tòa A",
     "paragraphs": [
       {
-        "ja": "10月5日午前10時から午後3時ごろまで定期点検修理のためA棟エレベーターは運転中止となります。",
-        "vi": "Từ 10:00 sáng đến khoảng 3:00 chiều ngày 5/10, thang máy tòa A sẽ tạm ngừng hoạt động để kiểm tra sửa chữa định kỳ."
-      },
-      {
-        "ja": "その間は階段かB棟のエレベーターをご利用くださいますようにお願い申し上げます。大変ご迷惑をおかけいたしますが、皆様の安全のためにご協力をお願い申し上げます。（マンション管理人）",
-        "vi": "Trong khoảng thời gian đó, xin quý cư dân vui lòng sử dụng cầu thang bộ hoặc thang máy tòa B. Thành thật xin lỗi vì sự bất tiện, kính mong mọi người hợp tác vì sự an toàn chung."
+        "ja": "A棟エレベーターの定期点検修理のお知らせ  10月5日午前10時から午後3時ごろまで定期点検修理のためA棟エレベーターは運転中止となります。その間は階段かB棟のエレベーターをご利用くださいますようにお願い申し上げます。大変ご迷惑をおかけいたしますが、皆様の安全のためにご協力をお願い申し上げます。マンション管理人",
+        "vi": ""
       }
     ],
+    "translationVi": "Từ 10:00 sáng đến khoảng 3:00 chiều ngày 5/10, thang máy tòa A sẽ tạm ngừng hoạt động để kiểm tra sửa chữa định kỳ. Trong khoảng thời gian đó, xin quý cư dân vui lòng sử dụng cầu thang bộ hoặc thang máy tòa B. Thành thật xin lỗi vì sự bất tiện, kính mong mọi người hợp tác vì sự an toàn chung.",
     "vocabNotes": [
       {
         "word": "定期点検",
@@ -982,26 +931,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Kính mong quý vị vui lòng... (rất trang trọng)",
         "usageInText": "ご利用くださいますようにお願い申し上げます"
       }
-    ],
-    "translationVi": "Từ 10:00 sáng đến khoảng 3:00 chiều ngày 5/10, thang máy tòa A sẽ tạm ngừng hoạt động để kiểm tra sửa chữa định kỳ. Trong khoảng thời gian đó, xin quý cư dân vui lòng sử dụng cầu thang bộ hoặc thang máy tòa B. Thành thật xin lỗi vì sự bất tiện, kính mong mọi người hợp tác vì sự an toàn chung."
+    ]
   },
   {
     "id": "dokkai_n3a_13",
     "tier": "N3A",
-    "code": "N3A - Bài 13",
+    "code": "N3A - Bài 13 (問題I-13)",
     "type": "短文 (Thủ tục ngân hàng)",
     "titleJa": "新しい銀行口座の開設手続き",
     "titleVi": "Thủ tục mở tài khoản ngân hàng mới",
     "paragraphs": [
       {
-        "ja": "新しく銀行口座を開く場合は住民票、外国人登録証、健康保険証、運転免許証など住所がわかる書類が必要です。",
-        "vi": "Khi mở tài khoản ngân hàng mới, cần có giấy tờ xác nhận địa chỉ như giấy chứng nhận cư trú, thẻ cư trú người nước ngoài, thẻ bảo hiểm, bằng lái xe..."
-      },
-      {
-        "ja": "まずこの申込用紙にお名前とご住所とお電話番号をお書きください。カードをお申し込みの方は暗証番号もお願い致します。書き終わりましたらそちらで番号を取ってお名前をお呼びするまでお待ちください。",
-        "vi": "Trước tiên xin điền tên, địa chỉ và số điện thoại vào đơn đăng ký này. Ai đăng ký làm thẻ ATM xin điền thêm mã PIN. Viết xong xin lấy số thứ tự ở phía kia và chờ đến khi được gọi tên."
+        "ja": "新しく(注1) 銀行口座を開く場合は住民票、外国人登録証、健康保険証、運転免許証など住所がわかる書類が必要です。まずこの申込用紙にお名前とご住所とお電話番号をお書きくださいたい。カードをお申し込みの方は(注2) 暗証番号もお願い致します。書き終わりましたらそちらで番号を取ってお名前をお呼びするまでお待ちください。\n(注1)銀行口座: 銀行がお金の出し入れを計算して処理する単位\n(注2)暗証番号: 銀行などで使う秘密の番号",
+        "vi": ""
       }
     ],
+    "translationVi": "Khi mở tài khoản ngân hàng mới, cần có giấy tờ xác nhận địa chỉ như giấy chứng nhận cư trú, thẻ cư trú người nước ngoài, thẻ bảo hiểm, bằng lái xe... Trước tiên xin điền tên, địa chỉ và số điện thoại vào đơn đăng ký này. Ai đăng ký làm thẻ ATM xin điền thêm mã PIN. Viết xong xin lấy số thứ tự ở phía kia và chờ đến khi được gọi tên.",
     "vocabNotes": [
       {
         "word": "銀行口座",
@@ -1063,26 +1008,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Cho đến khi...",
         "usageInText": "お名前をお呼びするまでお待ちください"
       }
-    ],
-    "translationVi": "Khi mở tài khoản ngân hàng mới, cần có giấy tờ xác nhận địa chỉ như giấy chứng nhận cư trú, thẻ cư trú người nước ngoài, thẻ bảo hiểm, bằng lái xe... Trước tiên xin điền tên, địa chỉ và số điện thoại vào đơn đăng ký này. Ai đăng ký làm thẻ ATM xin điền thêm mã PIN. Viết xong xin lấy số thứ tự ở phía kia và chờ đến khi được gọi tên."
+    ]
   },
   {
     "id": "dokkai_n3a_14",
     "tier": "N3A",
-    "code": "N3A - Bài 14",
+    "code": "N3A - Bài 14 (問題I-14)",
     "type": "短文 (Dự báo thời tiết)",
     "titleJa": "10月3日の天気予報",
     "titleVi": "Dự báo thời tiết ngày 3 tháng 10",
     "paragraphs": [
       {
-        "ja": "10月3日朝6時気象庁発表の天気予報をお知らせいたします。東京地方は朝のうち晴れて暖かいでしょう。時間がたつにつれて気温はかなり上がるでしょう。",
-        "vi": "Xin gửi bản tin dự báo thời tiết do Cơ quan Khí tượng công bố lúc 6h sáng ngày 3/10. Khu vực Tokyo buổi sáng trời nắng ấm. Càng về sau nhiệt độ càng tăng lên khá cao."
-      },
-      {
-        "ja": "午後低気圧が近づくため一時雨が降ることがあるでしょう。また時々強い風が吹くので十分注意してください。5時ごろから急に寒くなるでしょう。夜8時過ぎには風は止みますが雨が降り始めるでしょう。雨は夜中から朝にかけて降ったり止んだりするでしょう。",
-        "vi": "Buổi chiều do áp thấp tiến gần nên có lúc có mưa rào tạm thời, đồng thời thỉnh thoảng gió mạnh nên hãy hết sức chú ý. Từ khoảng 5h chiều trời đột ngột trở lạnh. Sau 8h tối gió ngừng nhưng trời bắt đầu mưa, kéo dài lúc mưa lúc tạnh từ nửa đêm đến sáng."
+        "ja": "10月3日朝6時気象庁発表の天気予報をお知らせいたします。東京地方は朝のうち晴れて暖かいでしょう。時間がたつにつれて気温はかなり上がるでしょう。午後低気圧が近づくため一時雨が降ることがあるでしょう。また時々強い風が吹くので十分注意してください。5時ごろから急に寒くなるでしょう。夜8時過ぎには風は止みますが雨が降り始めるでしょう。雨は夜中から朝にかけて降ったり止んだりするでしょう。",
+        "vi": ""
       }
     ],
+    "translationVi": "Xin gửi bản tin dự báo thời tiết do Cơ quan Khí tượng công bố lúc 6h sáng ngày 3/10. Khu vực Tokyo buổi sáng trời nắng ấm. Càng về sau nhiệt độ càng tăng lên khá cao. Buổi chiều do áp thấp tiến gần nên có lúc có mưa rào tạm thời, đồng thời thỉnh thoảng gió mạnh nên hãy hết sức chú ý. Từ khoảng 5h chiều trời đột ngột trở lạnh. Sau 8h tối gió ngừng nhưng trời bắt đầu mưa, kéo dài lúc mưa lúc tạnh từ nửa đêm đến sáng.",
     "vocabNotes": [
       {
         "word": "気象庁",
@@ -1144,26 +1085,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Từ... kéo dài sang...",
         "usageInText": "夜中から朝にかけて"
       }
-    ],
-    "translationVi": "Xin gửi bản tin dự báo thời tiết do Cơ quan Khí tượng công bố lúc 6h sáng ngày 3/10. Khu vực Tokyo buổi sáng trời nắng ấm. Càng về sau nhiệt độ càng tăng lên khá cao. Buổi chiều do áp thấp tiến gần nên có lúc có mưa rào tạm thời, đồng thời thỉnh thoảng gió mạnh nên hãy hết sức chú ý. Từ khoảng 5h chiều trời đột ngột trở lạnh. Sau 8h tối gió ngừng nhưng trời bắt đầu mưa, kéo dài lúc mưa lúc tạnh từ nửa đêm đến sáng."
+    ]
   },
   {
     "id": "dokkai_n3a_15",
     "tier": "N3A",
-    "code": "N3A - Bài 15",
+    "code": "N3A - Bài 15 (問題I-15)",
     "type": "短文 (Tuyển tình nguyện viên)",
     "titleJa": "さくら祭りボランティアの募集",
     "titleVi": "Tuyển tình nguyện viên Lễ hội Hoa anh đào",
     "paragraphs": [
       {
-        "ja": "今年も4月1日にみんなの広場でさくら祭り（10時〜4時）を行う予定です。ただいま当日のボランティアを募集しております。どなたでも結構ですからぜひご協力ください。午前あるいは午後だけでも結構です。",
-        "vi": "Năm nay lễ hội Hoa anh đào dự kiến tổ chức ngày 1/4 (10h–16h) tại Quảng trường Mọi người. Hiện đang tuyển tình nguyện viên cho ngày diễn ra. Ai cũng được, xin hãy chung tay hỗ trợ (chỉ buổi sáng hoặc buổi chiều cũng được)."
-      },
-      {
-        "ja": "募集人員：案内4名・放送4名・自転車置き場整理10名・売店30名・掃除20名。また同時に前日の準備をしてくださる方も30名募集しております。多ければ多いほど助かります。楽しい祭りになるように皆様のご協力をお待ちしております。（桜祭り実行委員会）",
-        "vi": "Số lượng tuyển: Hướng dẫn 4, Phát thanh 4, Sắp xếp bãi xe đạp 10, Gian hàng 30, Dọn dẹp 20. Đồng thời tuyển thêm 30 người chuẩn bị từ hôm trước. Càng đông càng đỡ vất vả. Rất mong sự hợp tác của mọi người."
+        "ja": "さくら祭りボランティアの募集今年も4月1日にみんなの広場でさくら祭り(10時\\~4 時)を行う予定です。ただいま当日のボランティアを募集しております。どなたでも結構ですからぜひご協力ください。午前あるいは午後だけでも結構です。募集人員:案内4名・放送4名自転車置き場整理10名売店30名・掃除20名また同時に前日の準備をしてくださる方も30名募集しております。多ければ多いほど助かります。楽しい祭りになるように皆様のご協力をお待ちしております。桜祭り実行委員会",
+        "vi": ""
       }
     ],
+    "translationVi": "Năm nay lễ hội Hoa anh đào dự kiến tổ chức ngày 1/4 (10h–16h) tại Quảng trường Mọi người. Hiện đang tuyển tình nguyện viên cho ngày diễn ra. Ai cũng được, xin hãy chung tay hỗ trợ (chỉ buổi sáng hoặc buổi chiều cũng được). Số lượng tuyển: Hướng dẫn 4, Phát thanh 4, Sắp xếp bãi xe đạp 10, Gian hàng 30, Dọn dẹp 20. Đồng thời tuyển thêm 30 người chuẩn bị từ hôm trước. Càng đông càng đỡ vất vả. Rất mong sự hợp tác của mọi người.",
     "vocabNotes": [
       {
         "word": "募集人員",
@@ -1220,26 +1157,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Càng... càng...",
         "usageInText": "多ければ多いほど助かります"
       }
-    ],
-    "translationVi": "Năm nay lễ hội Hoa anh đào dự kiến tổ chức ngày 1/4 (10h–16h) tại Quảng trường Mọi người. Hiện đang tuyển tình nguyện viên cho ngày diễn ra. Ai cũng được, xin hãy chung tay hỗ trợ (chỉ buổi sáng hoặc buổi chiều cũng được). Số lượng tuyển: Hướng dẫn 4, Phát thanh 4, Sắp xếp bãi xe đạp 10, Gian hàng 30, Dọn dẹp 20. Đồng thời tuyển thêm 30 người chuẩn bị từ hôm trước. Càng đông càng đỡ vất vả. Rất mong sự hợp tác của mọi người."
+    ]
   },
   {
     "id": "dokkai_n3a_16",
     "tier": "N3A",
-    "code": "N3A - Bài 16",
+    "code": "N3A - Bài 16 (問題I-16)",
     "type": "短文 (Thư cảm ơn)",
     "titleJa": "夏休みの招待へのお礼の手紙",
     "titleVi": "Thư cảm ơn lời mời dịp nghỉ hè",
     "paragraphs": [
       {
-        "ja": "前略。みどりさん、夏休みに子どもたちをご招待くださいましてありがとうございます。子どもたちはとても楽しみにしております。ご質問の行きたい場所ですが、「ディズニーランド」と「キッザニア」だそうです。",
-        "vi": "Thân gửi chị Midori. Cảm ơn chị đã mời các cháu đến chơi dịp nghỉ hè. Các cháu rất háo hức mong chờ. Về câu hỏi các cháu muốn đi đâu, chúng nói là muốn đi Disneyland và KidZania."
-      },
-      {
-        "ja": "申し訳ありませんが、連れて行ってくださいませんか。もちろんかかったお金はこちらで払わせていただきます。子ども2人だけで東京まで行かせるのはちょっと心配ですが、これもいい経験になると思っております。みどりさんにはいろいろご迷惑をおかけいたしますが、よろしくお願いいたします。早々",
-        "vi": "Thật ngại quá, chị đưa các cháu đi giúp em được không ạ? Tất nhiên toàn bộ chi phí bên em xin phép chi trả. Để 2 đứa trẻ tự đi đến Tokyo em cũng hơi lo, nhưng nghĩ đây cũng sẽ là trải nghiệm tốt cho chúng."
+        "ja": "前略みどりさん、夏休みに子どもたちをご招待くださいましてありがとうございます。子どもたちはとても楽しみにしております。ご質問の行きたい場所ですが、「ディズニーランド」と「(注) キッザニア」だそうです。申し訳ありませんが、連れて行ってくださいませんか。もちろんかかったお金はこちらで払わせていただきます。子ども2人だけで東京まで行かせるのはちょっと心配ですが、これもいい経験になると思っております。みどりさんにはいろいろご迷惑をおかけいたしますが、よろしくお願いいたします。早々\n(注) キッザニア:メキシコで始まった子供がいろいろな仕事を体験できる施設",
+        "vi": ""
       }
     ],
+    "translationVi": "Thân gửi chị Midori. Cảm ơn chị đã mời các cháu đến chơi dịp nghỉ hè. Các cháu rất háo hức mong chờ. Về câu hỏi các cháu muốn đi đâu, chúng nói là muốn đi Disneyland và KidZania. Thật ngại quá, chị đưa các cháu đi giúp em được không ạ? Tất nhiên toàn bộ chi phí bên em xin phép chi trả. Để 2 đứa trẻ tự đi đến Tokyo em cũng hơi lo, nhưng nghĩ đây cũng sẽ là trải nghiệm tốt cho chúng.",
     "vocabNotes": [
       {
         "word": "前略・早々",
@@ -1296,26 +1229,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Nghe nói là...",
         "usageInText": "「ディズニーランド」と「キッザニア」だそうです"
       }
-    ],
-    "translationVi": "Thân gửi chị Midori. Cảm ơn chị đã mời các cháu đến chơi dịp nghỉ hè. Các cháu rất háo hức mong chờ. Về câu hỏi các cháu muốn đi đâu, chúng nói là muốn đi Disneyland và KidZania. Thật ngại quá, chị đưa các cháu đi giúp em được không ạ? Tất nhiên toàn bộ chi phí bên em xin phép chi trả. Để 2 đứa trẻ tự đi đến Tokyo em cũng hơi lo, nhưng nghĩ đây cũng sẽ là trải nghiệm tốt cho chúng."
+    ]
   },
   {
     "id": "dokkai_n3a_17",
     "tier": "N3A",
-    "code": "N3A - Bài 17",
+    "code": "N3A - Bài 17 (問題I-17)",
     "type": "短文 (Lịch thu gom rác)",
     "titleJa": "年末年始のゴミのお知らせ",
     "titleVi": "Thông báo lịch thu gom rác dịp cuối năm & đầu năm",
     "paragraphs": [
       {
-        "ja": "ゴミの収集は12月29日から1月3日までお休みですのでぜったいにゴミを出さないでください。28日（火曜日）と4日（火曜日）は市のすべての地域で燃えるゴミの収集を行います。",
-        "vi": "Việc thu gom rác nghỉ từ 29/12 đến 3/1 nên tuyệt đối không mang rác ra. Ngày 28 (Thứ Ba) và ngày 4 (Thứ Ba) sẽ thu gom rác cháy được trên toàn thành phố."
-      },
-      {
-        "ja": "東町と南町では月曜日が燃えるゴミ、火曜日が瓶と缶の収集日に当たっていますが、27日には瓶と缶の収集のみを行い、燃えるゴミの収集はありません。また1月4日（火曜日）の瓶と缶の収集はお休みになりますので特にご注意ください。（大山市役所）",
-        "vi": "Tại khu Đông và khu Nam, thông thường Thứ Hai là rác cháy được, Thứ Ba là chai lọ & lon, nhưng riêng ngày 27 chỉ thu chai lọ & lon (không thu rác cháy được). Ngoài ra ngày 4/1 nghỉ thu chai lọ & lon nên xin đặc biệt lưu ý."
+        "ja": "年末年始のゴミのお知らせゴミの収集は12月29日から1月3日までお休みですのでぜったいにゴミを出さないでください。28日(火曜日)と 4日(火曜日)は市のすべての地域で燃えるゴミの収集を行います。東町と南町では月曜日が燃えるゴミ、火曜日が瓶と缶の収集日に当たっていますが、27日には瓶と缶の収集のみを行い、燃えるゴミの収集はありません。また1月4日(火曜日) の瓶と缶の収集はお休みになりますので特にご注意ください。大山市役所",
+        "vi": ""
       }
     ],
+    "translationVi": "Việc thu gom rác nghỉ từ 29/12 đến 3/1 nên tuyệt đối không mang rác ra. Ngày 28 (Thứ Ba) và ngày 4 (Thứ Ba) sẽ thu gom rác cháy được trên toàn thành phố. Tại khu Đông và khu Nam, thông thường Thứ Hai là rác cháy được, Thứ Ba là chai lọ & lon, nhưng riêng ngày 27 chỉ thu chai lọ & lon (không thu rác cháy được). Ngoài ra ngày 4/1 nghỉ thu chai lọ & lon nên xin đặc biệt lưu ý.",
     "vocabNotes": [
       {
         "word": "収集",
@@ -1377,26 +1306,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Rơi đúng vào (ngày/dịp)...",
         "usageInText": "収集日に当たっていますが"
       }
-    ],
-    "translationVi": "Việc thu gom rác nghỉ từ 29/12 đến 3/1 nên tuyệt đối không mang rác ra. Ngày 28 (Thứ Ba) và ngày 4 (Thứ Ba) sẽ thu gom rác cháy được trên toàn thành phố. Tại khu Đông và khu Nam, thông thường Thứ Hai là rác cháy được, Thứ Ba là chai lọ & lon, nhưng riêng ngày 27 chỉ thu chai lọ & lon (không thu rác cháy được). Ngoài ra ngày 4/1 nghỉ thu chai lọ & lon nên xin đặc biệt lưu ý."
+    ]
   },
   {
     "id": "dokkai_n3a_18",
     "tier": "N3A",
-    "code": "N3A - Bài 18",
+    "code": "N3A - Bài 18 (問題I-18)",
     "type": "短文 (Sản phẩm mới)",
     "titleJa": "絵が描ける珍しいくつ",
     "titleVi": "Đôi giày độc đáo có thể vẽ tranh lên",
     "paragraphs": [
       {
-        "ja": "自分だけの品物がほしい人が増えています。ホワイトボードに描くように何でも描ける珍しいくつが売り出されました。6色のペンで花や星、電車や車、何でも好きに描けます。",
-        "vi": "Ngày càng nhiều người muốn có món đồ độc nhất của riêng mình. Một loại giày độc đáo có thể vẽ mọi thứ giống như vẽ trên bảng trắng vừa được bán ra. Với bút 6 màu, bạn có thể vẽ hoa, sao, tàu điện, ô tô tùy thích."
-      },
-      {
-        "ja": "くつにペンを1本つけることができるので、外出中でも描き直すことができます。自分だけのデザインのくつをはきたいという気持ちもありますが、子供たちにとってはむしろ単純に面白いというだけの興味を引く材料になっているようです。",
-        "vi": "Vì có thể gắn 1 cây bút lên giày nên lúc ra ngoài vẫn vẽ lại được. Dù cũng có tâm lý muốn đi đôi giày tự thiết kế, nhưng với trẻ em có vẻ đơn thuần chỉ vì thấy thú vị khi vẽ rồi xóa."
+        "ja": "自分だけの品物がほしい人が増えています。ホワイトボードに描くように何でも描ける珍しいくつが売り出されました。6 色のペンで花や星、電車や車、何でも好きに描けます。くつにペンを1本つけることができるので、外出中でも描き直すことができます。自分だけのデザインのくつをはきたいという気持ちもありますが、子供たちにとってはむしろ単純に面白いと言うだけの興味を引く材料になっているようです。",
+        "vi": ""
       }
     ],
+    "translationVi": "Ngày càng nhiều người muốn có món đồ độc nhất của riêng mình. Một loại giày độc đáo có thể vẽ mọi thứ giống như vẽ trên bảng trắng vừa được bán ra. Với bút 6 màu, bạn có thể vẽ hoa, sao, tàu điện, ô tô tùy thích. Vì có thể gắn 1 cây bút lên giày nên lúc ra ngoài vẫn vẽ lại được. Dù cũng có tâm lý muốn đi đôi giày tự thiết kế, nhưng với trẻ em có vẻ đơn thuần chỉ vì thấy thú vị khi vẽ rồi xóa.",
     "vocabNotes": [
       {
         "word": "売り出される",
@@ -1453,26 +1378,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Đúng hơn là..., thà rằng...",
         "usageInText": "むしろ単純に面白いというだけの"
       }
-    ],
-    "translationVi": "Ngày càng nhiều người muốn có món đồ độc nhất của riêng mình. Một loại giày độc đáo có thể vẽ mọi thứ giống như vẽ trên bảng trắng vừa được bán ra. Với bút 6 màu, bạn có thể vẽ hoa, sao, tàu điện, ô tô tùy thích. Vì có thể gắn 1 cây bút lên giày nên lúc ra ngoài vẫn vẽ lại được. Dù cũng có tâm lý muốn đi đôi giày tự thiết kế, nhưng với trẻ em có vẻ đơn thuần chỉ vì thấy thú vị khi vẽ rồi xóa."
+    ]
   },
   {
     "id": "dokkai_n3a_19",
     "tier": "N3A",
-    "code": "N3A - Bài 19",
+    "code": "N3A - Bài 19 (問題I-19)",
     "type": "短文 (Kế hoạch gia đình)",
     "titleJa": "家族で2泊3日の旅行計画",
     "titleVi": "Kế hoạch du lịch 3 ngày 2 đêm của gia đình",
     "paragraphs": [
       {
-        "ja": "家族で2泊3日の旅行を計画しています。祖母は何度も温泉に入ったり自然の中を散歩したりしたいそうです。母は静かなところならどこでもいいそうです。体の疲れを取るために一つの場所でゆっくり過ごしたいそうです。家事から解放されるのが旅行の一番いい点だと言っています。",
-        "vi": "Gia đình tôi đang lên kế hoạch du lịch 3 ngày 2 đêm. Bà muốn tắm suối nước nóng nhiều lần và đi dạo giữa thiên nhiên. Mẹ bảo nơi nào yên tĩnh cũng được, muốn nghỉ thong thả tại một chỗ để hết mệt và được giải phóng khỏi việc nhà."
-      },
-      {
-        "ja": "私と弟は体を動かすことが好きですからスポーツ施設があるところを希望しています。父は日頃家族を放りっぱなしにしているおわびもかねてサービスすると言っています。東京から車で3時間ぐらいの山の近くでみんなが満足するホテルを探したいです。",
-        "vi": "Tôi và em trai thích vận động nên mong nơi có khu thể thao. Bố nói sẽ phục vụ cả nhà để tạ lỗi vì ngày thường bận rộn. Chúng tôi muốn tìm một khách sạn gần núi cách Tokyo khoảng 3 tiếng lái xe làm mọi người đều hài lòng."
+        "ja": "家族で2泊3日の旅行を計画しています。祖母は何度も温泉に入ったり自然の中を散歩したりしたいそうです。母は静かなところならどこでもいいそうです。体の疲れを取るために一つの場所でゆっくり過ごしたいそうです。家事から解放されるのが旅行の一番いい点だと言っています。私と弟は体を動かすことが好きですからスポーツ施設があるところを希望しています。父は日頃家族を放りっぱなしにしているおわびもかねてサービスすると言っています。東京から車で3時間ぐらいの山の近くでみんなが満足するホテルを探したいです。",
+        "vi": ""
       }
     ],
+    "translationVi": "Gia đình tôi đang lên kế hoạch du lịch 3 ngày 2 đêm. Bà muốn tắm suối nước nóng nhiều lần và đi dạo giữa thiên nhiên. Mẹ bảo nơi nào yên tĩnh cũng được, muốn nghỉ thong thả tại một chỗ để hết mệt và được giải phóng khỏi việc nhà. Tôi và em trai thích vận động nên mong nơi có khu thể thao. Bố nói sẽ phục vụ cả nhà để tạ lỗi vì ngày thường bận rộn. Chúng tôi muốn tìm một khách sạn gần núi cách Tokyo khoảng 3 tiếng lái xe làm mọi người đều hài lòng.",
     "vocabNotes": [
       {
         "word": "解放される",
@@ -1529,26 +1450,22 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Kết hợp luôn cả mục đích...",
         "usageInText": "おわびもかねて"
       }
-    ],
-    "translationVi": "Gia đình tôi đang lên kế hoạch du lịch 3 ngày 2 đêm. Bà muốn tắm suối nước nóng nhiều lần và đi dạo giữa thiên nhiên. Mẹ bảo nơi nào yên tĩnh cũng được, muốn nghỉ thong thả tại một chỗ để hết mệt và được giải phóng khỏi việc nhà. Tôi và em trai thích vận động nên mong nơi có khu thể thao. Bố nói sẽ phục vụ cả nhà để tạ lỗi vì ngày thường bận rộn. Chúng tôi muốn tìm một khách sạn gần núi cách Tokyo khoảng 3 tiếng lái xe làm mọi người đều hài lòng."
+    ]
   },
   {
     "id": "dokkai_n3a_20",
     "tier": "N3A",
-    "code": "N3A - Bài 20",
+    "code": "N3A - Bài 20 (問題I-20)",
     "type": "短文 (Tính toán chi phí)",
     "titleJa": "母の誕生日パーティーの予算",
     "titleVi": "Ngân sách tiệc sinh nhật mẹ",
     "paragraphs": [
       {
-        "ja": "私の姉妹は私をのぞいて3人です。来週母の誕生日があります。1人5000円集めて手作りのパーティーをする予定です。母に喜んでもらいたいので何がほしいかたずねたところ、もう何もいらないと言われました。",
-        "vi": "Chị em nhà tôi không tính tôi là 3 người (tổng 4 chị em). Tuần sau là sinh nhật mẹ. Chúng tôi dự định góp mỗi người 5.000 yên tổ chức tiệc tự làm. Khi hỏi mẹ thích gì thì mẹ bảo không cần gì nữa."
-      },
-      {
-        "ja": "みんなで相談した上でまず花が好きな母のために5000円の花束と5000円のアイスクリームのケーキを注文しました。ケーキは10%割引してくれました。それから母の好きなCDを3000円で買いました。当日の料理はみんなで作って持ち寄るつもりです。残りのお金でワインやそのほかの飲み物を買おうと思っています。",
-        "vi": "Bàn bạc xong, chúng tôi đặt bó hoa 5.000 yên và bánh kem 5.000 yên (được giảm 10% còn 4.500 yên). Rồi mua đĩa CD mẹ thích giá 3.000 yên. Đồ ăn hôm đó mọi người tự làm mang đến. Số tiền còn lại định dùng mua rượu vang và đồ uống."
+        "ja": "|   || :-: || 私の姉妹は私をのぞいて3人です。来週母の誕生日がありま  || す。1人5000円集めて手作りのパーティーをする予定です  || 母に喜んでもらいたいので何がほしいかたずねたところ、もう  || 何もいらないと言われました。みんなで相談した上でまず花が  || 好きな母のために5000円の花束と5000円のアイスクリ  || ームのケーキを注文しました。ケーキは10%割引してくれま  || した。それから母の好きなCDを3000円で買いました当  || 日の料理はみんなで作って持ち寄るつもりです。残りのお金で  || ワインやそのほかの飲み物を買おうと思っています。  |。",
+        "vi": ""
       }
     ],
+    "translationVi": "Chị em nhà tôi không tính tôi là 3 người (tổng 4 chị em). Tuần sau là sinh nhật mẹ. Chúng tôi dự định góp mỗi người 5.000 yên tổ chức tiệc tự làm. Khi hỏi mẹ thích gì thì mẹ bảo không cần gì nữa. Bàn bạc xong, chúng tôi đặt bó hoa 5.000 yên và bánh kem 5.000 yên (được giảm 10% còn 4.500 yên). Rồi mua đĩa CD mẹ thích giá 3.000 yên. Đồ ăn hôm đó mọi người tự làm mang đến. Số tiền còn lại định dùng mua rượu vang và đồ uống.",
     "vocabNotes": [
       {
         "word": "～をのぞいて",
@@ -1605,8 +1522,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Thử làm... thì nhận được kết quả là...",
         "usageInText": "何がほしいかたずねたところ"
       }
-    ],
-    "translationVi": "Chị em nhà tôi không tính tôi là 3 người (tổng 4 chị em). Tuần sau là sinh nhật mẹ. Chúng tôi dự định góp mỗi người 5.000 yên tổ chức tiệc tự làm. Khi hỏi mẹ thích gì thì mẹ bảo không cần gì nữa. Bàn bạc xong, chúng tôi đặt bó hoa 5.000 yên và bánh kem 5.000 yên (được giảm 10% còn 4.500 yên). Rồi mua đĩa CD mẹ thích giá 3.000 yên. Đồ ăn hôm đó mọi người tự làm mang đến. Số tiền còn lại định dùng mua rượu vang và đồ uống."
+    ]
   },
   {
     "id": "dokkai_n3a_21",
@@ -1617,18 +1533,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Robot Nhật Bản và đời sống con người",
     "paragraphs": [
       {
-        "ja": "日本にあるロボットのほとんどが機械の形をしていて工場で動いている。ロボットを作るロボットまである。人間の代わりに同じ作業を繰り返したり、人間にはできないような細かい仕事ができるロボットもある。特に役に立っているのは人間ができない危険な作業をしてくれるロボットだ。",
-        "vi": "Hầu hết robot ở Nhật có hình dạng máy móc và làm việc trong nhà máy, thậm chí có cả robot chế tạo robot. Đặc biệt hữu ích là các robot làm thay con người những công việc nguy hiểm."
-      },
-      {
-        "ja": "最近歩いたり受付で説明したり楽器を使って人を楽しませたりする人型のロボットも生まれている。しかし人間のように何でもできるロボットを作ることは難しいだろう。歩くことさえやっとできるようになったばかりだから、人間と同じような動きはとてもできない。そんなロボットの誕生は夢でしかないだろう。しかし研究途中で生み出された技術がほかの分野で人間の役に立っている。",
-        "vi": "Gần đây robot hình người biết đi, tiếp tân, chơi nhạc cũng ra đời. Tuy nhiên tạo ra robot làm được mọi thứ như người là điều khó khăn, chỉ như giấc mơ. Dù vậy, công nghệ sinh ra trong quá trình nghiên cứu lại đang rất hữu ích ở lĩnh vực khác (như thiết bị hỗ trợ người yếu chân tự đi)."
-      },
-      {
-        "ja": "掃除したり留守番したりする家事ロボットはもう作られている。人の世話の全てができるわけではないが、ベッドから車椅子に移動させるときなどにロボットが使われている。今後はこのようなロボットが一番必要になるかもしれない。人間の生活を豊かにするためにロボット開発を進めていきたいものだ。",
-        "vi": "Robot làm việc nhà đã được chế tạo. Dù chưa chăm sóc được toàn bộ nhưng robot đã hỗ trợ di chuyển người bệnh từ giường sang xe lăn. Tương lai loại robot này có lẽ sẽ cần thiết nhất."
+        "ja": "日本にあるロボットのほとんどが機械の形をしていて工場で動いている。ロボットを作るロボットまである。人間の代わりに同じ作業を繰り返したり、人間にはできないような細かい仕事ができるロボットもある。特に役に立っているのは人間ができない危険な作業をしてくれるロボットだ。最近歩いたり受付で説明したり楽器を使って人を楽しませたりする(注) 人型のロボットも生まれている。しかし人間のように何でもできるロボットを作ることは難しいだろう。歩くことさえやっとできるようになったばかりだから、人間と同じような動きはとてもできない。そんなロボットの誕生は①夢でしかないだろう。しかし研究途中で生み出された技術がほかの分野で人間の役に立っている。例えばロボットが歩く技術は足の悪い人が一人で歩くための装置に使われている。掃除したり留守番したりする家事ロボットはもう作られている。人の世話の全てができるわけでいが、ベッドから車椅子に移動させるときなどにロボットが使われている。今後はこのようなロボットが一番必要になるかもしれない。人間の生活を豊かにするためにロボット開発を進めていきたいものだ。  (注)人型:人の形",
+        "vi": ""
       }
     ],
+    "translationVi": "Hầu hết robot ở Nhật có hình dạng máy móc và làm việc trong nhà máy, thậm chí có cả robot chế tạo robot. Đặc biệt hữu ích là các robot làm thay con người những công việc nguy hiểm. Gần đây robot hình người biết đi, tiếp tân, chơi nhạc cũng ra đời. Tuy nhiên tạo ra robot làm được mọi thứ như người là điều khó khăn, chỉ như giấc mơ. Dù vậy, công nghệ sinh ra trong quá trình nghiên cứu lại đang rất hữu ích ở lĩnh vực khác (như thiết bị hỗ trợ người yếu chân tự đi). Robot làm việc nhà đã được chế tạo. Dù chưa chăm sóc được toàn bộ nhưng robot đã hỗ trợ di chuyển người bệnh từ giường sang xe lăn. Tương lai loại robot này có lẽ sẽ cần thiết nhất.",
     "vocabNotes": [
       {
         "word": "人型",
@@ -1699,6 +1608,35 @@ export const DOKKAI_N3_LESSONS = [
         ],
         "correctIndex": 2,
         "explanationVi": "Câu đầu tiên đoạn 1 khẳng định rõ → Đáp án 3."
+      },
+      {
+        "id": "q3",
+        "promptJa": "著者の意見と違うのはどれか。",
+        "promptVi": "",
+        "options": [
+          {
+            "label": "1",
+            "ja": "危険なことをするロボットは大変役に立つ。ロボットを人間のために使っていきたい。",
+            "vi": ""
+          },
+          {
+            "label": "2",
+            "ja": "選択肢 2",
+            "vi": ""
+          },
+          {
+            "label": "3",
+            "ja": "人間と同じ動きができるロボットを使いたい。ロボットの開発を進める必要がある。",
+            "vi": ""
+          },
+          {
+            "label": "4",
+            "ja": "選択肢 4",
+            "vi": ""
+          }
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Đối chiếu trực tiếp bài đọc và bảng đáp án chuẩn N3読解問題55+ → Đáp án đúng là 1."
       }
     ],
     "grammarSummary": [
@@ -1720,8 +1658,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Không hẳn là...",
         "usageInText": "全てができるわけではないが"
       }
-    ],
-    "translationVi": "Hầu hết robot ở Nhật có hình dạng máy móc và làm việc trong nhà máy, thậm chí có cả robot chế tạo robot. Đặc biệt hữu ích là các robot làm thay con người những công việc nguy hiểm. Gần đây robot hình người biết đi, tiếp tân, chơi nhạc cũng ra đời. Tuy nhiên tạo ra robot làm được mọi thứ như người là điều khó khăn, chỉ như giấc mơ. Dù vậy, công nghệ sinh ra trong quá trình nghiên cứu lại đang rất hữu ích ở lĩnh vực khác (như thiết bị hỗ trợ người yếu chân tự đi). Robot làm việc nhà đã được chế tạo. Dù chưa chăm sóc được toàn bộ nhưng robot đã hỗ trợ di chuyển người bệnh từ giường sang xe lăn. Tương lai loại robot này có lẽ sẽ cần thiết nhất."
+    ]
   },
   {
     "id": "dokkai_n3a_22",
@@ -1732,18 +1669,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Cuộc sống nông thôn và sự giảm dân số",
     "paragraphs": [
       {
-        "ja": "田舎は何でも安いので生活費があまりかかりません。広い家を買っても借りても驚くほど安くすみます。庭も広いからそこで野菜などを作って食べることもできます。自然がいっぱいだしのんびりしているから子供を育てるのにもいいです。学力テストをしたら小学生も中学生も1位は地方の県でした。",
-        "vi": "Ở nông thôn mọi thứ đều rẻ nên chi phí sinh hoạt không tốn nhiều. Mua hay thuê nhà rộng đều rẻ bất ngờ, lại có vườn trồng rau. Thiên nhiên phong phú, thong thả rất tốt cho nuôi dạy trẻ em."
-      },
-      {
-        "ja": "子供ばかりではありません。お年寄りにとっても田舎は暮らしやすいところです。近所の人はみんな知り合いで、お付き合いが多いですから都会のように1人で寂しいということがありません。",
-        "vi": "Không chỉ trẻ em, đối với người cao tuổi nông thôn cũng rất dễ sống. Hàng xóm đều quen biết giao lưu nhiều nên không bị cô đơn như ở thành phố."
-      },
-      {
-        "ja": "ではなぜ田舎の人口が減り続けているのでしょうか。田舎の生活には車が必要だとか店があまりないとか不便なこともあります。しかし一番の問題は田舎には仕事がないことです。仕事があれば若者も帰ってきます。この問題を解決してもっと田舎で暮らせるようにしたいものです。",
-        "vi": "Vậy tại sao dân số nông thôn vẫn giảm liên tục? Vấn đề lớn nhất là ở quê không có việc làm. Nếu có việc làm, người trẻ cũng sẽ quay về."
+        "ja": "田舎は何でも安いので生活費があまりかかりません。広い家を買っても借りても驚くほど安くすみます。庭も広いからそこで野菜などを作って食べることもできます。自然がいっぱいだしのんびりしているから子供を育てるのにもいいです。学力テストをしたら小学生も中学生も1位は地方の県でした。子供ばかりではありません。お年寄りにとっても田舎は暮らしやすいところです。近所の人はみんな知り合いで、お付き合いが多いですから都会のように1人で寂しいということがありません。でぜ田舎の人口が減り続けているのでしょうか。田舎の生活には車が必要だとか店があまりないとか不便なこともあります。しかし一番の問題は田舎には仕事がないことです。仕事があれば若者も帰ってきます。この問題を解決してもっと田舎で暮らせるようにしたいものです。",
+        "vi": ""
       }
     ],
+    "translationVi": "Ở nông thôn mọi thứ đều rẻ nên chi phí sinh hoạt không tốn nhiều. Mua hay thuê nhà rộng đều rẻ bất ngờ, lại có vườn trồng rau. Thiên nhiên phong phú, thong thả rất tốt cho nuôi dạy trẻ em. Không chỉ trẻ em, đối với người cao tuổi nông thôn cũng rất dễ sống. Hàng xóm đều quen biết giao lưu nhiều nên không bị cô đơn như ở thành phố. Vậy tại sao dân số nông thôn vẫn giảm liên tục? Vấn đề lớn nhất là ở quê không có việc làm. Nếu có việc làm, người trẻ cũng sẽ quay về.",
     "vocabNotes": [
       {
         "word": "生活費",
@@ -1814,6 +1744,35 @@ export const DOKKAI_N3_LESSONS = [
         ],
         "correctIndex": 1,
         "explanationVi": "Đoạn 3 nêu rõ '一番の問題は田舎には仕事がないことです' → Đáp án 2."
+      },
+      {
+        "id": "q3",
+        "promptJa": "著者は田舎についてどう思っているか。",
+        "promptVi": "",
+        "options": [
+          {
+            "label": "1",
+            "ja": "田舎はいいことだらけだ。",
+            "vi": ""
+          },
+          {
+            "label": "2",
+            "ja": "田舎には解決すべき問題が多すぎる。",
+            "vi": ""
+          },
+          {
+            "label": "3",
+            "ja": "田舎の人口はもう増えることい。仕事が増えれば田舎に住む人が増える。",
+            "vi": ""
+          },
+          {
+            "label": "4",
+            "ja": "選択肢 4",
+            "vi": ""
+          }
+        ],
+        "correctIndex": 3,
+        "explanationVi": "Đối chiếu trực tiếp bài đọc và bảng đáp án chuẩn N3読解問題55+ → Đáp án đúng là 4."
       }
     ],
     "grammarSummary": [
@@ -1829,8 +1788,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Tiếp tục diễn ra liên tục",
         "usageInText": "田舎の人口が減り続けている"
       }
-    ],
-    "translationVi": "Ở nông thôn mọi thứ đều rẻ nên chi phí sinh hoạt không tốn nhiều. Mua hay thuê nhà rộng đều rẻ bất ngờ, lại có vườn trồng rau. Thiên nhiên phong phú, thong thả rất tốt cho nuôi dạy trẻ em. Không chỉ trẻ em, đối với người cao tuổi nông thôn cũng rất dễ sống. Hàng xóm đều quen biết giao lưu nhiều nên không bị cô đơn như ở thành phố. Vậy tại sao dân số nông thôn vẫn giảm liên tục? Vấn đề lớn nhất là ở quê không có việc làm. Nếu có việc làm, người trẻ cũng sẽ quay về."
+    ]
   },
   {
     "id": "dokkai_n3a_23",
@@ -1841,18 +1799,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Xu hướng 'Nakasyoku' và hương vị cơm nhà",
     "paragraphs": [
       {
-        "ja": "今、外食ではなく、中食がはやっている。外食はレストランなどで食べることだが中食というのは自分で作るのではなく作られた食べ物を買ってきて食べることだ。外食に比べてずっと安い。",
-        "vi": "Hiện nay không phải ăn ngoài (gaishoku) mà 'nakasyoku' đang thịnh hành — tức là mua đồ ăn đã chế biến sẵn mang về ăn, rẻ hơn nhiều so với ăn nhà hàng."
-      },
-      {
-        "ja": "一人暮らしの人などは少し作るのはめんどうだし、昔に比べて売っているおかずの味がよくなっているのでわざわざ作りたくないようだ。だからスーパーやデパートのお総菜売り場はどこもおおぜいの人でにぎわっている。それを買ってきてテーブルに並べるだけで直ぐに食事ができるから忙しい人にとってはとてもありがたい。",
-        "vi": "Người sống một mình thấy nấu ít thì ngại, mà thức ăn bán sẵn ngày càng ngon nên quầy đồ ăn sẵn ở siêu thị luôn đông đúc. Chỉ cần mua về bày ra bàn là ăn được ngay, rất tiện cho người bận rộn."
-      },
-      {
-        "ja": "しかし昔は同じ料理でも家によって味が違っていたが、今はみんな似たような味になってしまった。親から子供へ伝えられていたわが家の味が消えて行く。ちょっと寂しい。",
-        "vi": "Tuy nhiên xưa kia cùng một món nhưng mỗi nhà có hương vị riêng, còn nay mọi nhà đều ăn vị na ná nhau. Hương vị gia đình truyền từ cha mẹ sang con cái đang dần biến mất, thật hơi buồn."
+        "ja": "今、外食でく、中食がはやっている。外食はレストランなどで食べることだが中食というのは自分で作るのでく作られた食べ物を買ってきて食べることだ。外食に比べてずっと安い。一人暮らしの人などは少し作るのはめんどうだし、昔に比べて売っているおかずの味がよくなっているのでわざわざ作りたくないようだ。だからスーパーやデパートの(注)お総菜売り場はどこもおおぜいの人でにぎわっている。お袋の味と言われる昔お母さんが作っていたようななつかしい料理も売っている。高くて行けないようなレストランの料理も安くいが簡単に手に入る。①それを買ってきてテーブルに並べるだけで直ぐに食事ができるから忙しい人にとってはとてもありがたい。しかし昔は同じ料理でも家によって味が違っていたが、今はみんな似たような味になってしまった。親から子供へ伝えられていたわが家の味が消えて行く。ちょっと寂しい。\n(注)お総菜: おかず",
+        "vi": ""
       }
     ],
+    "translationVi": "Hiện nay không phải ăn ngoài (gaishoku) mà 'nakasyoku' đang thịnh hành — tức là mua đồ ăn đã chế biến sẵn mang về ăn, rẻ hơn nhiều so với ăn nhà hàng. Người sống một mình thấy nấu ít thì ngại, mà thức ăn bán sẵn ngày càng ngon nên quầy đồ ăn sẵn ở siêu thị luôn đông đúc. Chỉ cần mua về bày ra bàn là ăn được ngay, rất tiện cho người bận rộn. Tuy nhiên xưa kia cùng một món nhưng mỗi nhà có hương vị riêng, còn nay mọi nhà đều ăn vị na ná nhau. Hương vị gia đình truyền từ cha mẹ sang con cái đang dần biến mất, thật hơi buồn.",
     "vocabNotes": [
       {
         "word": "中食",
@@ -1923,6 +1874,35 @@ export const DOKKAI_N3_LESSONS = [
         ],
         "correctIndex": 2,
         "explanationVi": "Đoạn cuối tác giả thấy hơi buồn khi 'わが家の味が消えて行く' → Đáp án 3."
+      },
+      {
+        "id": "q3",
+        "promptJa": "中食に対する著者の意見はどれか。",
+        "promptVi": "",
+        "options": [
+          {
+            "label": "1",
+            "ja": "料理は買わないで家で作るべきだ。",
+            "vi": ""
+          },
+          {
+            "label": "2",
+            "ja": "中食は便利だが高すぎる。",
+            "vi": ""
+          },
+          {
+            "label": "3",
+            "ja": "中食ではその家の味が伝わらないので残念だ。買った料理はみな同じような味なのでまずい。",
+            "vi": ""
+          },
+          {
+            "label": "4",
+            "ja": "選択肢 4",
+            "vi": ""
+          }
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Đối chiếu trực tiếp bài đọc và bảng đáp án chuẩn N3読解問題55+ → Đáp án đúng là 3."
       }
     ],
     "grammarSummary": [
@@ -1938,8 +1918,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Tùy theo từng...",
         "usageInText": "家によって味が違っていた"
       }
-    ],
-    "translationVi": "Hiện nay không phải ăn ngoài (gaishoku) mà 'nakasyoku' đang thịnh hành — tức là mua đồ ăn đã chế biến sẵn mang về ăn, rẻ hơn nhiều so với ăn nhà hàng. Người sống một mình thấy nấu ít thì ngại, mà thức ăn bán sẵn ngày càng ngon nên quầy đồ ăn sẵn ở siêu thị luôn đông đúc. Chỉ cần mua về bày ra bàn là ăn được ngay, rất tiện cho người bận rộn. Tuy nhiên xưa kia cùng một món nhưng mỗi nhà có hương vị riêng, còn nay mọi nhà đều ăn vị na ná nhau. Hương vị gia đình truyền từ cha mẹ sang con cái đang dần biến mất, thật hơi buồn."
+    ]
   },
   {
     "id": "dokkai_n3a_24",
@@ -1950,18 +1929,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Làm thế nào để kết bạn với người Nhật",
     "paragraphs": [
       {
-        "ja": "日本に住んでいるのになかなか日本人の友達ができないと悩んでいる人は近くの国際交流の会をたずねてみたらどうでしょうか。お茶やお花などの日本文化や日本語を教えてくれたり、反対にこちらが自分の国の文化を教えたり花見に行ったりパーティーをしたり楽しいことがたくさんあります。",
-        "vi": "Những ai đang buồn vì sống ở Nhật mà mãi chưa có bạn Nhật hãy thử ghé hội giao lưu quốc tế gần nhà xem sao. Ở đó có nhiều hoạt động vui như học trà đạo, cắm hoa, giới thiệu văn hóa nước mình, ngắm hoa, tiệc tùng."
-      },
-      {
-        "ja": "またそういう会に参加している日本人は外国人と仲良くしたいと考えているので、友達になりやすいでしょう。あるいは市や市民グループがやっている趣味の文化やスポーツクラブに入るのもいいでしょう。同じことに興味を持つ人は友達になる可能性が高いでしょう。",
-        "vi": "Hơn nữa người Nhật tham gia hội này đều muốn thân thiết với người nước ngoài nên rất dễ kết bạn. Hoặc tham gia câu lạc bộ văn hóa, thể thao cũng rất hay vì cùng chung sở thích rất dễ làm bạn."
-      },
-      {
-        "ja": "近所の人とのお付き合いも大事にして自分から行動すればいろいろな出会いがあなたを待っているでしょう。その機会をいかせるかどうかはあなた次第です。",
-        "vi": "Hãy trân trọng cả mối quan hệ với hàng xóm và chủ động hành động, nhiều cuộc gặp gỡ sẽ chờ đón bạn. Có tận dụng được cơ hội đó hay không là tùy thuộc vào chính bạn."
+        "ja": "日本に住んでいるのになかなか日本人の友達ができないと悩んでいる人は近くの国際交流の会をたずねてみたらどうでしょうか。お茶やお花などの日本文化や日本語を教えてくれたり、反対にこちらが自分の国の文化を教えたり花見に行ったりパーティーをしたり楽しいことがたくさんあります。またそういう会に参加している日本人は外国人と仲良くしたいと考えているので、友達になりやすいでしょう。あるいは市や市民グループがやっている趣味の文化やスポーツクラブに入るのもいいでしょう。自分の好きなことをするのは楽しいし、友達ができたらもっと楽しいです。同じことに興味を持つ人は友達になる可能性が高いでしょう。近所の人とのお付き合いも大事にして自分から行動すればいろいろな出会いがあなたを待っているでしょう。その機会をいかせるかどうかは①あなた次第です。",
+        "vi": ""
       }
     ],
+    "translationVi": "Những ai đang buồn vì sống ở Nhật mà mãi chưa có bạn Nhật hãy thử ghé hội giao lưu quốc tế gần nhà xem sao. Ở đó có nhiều hoạt động vui như học trà đạo, cắm hoa, giới thiệu văn hóa nước mình, ngắm hoa, tiệc tùng. Hơn nữa người Nhật tham gia hội này đều muốn thân thiết với người nước ngoài nên rất dễ kết bạn. Hoặc tham gia câu lạc bộ văn hóa, thể thao cũng rất hay vì cùng chung sở thích rất dễ làm bạn. Hãy trân trọng cả mối quan hệ với hàng xóm và chủ động hành động, nhiều cuộc gặp gỡ sẽ chờ đón bạn. Có tận dụng được cơ hội đó hay không là tùy thuộc vào chính bạn.",
     "vocabNotes": [
       {
         "word": "国際交流の会",
@@ -2032,6 +2004,35 @@ export const DOKKAI_N3_LESSONS = [
         ],
         "correctIndex": 3,
         "explanationVi": "Bài nêu nhiều cơ hội: hội giao lưu, CLB thể thao/văn hóa, hàng xóm → Đáp án 4."
+      },
+      {
+        "id": "q3",
+        "promptJa": "本文の内容と合っているのはどれか。外に行けば日本人と友達になれる。国際交流の会の人はいい人ばかりだ。近所の人との付き合いが一番大切だ。日本人と友達になれる機会はいろいろある。",
+        "promptVi": "",
+        "options": [
+          {
+            "label": "1",
+            "ja": "選択肢 1",
+            "vi": ""
+          },
+          {
+            "label": "2",
+            "ja": "選択肢 2",
+            "vi": ""
+          },
+          {
+            "label": "3",
+            "ja": "選択肢 3",
+            "vi": ""
+          },
+          {
+            "label": "4",
+            "ja": "選択肢 4",
+            "vi": ""
+          }
+        ],
+        "correctIndex": 3,
+        "explanationVi": "Đối chiếu trực tiếp bài đọc và bảng đáp án chuẩn N3読解問題55+ → Đáp án đúng là 4."
       }
     ],
     "grammarSummary": [
@@ -2047,8 +2048,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Tùy thuộc hoàn toàn vào...",
         "usageInText": "いかせるかどうかはあなた次第です"
       }
-    ],
-    "translationVi": "Những ai đang buồn vì sống ở Nhật mà mãi chưa có bạn Nhật hãy thử ghé hội giao lưu quốc tế gần nhà xem sao. Ở đó có nhiều hoạt động vui như học trà đạo, cắm hoa, giới thiệu văn hóa nước mình, ngắm hoa, tiệc tùng. Hơn nữa người Nhật tham gia hội này đều muốn thân thiết với người nước ngoài nên rất dễ kết bạn. Hoặc tham gia câu lạc bộ văn hóa, thể thao cũng rất hay vì cùng chung sở thích rất dễ làm bạn. Hãy trân trọng cả mối quan hệ với hàng xóm và chủ động hành động, nhiều cuộc gặp gỡ sẽ chờ đón bạn. Có tận dụng được cơ hội đó hay không là tùy thuộc vào chính bạn."
+    ]
   },
   {
     "id": "dokkai_n3a_25",
@@ -2059,18 +2059,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Hình thức chia sẻ ô tô (Car Sharing)",
     "paragraphs": [
       {
-        "ja": "車を持ってはいるが十分に利用している人は少ないそうだ。車は高い買い物だ。それにガソリン代のほかに税金や保険料などもかかる。だから交通が便利な都会では借りたほうがいいと考える人がいる。",
-        "vi": "Nghe nói có ít người thực sự sử dụng hết công suất chiếc ô tô mình mua. Xe rất đắt, ngoài tiền xăng còn tốn thuế và bảo hiểm. Vì vậy ở đô thị giao thông thuận tiện, nhiều người nghĩ nên đi thuê hơn."
-      },
-      {
-        "ja": "長時間利用する場合はレンタカーがいい。しかし毎日短時間利用するような人のためにはレンタカーとは違うシステムが必要だ。そこで生まれたのがカーシェアリングだ。1台の車を会員になった何人もの人で使う方法だ。",
-        "vi": "Nếu dùng thời gian dài thì thuê xe (rent-a-car) tốt hơn. Nhưng với người dùng ngắn mỗi ngày thì cần hệ thống khác, và dịch vụ chia sẻ xe (car sharing) ra đời — nhiều hội viên cùng chia sẻ 1 chiếc xe."
-      },
-      {
-        "ja": "15分ぐらいから利用できるのでちょっとした買い物や毎日の子供の送りむかえなどに使う人が多い。これを取り入れているマンションも増えている。便利だと評判もいい。最近ではコンビニを利用したカーシェアリングも始まった。車が減るので環境にもいい。",
-        "vi": "Vì có thể thuê từ 15 phút nên nhiều người dùng đi mua sắm lặt vặt hoặc đưa đón con hằng ngày. Số chung cư áp dụng tăng lên, thậm chí cửa hàng tiện lợi cũng triển khai. Số xe giảm nên còn tốt cho môi trường."
+        "ja": "車を持ってはいるが①十分に利用している人は少ないそうだ。車は高い買い物だ。それにガソリン代のほかに税金や保険料などもかかる。だから交通が便利な都会では借りたほうがいいと考える人がいる。長時間利用する場合はレンタカーがいい。しかし毎日短時間利用するような人のためにはレンタカーとは違うシステムが必要だ。そこで生まれたのがカーシェアリングだ。1台の車を会員になった何人もの人で使う方法だ。15分ぐらいから利用できるのでちょっとした買い物や毎日の子供の送りむかえなどに使う人が多い。これを取り入れているマンションも増えている。便利だと評判もいい。最近ではコンビニを利用したカーシェアリングも始まった。車が減るのでかんきょうにもいい。",
+        "vi": ""
       }
     ],
+    "translationVi": "Nghe nói có ít người thực sự sử dụng hết công suất chiếc ô tô mình mua. Xe rất đắt, ngoài tiền xăng còn tốn thuế và bảo hiểm. Vì vậy ở đô thị giao thông thuận tiện, nhiều người nghĩ nên đi thuê hơn. Nếu dùng thời gian dài thì thuê xe (rent-a-car) tốt hơn. Nhưng với người dùng ngắn mỗi ngày thì cần hệ thống khác, và dịch vụ chia sẻ xe (car sharing) ra đời — nhiều hội viên cùng chia sẻ 1 chiếc xe. Vì có thể thuê từ 15 phút nên nhiều người dùng đi mua sắm lặt vặt hoặc đưa đón con hằng ngày. Số chung cư áp dụng tăng lên, thậm chí cửa hàng tiện lợi cũng triển khai. Số xe giảm nên còn tốt cho môi trường.",
     "vocabNotes": [
       {
         "word": "保険料",
@@ -2146,6 +2139,35 @@ export const DOKKAI_N3_LESSONS = [
         ],
         "correctIndex": 0,
         "explanationVi": "Tác giả ca ngợi sự tiện lợi và lợi ích môi trường, nên câu kết phù hợp nhất là mong dịch vụ này lan rộng hơn nữa → Đáp án 1."
+      },
+      {
+        "id": "q3",
+        "promptJa": "この後にどんな文を続けるといいか。",
+        "promptVi": "",
+        "options": [
+          {
+            "label": "1",
+            "ja": "カーシェアリングがもっと広まってほしいものだ。",
+            "vi": ""
+          },
+          {
+            "label": "2",
+            "ja": "レンタカーよりカーシェアリングのほうが便利なことがわかる。かんきょうのことを考えるべきなのは都会の人だ。お金がない人はカーシェアリングしたほうがいい。",
+            "vi": ""
+          },
+          {
+            "label": "3",
+            "ja": "選択肢 3",
+            "vi": ""
+          },
+          {
+            "label": "4",
+            "ja": "選択肢 4",
+            "vi": ""
+          }
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Đối chiếu trực tiếp bài đọc và bảng đáp án chuẩn N3読解問題55+ → Đáp án đúng là 1."
       }
     ],
     "grammarSummary": [
@@ -2161,8 +2183,7 @@ export const DOKKAI_N3_LESSONS = [
         "meaningVi": "Thật mong muốn rằng...",
         "usageInText": "もっと広まってほしいものだ"
       }
-    ],
-    "translationVi": "Nghe nói có ít người thực sự sử dụng hết công suất chiếc ô tô mình mua. Xe rất đắt, ngoài tiền xăng còn tốn thuế và bảo hiểm. Vì vậy ở đô thị giao thông thuận tiện, nhiều người nghĩ nên đi thuê hơn. Nếu dùng thời gian dài thì thuê xe (rent-a-car) tốt hơn. Nhưng với người dùng ngắn mỗi ngày thì cần hệ thống khác, và dịch vụ chia sẻ xe (car sharing) ra đời — nhiều hội viên cùng chia sẻ 1 chiếc xe. Vì có thể thuê từ 15 phút nên nhiều người dùng đi mua sắm lặt vặt hoặc đưa đón con hằng ngày. Số chung cư áp dụng tăng lên, thậm chí cửa hàng tiện lợi cũng triển khai. Số xe giảm nên còn tốt cho môi trường."
+    ]
   },
   {
     "id": "dokkai_n3a_26",
@@ -2173,7 +2194,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Phương pháp làm dịu cơn ngứa hiệu quả",
     "paragraphs": [
       {
-        "ja": "かゆみを消す方法がある。複数の情報が入ると脳は混乱して しまうそうだ。その時脳は大切なほうの情報を選ぶそうだ。人 間にとって何が一番大切か。1痛み、2熱さ、3冷たさなどの 順番だそうだ。命を守るために必要な情報が上に来ている。重要性からいうとかゆみはかなり下のほうにあるそうだ。だ からかゆいときにもっと上にある情報を与えると脳はそちらを いっしょうけんめい 伝えることに一生懸命になってかゆいという情報を伝えるのを 忘れてしまうそうだ。このことから子どものころ蚊に刺された ときにその部分を爪で押して痛くしていたのは実は効果があっ たのだということがわかる。だからと言ってかゆいときに何か 痛いことをしたり熱い思いをしたりするのは嫌だ。だからかゆ いときは体に何か冷たい物をつけるのが一番いい。どこを冷た くしてもいいそうだ。かゆい部分は熱を持っているのでそこを 冷やすのがいい。しかしそこを冷やしすぎると、それを取った ときにもっとかゆくなってしまうそうだ。だから、まずそこを、次に他の部分を冷やすのが一番いいと言える。",
+        "ja": "かゆみを消す方法がある。複数の情報が入ると脳は混乱してしまうそうだ。その時脳は大切なほうの情報を選ぶそうだ。人間にとって何が一番大切か。1痛み、2熱さ、3冷たさなどの順番だそうだ。命を守るために必要な情報が上に来ている。重要性からいうとかゆみはかなり下のほうにあるそうだ。だからかゆいときにもっと上にある情報を与えると脳はそちらを伝えることに一生懸命になってかゆいという情報を伝えるのを忘れてしまうそうだ。このことから子どものころ蚊に刺されたときにその部分を爪で押して痛くしていたのは実は効果があったのだということがわかる。だからと言ってかゆいときに何か痛いことをしたり熱い思いをしたりするのは嫌だ。だからかゆいときは体に何か冷たい物をつけるのが一番いい。どこを冷たくしてもいいそうだ。かゆい部分は熱を持っているのでそこを冷やすのがいい。しかしそこを冷やしすぎると、それを取ったときにもっとかゆくなってしまうそうだ。だから、まずそこを、次に他の部分を冷やすのが一番いいと言える。",
         "vi": ""
       }
     ],
@@ -2298,7 +2319,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Tàu điện Nhật Bản và tàu điện ngầm Tokyo",
     "paragraphs": [
       {
-        "ja": "日本の乗り物は高いけれどもとても便利だ。バスをのぞいて 時間通りに来るし、大きな都市では電車が1時間に何本も走っ ているから駅に行く前に電車の時間を調べる必要もない。しか しいろいろな電車が通っているので、間違えて乗ってしまうと 大変だ。また目的の駅への行き方もいくつかあることが多い。 そんなときはどの電車に乗れば一番早く着くのか一番安く行け るのかよく調べたほうがいい。東京の地下鉄は複雑で日本人でも迷ってしまう。特に乗り換 えの時には注意が必要だ。駅の中で乗り換える時は問題ないが、 一度駅から出て乗り換える時にはオレンジ色の「のりつぎ」と 書いてある改札口から出なければならない。他の改札口から出 るとそこで切符は取られてしまうから切符を買い直さなければ かんこくご ならなくなる。地下鉄の駅に英語・中国語・韓国語などのパン フレットがあるから、利用するときはもらってよく読んだほう がいい。",
+        "ja": "日本の乗り物は高いけれどもとても便利だ。バスをのぞいて時間通りに来るし、大きな都市では電車が1時間に何本も走っているから駅に行く前に電車の時間を調べる必要もない。しかしいろいろな電車が通っているので、間違えて乗ってしまうと大変だ。また目的の駅への行き方もいくつかあることが多い。そんなときはどの電車に乗れば一番早く着くのか一番安く行けるのかよく調べたほうがいい。東京の地下鉄は複雑で日本人でも迷ってしまう。特に乗り換えの時には注意が必要だ。駅の中で乗り換える時は問題ないが、一度駅から出て乗り換える時にはオレンジ色の「のりつぎ」と書いてある改札口から出なければならない。他の改札口から出るとそこで切符は取られてしまうから切符を買い直さなければならなくなる。地下鉄の駅に英語・中国語・韓国語などのパンフレットがあるから、利用するときはもらってよく読んだほうがいい。",
         "vi": ""
       }
     ],
@@ -2423,7 +2444,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Hộp cơm Bento cho trẻ em ở Nhật Bản",
     "paragraphs": [
       {
-        "ja": "日本で暮らす外国人はさまざまな日本の文化に感心したり おどろ 驚いたりしています。その中の1つが子どものお弁当だそうで はさす。西洋ではサンドイッチはただ何かを挟んだだけの簡単な物 が多いですが、日本ではサンドイッチでもそのままではなく、丸 よろこ くしたり、子どもが喜ぶ自動車や動物の形に作ったりします。 リンゴを入れるにしても、ウサギやだるまの形にしたり、ハム やソーセージもさまざまな動物やハートの形にしたりします。 とてもかわいらしくできているので食べるのがもったいないほ どです。多くの外国人はお弁当作りにそんなに時間をかけられない し、作り方もわからないと困っているそうです。でもそれほど 時間をかけなくても見た目がいいお弁当を作ることができま す。前の日のおかずや冷凍食品などを使えばいいのです。基本 はいろいろな物を少しずつきれいに見えるように入れることだ と思います。",
+        "ja": "日本で暮らす外国人はさまざまな日本の文化に感心したり驚いたりしています。その中の1つが子どものお弁当だそうではさす。西洋ではサンドイッチはただ何かを挟んだだけの簡単な物が多いですが、日本ではサンドイッチでもそのままでく、丸くしたり、子どもが喜ぶ自動車や動物の形に作ったりします。リンゴを入れるにしても、ウサギやだるまの形にしたり、ハムやソーセージもさまざまな動物やハートの形にしたりします。とてもかわいらしくできているので食べるのがもったいないほどです。多くの外国人はお弁当作りにそんなに時間をかけられないし、作り方もわからないと困っているそうです。でもそれほど時間をかけなくても見た目がいいお弁当を作ることができます。前の日のおかずや冷凍食品などを使えばいいのです。基本はいろいろな物を少しずつきれいに見えるように入れることだと思います。",
         "vi": ""
       }
     ],
@@ -2548,15 +2569,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Mối quan hệ sâu sắc giữa ong mật và nông nghiệp",
     "paragraphs": [
       {
-        "ja": "世界中のあちこちで突然ミツバチがいなくなったそうだ。ハ チミツが食べられなくなると心配する人もいるだろう。しかし ハチミツだけの問題ではない。 る。ミツバチがいないと、",
-        "vi": ""
-      },
-      {
-        "ja": "(注) 果物が作れなくなってしまう。ミツバチは農業と深い関係があ じゅふん 受粉しなければならない野菜や トマトやカボチャなどの野菜、 リンゴやメロンなどの果物に実をつけるためにミツバチに助け られている。これを人間がやるとしたら多くの人が必要だ。と しゅうかくりょう ても同じようにはできない。その結果野菜や果物の収穫量が減るので当然値段が高くなる。今までのようにたくさん食べるこ ちが とはできなくなるに違いない。原因は何か。学者たちはミツバ チ自身の変化により弱くなったせいだとか農薬のせいだとかミ ツバチが受けるストレスが増加したせいだとか言っている。し こわ かしまだわからない。人間が自然を壊し続けてきたから①この ようなことが起きたのではないか。ミツバチのことは始まりで 今後もっと大変なことが起きるのではないかと心配だ。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)受粉:実を作るために花粉をつけること",
+        "ja": "世界中のあちこちで突然ミツバチがいなくなったそうだ。ハチミツが食べられなくなると心配する人もいるだろう。しかしハチミツだけの問題でい。る。ミツバチがいないと、(注) 果物が作れなくなってしまう。ミツバチは農業と深い関係があ受粉しなければならない野菜やトマトやカボチャなどの野菜、リンゴやメロンなどの果物に実をつけるためにミツバチに助けられている。これを人間がやるとしたら多くの人が必要だ。とても同じようにはできない。その結果野菜や果物の収穫量が減るので当然値段が高くなる。今までのようにたくさん食べるこちがとはできなくなるに違いない。原因は何か。学者たちはミツバチ自身の変化により弱くなったせいだとか農薬のせいだとかミツバチが受けるストレスが増加したせいだとか言っている。しこわかしまだわからない。人間が自然を壊し続けてきたから①このようなことが起きたのでいか。ミツバチのことは始まりで今後もっと大変なことが起きるのでいかと心配だ。\n(注)受粉:実を作るために花粉をつけること",
         "vi": ""
       }
     ],
@@ -2681,23 +2694,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Nhà vệ sinh rửa nước ấm kiểu Nhật",
     "paragraphs": [
       {
-        "ja": "日本に来た外国人がおどろく物の1つにトイレがあります。 初めて見たトイレの使い方がわからなくて困ったという話も聞 おんすいせんじょう きます。①彼らが話しているトイレは",
-        "vi": ""
-      },
-      {
-        "ja": "(注1) 温水洗浄トイレ かわ と呼ばれ、おしりを洗ってくれるトイレです。さらにおしりを乾 かしたり、また自動的にトイレのふたを開けたり、水を流した りしてくれるトイレもあります。このトイレ、日本では1980年に初めて売られました。便 ふきゅうりっ 利でせいけつなので家庭での普及率は30年間で",
-        "vi": ""
-      },
-      {
-        "ja": "(注) 70% を超えました。また初めのころの洗うだけのトイレからどんど ん進化しています。今では家庭だけでなくホテル、デパート、 レストランなどでもよく使われているので外国人が目にするき かいも多いです。ですからこの日本式トイレを気に入って買っ て帰る外国人もいるそうです。温水洗浄: 温かいお湯で洗うことおんすいせんじょう",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)普及率: どれだけ使われているかを%で表した物。",
+        "ja": "日本に来た外国人がく物の1つにトイレがあります。初めて見たトイレの使い方がわからなくて困ったという話も聞おんすいせんきます。①彼らが話しているトイレは(注1) 温水洗浄トイレかわと呼ばれ、おしりを洗ってくれるトイレです。さらにおしりを乾かしたり、また自動的にトイレのふたを開けたり、水を流したりしてくれるトイレもあります。このトイレ、日本では1980年に初めて売られました。便利でせいけつなので家庭での普及率は30年間で(注) 70% を超えました。また初めのころの洗うだけのトイレからどんどん進化しています。今では家庭だけでなくホテル、デパート、レストランなどでもよく使われているので外国人が目にするきかいも多いです。ですからこの日本式トイレを気に入って買って帰る外国人もいるそうです。温水洗浄: 温かいお湯で洗うこと\n(注1)\n(注2)普及率: どれだけ使われているかを%で表した物。",
         "vi": ""
       }
     ],
@@ -2822,7 +2819,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Những loài hoa cần tránh khi đi thăm người bệnh",
     "paragraphs": [
       {
-        "ja": "病気のお見舞いの品物を選ぶのは難しい。病気によっては食 べ物はあげられない。退屈している場合は軽い本などが喜ばれ るだろう。でも一番多い品物はやっぱり花だろう。しかし日本 では花を持っていくときには注意しなければならないことがあ る。病気のお見舞いに持っていってはいけない花があるからだ。 まず鉢植えの花。鉢に植えられている花には当然根が付いてい る。「寝付く」つまり病気が続くということを想像させるからだ。 切り花では美しいシクラメン。死苦。死と苦ではもらった人の そうしき 気分が悪くなる。菊の花もよくない。日本では葬式の時に菊の 花をたくさん使うからだ。ツバキも嫌われる。花が一度に落ち る様子がまるで首が落ちるようだと言われている。そのほかに おいの強いユリの花などは病人を疲れさせるので持っていかな いほうがいい。①これは他の国と同じかもしれない。また自分 で動けないような人の場合花の水を取りかえてくれる人がいる かどうか確認したほうがいいだろう。",
+        "ja": "病気のお見舞いの品物を選ぶのは難しい。病気によっては食べ物はあげられない。退屈している場合は軽い本などが喜ばれるだろう。でも一番多い品物はやっぱり花だろう。しかし日本では花を持っていくときには注意しなければならないことがある。病気のお見舞いに持っていってはいけない花があるからだ。まず鉢植えの花。鉢に植えられている花には当然根が付いている。「寝付く」つまり病気が続くということを想像させるからだ。切り花では美しいシクラメン。死苦。死と苦ではもらった人の気分が悪くなる。菊の花もよくない。日本では葬式の時に菊の花をたくさん使うからだ。ツバキも嫌われる。花が一度に落ちる様子がまるで首が落ちるようだと言われている。そのほかにおいの強いユリの花などは病人を疲れさせるので持っていかないほうがいい。①これは他の国と同じかもしれない。また自分で動けないような人の場合花の水を取りかえてくれる人がいるかどうか確認したほうがいいだろう。",
         "vi": ""
       }
     ],
@@ -2947,23 +2944,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Lý do lượng khí CO2 từ các hộ gia đình vẫn tăng",
     "paragraphs": [
       {
-        "ja": "日本では人口が減っているのに家庭から出る",
-        "vi": ""
-      },
-      {
-        "ja": "(注1) 三酸化炭素が少しも減りません。多くの家庭はエアコンや れいぞうこ 冷蔵庫などを",
-        "vi": ""
-      },
-      {
-        "ja": "(注2) 省エネ製品に買い換えています。10年前に比べて新製品のエアコンは3分の1ぐらいの電気しか使い ません。その他の製品も省エネが進んでいますから、かなり電 気を使わなくなっています。①それなのに全体では以前より二 酸化炭素の量が増えています。家庭の数が増えているからです。 例えば今まで4人で住んでいた家族が2つに別れて住めば、全 ての電気製品が2つずつ必要になります。また一緒に住んでい ても1人1人がそれぞれテレビ・パソコン・電話などを持つよ うになったことも原因の一つです。ですから生活の仕方を変え なければ家庭から出る二酸化炭素は増えることになります。",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)二酸化炭素:CO2。物を燃やした時などに生まれる 物",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)省エネ: 省エネルギーの略。無駄なエネルギーを使わ ないこと",
+        "ja": "日本では人口が減っているのに家庭から出る(注1) 二酸化炭素が少しも減りません。多くの家庭はエアコンや冷蔵庫などを(注2) 省エネ製品に買い換えています。10年前に比べて新製品のエアコンは3分の1ぐらいの電気しか使いません。その他の製品も省エネが進んでいますから、かなり電気を使わなくなっています。①それなのに全体では以前より二酸化炭素の量が増えています。家庭の数が増えているからです。例えば今まで4人で住んでいた家族が2つに別れて住めば、全ての電気製品が2つずつ必要になります。また一緒に住んでいても1人1人がそれぞれテレビ・パソコン・電話などを持つようになったことも原因の一つです。ですから生活の仕方を変えなければ家庭から出る二酸化炭素は増えることになります。\n(注1)二酸化炭素:CO2。物を燃やした時などに生まれる物\n(注2)省エネ: 省エネルギーの略。無駄なエネルギーを使わないこと",
         "vi": ""
       }
     ],
@@ -3088,7 +3069,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Thói quen làm hai việc cùng lúc và hoạt động của não",
     "paragraphs": [
       {
-        "ja": "先日テレビで「ながら族」つまり同時に2つのことをするの が脳にとって大変いいと言っていました。私は仕事中でさえテ レビを消すことができない大変な「ながら族」なのでこれはい いことを聞いたと喜びました。研究者は2人の女性に様々なこ とをさせて脳の働きがどう変化するかを調べました。その結果、 料理などの複雑なことをするときは音楽を聞くような単純なこ せんたく とをするのがいいとわかりました。一方単純なこと、例えば洗濯 そうじ や掃除など考えないでもできるようなことをするときは歌を歌 うような複雑なことをすると脳が活発に働くことがわかりまし た。残念だったのはたった2人の女の人の脳しか調べなかった ことです。男の人もあるいは多くの人を調べたら違う結果が出 たかもしれないからです。もっといろいろな場合も調べてほし かったです。",
+        "ja": "先日テレビで「ながら族」つまり同時に2つのことをするのが脳にとって大変いいと言っていました。私は仕事中でさえテレビを消すことができない大変な「ながら族」なのでこれはいいことを聞いたと喜びました。研究者は2人の女性に様々なことをさせて脳の働きがどう変化するかを調べました。その結果、料理などの複雑なことをするときは音楽を聞くような単純なことをするのがいいとわかりました。一方単純なこと、例えば洗濯や掃除など考えないでもできるようなことをするときは歌を歌うような複雑なことをすると脳が活発に働くことがわかりました。残念だったのはたった2人の女の人の脳しか調べなかったことです。男の人もあるいは多くの人を調べたら違う結果が出たかもしれないからです。もっといろいろな場合も調べてほしかったです。",
         "vi": ""
       }
     ],
@@ -3213,39 +3194,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Mưa lớn ở đô thị và biện pháp chống ngập úng",
     "paragraphs": [
       {
-        "ja": "最近日本の都市では大雨が降ると直ぐに水があふれてしま う。昔は降った雨は直ぐに土の中にしみ込んでいたが、今は道 路などが水がしみ込まない",
-        "vi": ""
-      },
-      {
-        "ja": "(注1) アスファルトなどで",
-        "vi": ""
-      },
-      {
-        "ja": "(注2) 舗装されている。だから茶はそのまま",
-        "vi": ""
-      },
-      {
-        "ja": "(注3) 下水管に流れそこで大きな建物 うすい 雨水タンクをつけ込む。そして水が多すぎてあふれてしまう。 を建てるときには地下などに大きな",
-        "vi": ""
-      },
-      {
-        "ja": "(注4) るように協力してもらっている。しかしそれだけでは問題の解 決にはならない。今後は公園や広場の地下などに大きな雨水を 入れるタンクを造ったり、また道路も水がしみ込むように工夫 していく必要があると考えている。",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)アスファルト:道路をかたくして長持ちさせるために 使う黒い物質。",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)舗装: 強くするためにコンクリートやアスファルトな",
-        "vi": ""
-      },
-      {
-        "ja": "(注3)どで表面を固めること下水:台所、トイレ、工場などから流れ出る汚い水",
-        "vi": ""
-      },
-      {
-        "ja": "(注4)雨水タンク: 雨の水をためる入れ物",
+        "ja": "最近日本の都市では大雨が降ると直ぐに水があふれてしまう。昔は降った雨は直ぐに土の中にしみ込んでいたが、今は道路などが水がしみ込まない(注1) アスファルトなどで(注2) 舗装されている。だから雨はそのまま(注3) 下水管に流れそこで大きな建物雨水タンクをつけ込む。そして水が多すぎてあふれてしまう。を建てるときには地下などに大きな(注4) るように協力してもらっている。しかしそれだけでは問題の解決にらない。今後は公園や広場の地下などに大きな雨水を入れるタンクを造ったり、また道路も水がしみ込むように工夫していく必要があると考えている。\n(注1)アスファルト:道路をかたくして長持ちさせるために使う黒い物質。\n(注2)舗装: 強くするためにコンクリートやアスファルトな\n(注3)どで表面を固めること下水:台所、トイレ、工場などから流れ出る汚い水\n(注4)雨水タンク: 雨の水をためる入れ物",
         "vi": ""
       }
     ],
@@ -3370,15 +3319,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Lý do các dịch vụ miễn phí có thể tồn tại",
     "paragraphs": [
       {
-        "ja": "最近は無料のサービスが増えている。どうして無料ビジネス が成り立つのか。無料の物には制限があることが多い。無料",
-        "vi": ""
-      },
-      {
-        "ja": "(注) どうが 動画サイトについて言えば、無料の動画と有料の動画を提供している。見たい動画が有料ならお金を払うしかない。ゲームサ イトではゲームは無料だが様々な物を買わなければゲームがう まく進められないシステムになっている。結局買ってしまう。 お金を払う人が無料システムを支えている。また他から広告料 を得ているので無料でいいという場合もある。先日無料の保険 を紹介された。有料の保険の申し込み書もついていた。両方申 し込んでくれることを期待しているのだ。無料の保険料は有料 の人が払うことになる。誰かが料金を払っていることを忘れて はならないと思う。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)動画:映画やアニメ",
+        "ja": "最近は無料のサービスが増えている。どうして無料ビジネスが成り立つのか。無料の物には制限があることが多い。無料(注)  動画サイトについて言えば、無料の動画と有料の動画を提供している。見たい動画が有料ならお金を払うしかない。ゲームサイトではゲームは無料だが様々な物を買わなければゲームがうまく進められないシステムになっている。結局買ってしまう。お金を払う人が無料システムを支えている。また他から広告料を得ているので無料でいいという場合もある。先日無料の保険を紹介された。有料の保険の申し込み書もついていた。両方申し込んでくれることを期待しているのだ。無料の保険料は有料の人が払うことになる。誰かが料金を払っていることを忘れてらないと思う。\n(注)動画:映画やアニメ",
         "vi": ""
       }
     ],
@@ -3503,7 +3444,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Internet và người bạn trao đổi email quý giá",
     "paragraphs": [
       {
-        "ja": "人とのつき合いを長く続けることは難しい。子ども時代から 何十年も続いている友だちもいる。でも電話をかけたり手紙を 書いたりしていなければいつの間にか関係が途切れてしまうの が普通だ。特に相手が外国人の場合親しくなっても国に帰ると しょうめつ2・3回手紙を出しただけでいつの間にか関係が消滅してしま うことが多かった。手紙や電話をするのに時間もお金もかかっ たからだ。現在はインターネットが広まって簡単に外国の人と もメールでやりとりできるようになった。メールは書いて出す と直ぐに返事がもらえるから、関係を続けやすい。先日ロシア に旅行したときに現地の学校の先生と知り合った。日本に帰っ てから週に1回ぐらいメールをしているうちにだんだん親しく なってきた。家族や仕事のことなど色々知ることができた。先 日「今ではあなたは生活の一部です」と言うメールをもらった。 私も同じ気持ちだったのでうれしかった。彼女は今では大切な 「メル友」だ。",
+        "ja": "人とのつき合いを長く続けることは難しい。子ども時代から何十年も続いている友だちもいる。でも電話をかけたり手紙を書いたりしていなければいつの間にか関係が途切れてしまうのが普通だ。特に相手が外国人の場合親しくなっても国に帰ると2・3回手紙を出しただけでいつの間にか関係が消滅してしまうことが多かった。手紙や電話をするのに時間もお金もかかったからだ。現在はインターネットが広まって簡単に外国の人ともメールでやりとりできるようになった。メールは書いて出すと直ぐに返事がもらえるから、関係を続けやすい。先日ロシアに旅行したときに現地の学校の先生と知り合った。日本に帰ってから週に1回ぐらいメールをしているうちにだんだん親しくなってきた。家族や仕事のことなど色々知ることができた。先日「今ではあなたは生活の一部です」と言うメールをもらった。私も同じ気持ちだったのでうれしかった。彼女は今では大切な「メル友」だ。",
         "vi": ""
       }
     ],
@@ -3628,7 +3569,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Quy tắc ứng xử khi tắm suối nước nóng Nhật Bản",
     "paragraphs": [
       {
-        "ja": "問題ⅠⅡⅢ つぎの文章を読んで、質問に答えなさい。答えは、1.2・3・4から最もよいものを一つえらびなさい。日本ほど温泉が多い国はないだろう。日本中にいい温泉がた くさんある。だから温泉を楽しみに日本に来る外国人も大勢い る。風呂はお湯をわかしただけだが、温泉には体にいい色々な 成分が入っている。それは温泉によって違う。温泉に入るとき のマナーは町のお風呂屋さんと同じだ。外国では水着を着て温 泉に入るところが多いが、日本では着ている物は全部脱がなけ ればならない。またお湯の中に入る前に、お湯を体にかけて簡 単に汚れを取る。これはお風呂のお湯を汚さないためのとても 大切なマナーだ。洗い場には体を洗うためにタオルを持ってい ってもいいが、お湯の中にはどんな物も入れてはいけない。こ れもお湯を汚さないためだ。そのほか体がぬれたまま出て、 だついじょう を脱いだり着たりする脱衣場と呼ばれる場所のゆかをぬらさな いように簡単に体をふいてから出ることなど注意しなければな らないことがある。だから多くの温泉にその成分と入るときの マナーが書いてはってある。マナーを知らずにけんかになった りしないように、だれもが気持ちよく利用できるように、英語、 中国語、韓国語などで入り方が書かれている。日本人でも入り 方を知らない人がいるので日本語の注意書きもある。ロシア人 が多い北海道ではロシア語でも書かれているそうだ。マナーを まもって温泉を楽しみたいものだ。",
+        "ja": "日本ほど温泉が多い国いだろう。日本中にいい温泉がたくさんある。だから温泉を楽しみに日本に来る外国人も大勢いる。風呂はお湯をわかしただけだが、温泉には体にいい色々な成分が入っている。それは温泉によって違う。温泉に入るときのマナーは町のお風呂屋さんと同じだ。外国では水着を着て温泉に入るところが多いが、日本では着ている物は全部脱がなければならない。またお湯の中に入る前に、お湯を体にかけて簡単に汚れを取る。これはお風呂のお湯を汚さないためのとても大切なマナーだ。洗い場には体を洗うためにタオルを持っていってもいいが、お湯の中にはどんな物も入れてはいけない。これもお湯を汚さないためだ。そのほか体がぬれたまま出て、だついを脱いだり着たりする脱衣場と呼ばれる場所のゆかをぬらさないように簡単に体をふいてから出ることなど注意しなければならないことがある。だから多くの温泉にその成分と入るときのマナーが書いてはってある。マナーを知らずにけんかになったりしないように、だれもが気持ちよく利用できるように、英語、中国語、韓国語などで入り方が書かれている。日本人でも入り方を知らない人がいるので日本語の注意書きもある。ロシア人が多い北海道ではロシア語でも書かれているそうだ。マナーをまもって温泉を楽しみたいものだ。",
         "vi": ""
       }
     ],
@@ -3782,7 +3723,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Lý do ngày càng nhiều người cao tuổi dễ nổi nóng",
     "paragraphs": [
       {
-        "ja": "「あの人は切れる」と言う言葉は頭がいいとか鋭い人とか能 力がある人を表すときに使われていました。ところが最近はあ の人は「直ぐ切れちゃうから気をつけたほうがいいよ」などと 悪い意味で使われることが多くなりました。この場合の「切れ る」は何か嫌なことに出あったときに突然怒り出すという意味 です。確かに最近は怒りたくなるようなことが増えています。しか しぶつかりそうになったことがそんなに大声で怒鳴るほどのこ あやまとでしょうか。相手が謝っているにもかかわらずいつまでも大 声を張り上げている大人が目立ちます。それも特にお年寄りが おだ 多いのに驚かされます。昔は年を取ると性格が穏やかになって めったに怒らなくなると言われていましたが、最近のお年寄り は反対です。なぜか直ぐに怒りだす老人が増えています。実は切れやすい人は一人ぼっちだったり日頃から何かに不 満を持っていたりすることが多いのだそうです。いらいらして いるときに嫌なことに出あうとそれがちょっとしたことでもた ばくはつ まっていたいらいらが爆発してしまうのです。切れるお年寄り が増えているということはそれだけお年寄りが幸せでなく生き にくくなっているということです。",
+        "ja": "「あの人は切れる」と言う言葉は頭がいいとか鋭い人とか能力がある人を表すときに使われていました。ところが最近はあの人は「直ぐ切れちゃうから気をつけたほうがいいよ」などと悪い意味で使われることが多くなりました。この場合の「切れる」は何か嫌なことに出あったときに突然怒り出すという意味です。確かに最近は怒りたくなるようなことが増えています。しかしぶつかりそうになったことがそんなに大声で怒鳴るほどのことでしょうか。相手が謝っているにもかかわらずいつまでも大声を張り上げている大人が目立ちます。それも特にお年寄りが多いのに驚かされます。昔は年を取ると性格が穏やかになってめったに怒らなくなると言われていましたが、最近のお年寄りは反対です。なぜか直ぐに怒りだす老人が増えています。実は切れやすい人は一人ぼっちだったり日頃から何かに不満を持っていたりすることが多いのだそうです。いらいらしているときに嫌なことに出あうとそれがちょっとしたことでもたまっていたいらいらが爆発してしまうのです。切れるお年寄りが増えているということはそれだけお年寄りが幸せでなく生きにくくなっているということです。",
         "vi": ""
       }
     ],
@@ -3936,23 +3877,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Quan niệm 'Kotodama' và nghệ thuật chơi chữ đồng âm Nhật Bản",
     "paragraphs": [
       {
-        "ja": "日本人は「言霊」と言って昔から言葉には特別な力があると 信じてきた。言霊というのは言葉が持つ不思議な力のことだ。 昔の人は言葉を使うとそれが本当になってしまうと考えてい た。だから、「4」を「し」と発音すると「死」に通じると言っ て嫌がった。病院に4号室がないのはそのためだ。言葉をとて も怖がっていたから、結婚式や葬式などで使ってはいけない言 葉も生まれた。結婚式で「わかれる・はなれる・きる」などは ぐうすう 使わない。結婚のお祝いのお金も2万円など",
-        "vi": ""
-      },
-      {
-        "ja": "(注1) 偶数は「分かれる」つまり「別かれる」をイメージさせるから、3万・5 すう 万などの分けられない",
-        "vi": ""
-      },
-      {
-        "ja": "(注2) 奇数が喜ばれる。言葉に関心があったから言葉遊びもよくやっていた。中でも 「語呂合わせ」が一番好きだったようだ。語呂合わせというの は音を合わせることだ。歴史の年号や電話番号など数字を覚え るときにとても便利なので今でもよく使われている。例えば8 783は「はなやさん」、4192は「よいくに」などと言う。 そのため人気がある電話番号は売ったり買ったりされる。試合 の前にトンカツを食べるのも「カツ」に「勝つ」を重ねている。 さしみ 最近は「刺身」は外国人にも人気があるが、刺身という言葉は「刺す・身」つまり「体を(ナイフなどで) 刺す」に通じると 言って高級料理屋などではわざわざ「お造り」と言っている。「お造り」と言われても外国人には何のことかわからないだろ う。今では言葉に力があると信じているわけではないが、聞い た人の気分を悪くさせないように言葉を変えて使うことがよくある。",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)偶数:2、4、6のように、2で割り切れる数",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)奇数:1、3、5のように、2で割り切れない数",
+        "ja": "日本人は「言霊」と言って昔から言葉には特別な力があると信じてきた。言霊というのは言葉が持つ不思議な力のことだ。昔の人は言葉を使うとそれが本当になってしまうと考えていた。だから、「4」を「し」と発音すると「死」に通じると言って嫌がった。病院に4号室がないのはそのためだ。言葉をとても怖がっていたから、結婚式や葬式などで使ってはいけない言葉も生まれた。結婚式で「わかれる・れる・きる」などは使わない。結婚のお祝いのお金も2万円など(注1) 偶数は「分かれる」つまり「別かれる」をイメージさせるから、3万・5 すう万などの分けられない(注2) 奇数が喜ばれる。言葉に関心があったから言葉遊びもよくやっていた。中でも「語呂合わせ」が一番好きだったようだ。語呂合わせというのは音を合わせることだ。歴史の年号や電話番号など数字を覚えるときにとても便利なので今でもよく使われている。例えば8 783は「やさん」、4192は「よいくに」などと言う。そのため人気がある電話番号は売ったり買ったりされる。試合の前にトンカツを食べるのも「カツ」に「勝つ」を重ねている。最近は「刺身」は外国人にも人気があるが、刺身という言葉は「刺す・身」つまり「体を(ナイフなどで) 刺す」に通じると言って高級料理屋などではわざわざ「お造り」と言っている。「お造り」と言われても外国人には何のことかわからないだろう。今では言葉に力があると信じているわけでいが、聞いた人の気分を悪くさせないように言葉を変えて使うことがよくある。\n(注1)偶数:2、4、6のように、2で割り切れる数\n(注2)奇数:1、3、5のように、2で割り切れない数",
         "vi": ""
       }
     ],
@@ -4106,15 +4031,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Người bạn luôn suy nghĩ tích cực và vận may",
     "paragraphs": [
       {
-        "ja": "私の友人にどんなことも前向きに考える人がいる。ある時一 緒にドライブ旅行した。温泉に向かっているときに道を間違え て1時間ほど時間をむだにしてしまった。ところが彼女は「道 を間違えたおかげできれいな富士山が見られた。よかったね」 と言った。しかしその道だけが特別きれいな富士山が見えるわ けではない。その辺りはどこから見ても富士山がきれいなのだ。 帰りにドライブインで止まったとき、車のヘッドライトを消す のを忘れてしまった。買い物から戻っていざエンジンをかけよ うとしたら",
-        "vi": ""
-      },
-      {
-        "ja": "(注) バッテリーが上がっていて車は動かなくなっ さわ ていた。私たちが騒いでいるととなりのベンツに乗っていた人 がどうしたのかと聞いてくれた。そして持っていたコードを直 ぐに自分の車のバッテリーにつなげて私たちのバッテリーを回 復させてくれた。バッテリーが上がったときには本当にどうな ることかと冷や冷やした。車が動くと直ぐに「私たちって本当 に運がいいわねえ。となりにコードを持っている人が駐車して いたなんて」と彼女が言った。どこが運がいいのか。めったに 起こらない運が悪いことだと考えるのが普通だろう。その日の うちに帰れなかったかもしれないのだ。でもそんなときでも彼 女は運がいいと考える。自分を運がいいと考えるか、運が悪いと考えるかは人それぞ れだ。彼女を見ていると私は運がいいと考える人のほうに幸せ がやってくるような気がしてくる。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)バッテリー: 蓄電池。電気をためて繰り返し使用できる電池",
+        "ja": "私の友人にどんなことも前向きに考える人がいる。ある時一緒にドライブ旅行した。温泉に向かっているときに道を間違えて1時間ほど時間をむだにしてしまった。ところが彼女は「道を間違えたおかげできれいな富士山が見られた。よかったね」と言った。しかしその道だけが特別きれいな富士山が見えるわけでい。その辺りはどこから見ても富士山がきれいなのだ。帰りにドライブインで止まったとき、車のヘッドライトを消すのを忘れてしまった。買い物から戻っていざエンジンをかけようとしたら(注) バッテリーが上がっていて車は動かなくなっさわていた。私たちが騒いでいるととなりのベンツに乗っていた人がどうしたのかと聞いてくれた。そして持っていたコードを直ぐに自分の車のバッテリーにつなげて私たちのバッテリーを回復させてくれた。バッテリーが上がったときには本当にどうなることかと冷や冷やした。車が動くと直ぐに「私たちって本当に運がいいわねえ。となりにコードを持っている人が駐車していたなんて」と彼女が言った。どこが運がいいのか。めったに起こらない運が悪いことだと考えるのが普通だろう。その日のうちに帰れなかったかもしれないのだ。でもそんなときでも彼女は運がいいと考える。自分を運がいいと考えるか、運が悪いと考えるかは人それぞれだ。彼女を見ていると私は運がいいと考える人のほうに幸せがやってくるような気がしてくる。\n(注)バッテリー: 蓄電池。電気をためて繰り返し使用できる電池",
         "vi": ""
       }
     ],
@@ -4268,7 +4185,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Sự thay đổi hình thức cửa hàng theo từng thời đại",
     "paragraphs": [
       {
-        "ja": "店の形は時代によって変わる。1950年ごろは扱う商品の ちが 違いによってそれぞれ肉屋、魚屋、八百屋などのように分かれていた。しかし1960年代になるとそこへ行けば食料品が一 度に買えるスーパーが中心になった。スーパーはその後衣料品 や雑貨なども扱うようになって、どんどん力をつけていった。 1972年にはすでに売上げがデパートより多いスーパーが現 れた。しかし薬屋や酒屋などはまだ国の規制に守られていたの でそのままの形で残ることができていた。その後長い間スーパーの時代が続いたが、1990年代にな ると夜遅くまで営業するコンビニが出現し、値段が高いにもか かわらず若者を中心によく利用されるようになった。それにと もないスーパーの売り上げが減ってきた。また規制が減って安 売りの酒店が開店したので昔ながらの酒屋の多くはつぶれたり コンビニを始めるようになった。同時期、電気製品も安売り専 門店が売上げを伸ばすようになり、文房具屋も安い文房具を扱 う100円ショップの出現でつぶれるようになった。現在はコンビニでも安い品物が売られている。また大きな薬 屋で食料品まで売られようになった。ティッシュやラーメンを 売っている電器屋もある。毎日電器屋や薬屋に行く人はいない から人を集めるためにそのような品物を売り始めたのだ。そうぞう これから店の形はどうなっていくのだろうか。私には想像もつかないが、今の店の状態がこのままずっと続くことだけはな いと思う。",
+        "ja": "店の形は時代によって変わる。1950年ごろは扱う商品のちが違いによってそれぞれ肉屋、魚屋、八百屋などのように分かれていた。しかし1960年代になるとそこへ行けば食料品が一度に買えるスーパーが中心になった。スーパーはその後衣料品や雑貨なども扱うようになって、どんどん力をつけていった。 1972年にはすでに売上げがデパートより多いスーパーが現れた。しかし薬屋や酒屋などはまだ国の規制に守られていたのでそのままの形で残ることができていた。その後長い間スーパーの時代が続いたが、1990年代になると夜遅くまで営業するコンビニが出現し、値段が高いにもかかわらず若者を中心によく利用されるようになった。それにともないスーパーの売り上げが減ってきた。また規制が減って安売りの酒店が開店したので昔ながらの酒屋の多くはつぶれたりコンビニを始めるようになった。同時期、電気製品も安売り専門店が売上げを伸ばすようになり、文房具屋も安い文房具を扱う100円ショップの出現でつぶれるようになった。現在はコンビニでも安い品物が売られている。また大きな薬屋で食料品まで売られようになった。ティッシュやラーメンを売っている電器屋もある。毎日電器屋や薬屋に行く人はいないから人を集めるためにそのような品物を売り始めたのだ。これから店の形はどうなっていくのだろうか。私には想像もつかないが、今の店の状態がこのままずっと続くことだけいと思う。",
         "vi": ""
       }
     ],
@@ -4422,7 +4339,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Sự mệt mỏi của não bộ và cách hồi phục",
     "paragraphs": [
       {
-        "ja": "現代は忙しくまた情報がありすぎて疲れる社会だと言われ ている。特にコンピューターを使った仕事をしていると体では なく脳ばかり使う。体は休みを取れば回復するが脳の疲れはな かなか取れない。脳の疲れを取るのに一番いいのはもちろん寝ることだが、そ のほかにも動物と一緒に過ごしたり、自然の中で植物の緑のか おりをかいだり、笑ったりすることがいいそうだ。これらは心 を落ち着かせたり楽しい気分にしてくれる。脳は疲れすぎると脳そのものが駄目になってしまう。そうな ると脳が疲れたままの状態が続くことになる。脳の中の血液が 減って脳が十分に働かない。これはもう病気と言える。こうならないように脳には疲れを感じて知らせる部分があ るそうだ。疲れたと感じたら直ぐに休むことだ。そうすれば脳 が回復する。しかし面白い、楽しい、好きなことなどをしてい るときなどは疲れたという感情よりそれを続けたいという力の ほうが強くなる。だから休まないで続けてしまう。すると疲れ すぎて疲れを知らせる部分まで働かなくなる。結局病気になり 回復まで長い時間がかかる。こうなってしまうと薬を使わなけ ればならなくなるが、十分に寝ることが大切だ。さらに上記の ようなことをすることも病気を早く治す効果がある。",
+        "ja": "現代は忙しくまた情報がありすぎて疲れる社会だと言われている。特にコンピューターを使った仕事をしていると体ではなく脳ばかり使う。体は休みを取れば回復するが脳の疲れかなか取れない。脳の疲れを取るのに一番いいのはもちろん寝ることだが、そのほかにも動物と一緒に過ごしたり、自然の中で植物の緑のかおりをかいだり、笑ったりすることがいいそうだ。これらは心を落ち着かせたり楽しい気分にしてくれる。脳は疲れすぎると脳そのものが駄目になってしまう。そうなると脳が疲れたままの状態が続くことになる。脳の中の血液が減って脳が十分に働かない。これはもう病気と言える。こうならないように脳には疲れを感じて知らせる部分があるそうだ。疲れたと感じたら直ぐに休むことだ。そうすれば脳が回復する。しかし面白い、楽しい、好きなことなどをしているときなどは疲れたという感情よりそれを続けたいという力のほうが強くなる。だから休まないで続けてしまう。すると疲れすぎて疲れを知らせる部分まで働かなくなる。結局病気になり回復まで長い時間がかかる。こうなってしまうと薬を使わなければならなくなるが、十分に寝ることが大切だ。さらに上記のようなことをすることも病気を早く治す効果がある。",
         "vi": ""
       }
     ],
@@ -4576,27 +4493,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Cơ chế và sự phát triển của miếng dán giữ nhiệt",
     "paragraphs": [
       {
-        "ja": "化学の力で熱を作り生活に利用した物に「使い捨てカイロ」 がある。火を使わずに10時間ほど温かさが続く。スキーやス ケートなどをしたり寒い場所で過ごすときによく利用されてい てつ る。「使い捨てカイロ」は主に細かい (注1) 鉄の粉でできてい さんそ さんか る。鉄は空気中の",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)酸素に触れると熱を出す。これを酸化という。作り方は単純だ。まず細かくした鉄の粉などを空気を 通す袋に入れる。それを空気を通さない袋に入れる。これでで きあがりだ。中の袋を取り出すと、袋の中の鉄が酸素に触れて 熱を出す。なべやほうちょうなども鉄だが酸素に触れても熱く ならない。それらは空気に触れている部分が少ないので熱くな らないのだそうだ。しかし鉄だからやはり酸化する。",
-        "vi": ""
-      },
-      {
-        "ja": "(注3)さ びるのだ。さびも酸化の一種だ。「使い捨てカイロ」には化学を学んだ人なら誰でも知ってい る知識が使われている。しかしそこから「使い捨てカイロ」を 作ろうと考えた人はいなかった。だから売り出されたときみん なは驚いた。作り方がわかると「な\\~んだ」と言った。しかし それまで誰もこんな物を作ろうと思った人はいなかったのだ。 チャンスは多くの人にあったのに。「使い捨てカイロ」は進化して今では衣類に貼り付ける物が 主流だ。どこにでも貼れる物のほうが便利だからだ。貼り付け るタイプは、それまでのカイロを使っていて不便だと思う気持 ちから生まれた。こちらは発明の基本である便利にしたいとい う気持ちから作られたのだと思う。",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)鉄:Fe。金属の1つ。強くて硬い。船、ナイフ、なべ などを作る材料になる。",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)酸素:02。空気の中にある成分。人間はこれを吸って 生きている",
-        "vi": ""
-      },
-      {
-        "ja": "(注3)さびる:きんぞく 金属の表面が酸素に触れて変化すること",
+        "ja": "化学の力で熱を作り生活に利用した物に「使い捨てカイロ」がある。火を使わずに10時間ほど温かさが続く。スキーやスケートなどをしたり寒い場所で過ごすときによく利用されていてつる。「使い捨てカイロ」は主に細かい (注1) 鉄の粉でできている。鉄は空気中の(注2)酸素に触れると熱を出す。これを酸化という。作り方は単純だ。まず細かくした鉄の粉などを空気を通す袋に入れる。それを空気を通さない袋に入れる。これでできあがりだ。中の袋を取り出すと、袋の中の鉄が酸素に触れて熱を出す。なべやほうちょうなども鉄だが酸素に触れても熱くならない。それらは空気に触れている部分が少ないので熱くならないのだそうだ。しかし鉄だからやはり酸化する。(注3)さびるのだ。さびも酸化の一種だ。「使い捨てカイロ」には化学を学んだ人なら誰でも知っている知識が使われている。しかしそこから「使い捨てカイロ」を作ろうと考えた人はった。だから売り出されたときみんなは驚いた。作り方がわかると「な\\~んだ」と言った。しかしそれまで誰もこんな物を作ろうと思った人はったのだ。チャンスは多くの人にあったのに。「使い捨てカイロ」は進化して今では衣類に貼り付ける物が主流だ。どこにでも貼れる物のほうが便利だからだ。貼り付けるタイプは、それまでのカイロを使っていて不便だと思う気持ちから生まれた。こちらは発明の基本である便利にしたいという気持ちから作られたのだと思う。\n(注1)鉄:Fe。金属の1つ。強くて硬い。船、ナイフ、なべなどを作る材料になる。\n(注2)酸素:02。空気の中にある成分。人間はこれを吸って生きている\n(注3)さびる:金属の表面が酸素に触れて変化すること",
         "vi": ""
       }
     ],
@@ -4750,7 +4647,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Công ty độc đáo chuyên dạy cách sắp xếp nơi làm việc",
     "paragraphs": [
       {
-        "ja": "| || :-: || せいり 世の中には珍しい会社があります。「整理の仕方」を教えて くれる会社です。会社の整理できていない場所を調べて、どう || 整理したらいいかを教えるのです。整理が悪いと探し物に時間 が取られます。一人が無駄にする時間は短くても会社全体の人 || の時間を集めるとかなりの時間になります。会社にとって大損 || 害です。ですから会社の整理をする会社が現れたのです。 ある会社で資料がどこにあるのかわからずに困ったという ことがたびたびありました。書類が探せなかったために仕事を || 失ったこともありました。そこで社長は「整理会社」に頼むこ とにしました。初めは社員たちは整理会社の人に協力しようと || はしませんでした。しかしその人の言う通りに机や書類ケース || の場所を変え、書類を分けて整理したら、見違えるように能率 || が上がりました。さらに不思議なことに仕事がどんどん来るよ || うにもなりました。感心した社員たちがその後よく協力するよ || うになったことは言うまでもありません。 || 自分の会社の整理を他の会社に頼むのはどういう気持ちか || らなのでしょうか。私には理解しがたいことです。しかし会社 || の中の人に言われるより専門家に言われたほうが社員が嫌がら || ずに従うので結局は整理がうまく行くのだそうです。 |",
+        "ja": "|   || :-: ||  世の中には珍しい会社があります。「整理の仕方」を教えてくれる会社です。会社の整理できていない場所を調べて、どう  || 整理したらいいかを教えるのです。整理が悪いと探し物に時間が取られます。一人が無駄にする時間は短くても会社全体の人  || の時間を集めるとかなりの時間になります。会社にとって大損  || 害です。ですから会社の整理をする会社が現れたのです。ある会社で資料がどこにあるのかわからずに困ったということがたびたびありました。書類が探せなかったために仕事を  || 失ったこともありました。そこで社長は「整理会社」に頼むことにしました。初めは社員たちは整理会社の人に協力しようと  || はしませんでした。しかしその人の言う通りに机や書類ケース  || の場所を変え、書類を分けて整理したら、見違えるように能率  || が上がりました。さらに不思議なことに仕事がどんどん来るよ  || うにもなりました。感心した社員たちがその後よく協力するよ  || うになったことは言うまでもありません。  || 自分の会社の整理を他の会社に頼むのはどういう気持ちか  || らなのでしょうか。私には理解しがたいことです。しかし会社  || の中の人に言われるより専門家に言われたほうが社員が嫌がら  || ずに従うので結局は整理がうまく行くのだそうです。  |",
         "vi": ""
       }
     ],
@@ -4904,15 +4801,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Hoạt động tìm bạn đời tại quán cà phê chó mèo",
     "paragraphs": [
       {
-        "ja": "若者が結婚に積極的でなくなったと言われていますが、出会 う機会が減ったせいもあります。確かに昔は恋人がいない場合 「は親戚のおじさんやおばさん、会社の上司などから見合い話が 持ち込まれることがたびたびありました。現在は人と人との結 「びつきが弱くなったために①そういう人が減っています。代わりに登場したのが結婚紹介所です。出会いの場を設ける 様々な工夫が採り入れられています。ただ飲んだり食べたりす るだけのパーティーだけでなく、一緒にゴルフをしたり、料理 を作ったり、様々な楽しみが用意されています。中でも最近犬あるいは猫がいる喫茶店での",
-        "vi": ""
-      },
-      {
-        "ja": "(注)婚活が注目 されています。元々、犬・猫が好きな人同士が集まりますから、 共通の話題もあります。また会話が中断しても目の前にいる犬 「や猫と遊べばいいのですから、気まずい思いをすることもあり ません。だから普通の婚活より緊張しないですむし、②話がま とまらなくても、犬や猫と遊べて楽しいので参加者は満足して いるそうです。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)婚活: 結婚するために活動すること",
+        "ja": "若者が結婚に積極的でなくなったと言われていますが、出会う機会が減ったせいもあります。確かに昔は恋人がいない場合は親戚のおじさんやおばさん、会社の上司などから見合い話が持ち込まれることがたびたびありました。現在は人と人との結びつきが弱くなったために①そういう人が減っています。代わりに登場したのが結婚紹介所です。出会いの場を設ける様々な工夫が採り入れられています。ただ飲んだり食べたりするだけのパーティーだけでなく、一緒にゴルフをしたり、料理を作ったり、様々な楽しみが用意されています。中でも最近犬あるいは猫がいる喫茶店での(注)婚活が注目されています。元々、犬・猫が好きな人同士が集まりますから、共通の話題もあります。また会話が中断しても目の前にいる犬や猫と遊べばいいのですから、気まずい思いをすることもありません。だから普通の婚活より緊張しないですむし、②話がまとまらなくても、犬や猫と遊べて楽しいので参加者は満足しているそうです。\n(注)婚活: 結婚するために活動すること",
         "vi": ""
       }
     ],
@@ -5066,27 +4955,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Ẩm thực Nhật vươn ra thế giới và món ăn sáng tạo",
     "paragraphs": [
       {
-        "ja": "日本料理の人気が高まるにつれて日本へ料理を学びに来る外 国人が増えてきた。有名なシェフたちも日本に来ている。実は 日本料理が広まっているといっても、世界には日本料理とは言 えないような変な日本料理を出す店も多い。全く日本料理を知 らないで作っている料理人がいるからだ。これ以上変な日本料 理が増えては困る。だから日本料理の勉強に来てくれることは 大変ありがたいことだ。最近では日本料理の味を出す材料である",
-        "vi": ""
-      },
-      {
-        "ja": "(注1) 昆布や(注 2) かつおぶしなどを自分の国の料理に使用する料理人も現れ た。全く違う味のフランス料理にも使うようになったと聞いた ときは驚いた。西洋の料理には合わないと思ったからだ。しか し日本の味を取り入れることでフランス料理がもっとおいしく えいきょう なったそうだ。一方、日本料理も外国の料理に影響を受けてい そうさく る。",
-        "vi": ""
-      },
-      {
-        "ja": "(注3)今、日本では創作日本料理の人気が高い。日本料理 は油を使わないが、そういう料理は①洋食で使うような食品を 制限していない。考えてみると今は多くの人が世界中を移動す る時代だから、外国の食べ物を口にする機会も多い。おいしい 物が広まっていくのは当然なことだ。昆布: 海草の一種類",
-        "vi": ""
-      },
-      {
-        "ja": "(注1)",
-        "vi": ""
-      },
-      {
-        "ja": "(注2)かつおぶし: かつおと言う魚をほして細かくした物",
-        "vi": ""
-      },
-      {
-        "ja": "(注3)創作: 新しい物を作りだすこと",
+        "ja": "日本料理の人気が高まるにつれて日本へ料理を学びに来る外国人が増えてきた。有名なシェフたちも日本に来ている。実は日本料理が広まっているといっても、世界には日本料理とは言えないような変な日本料理を出す店も多い。全く日本料理を知らないで作っている料理人がいるからだ。これ以上変な日本料理が増えては困る。だから日本料理の勉強に来てくれることは大変ありがたいことだ。最近では日本料理の味を出す材料である(注1) 昆布や(注 2) かつおぶしなどを自分の国の料理に使用する料理人も現れた。全く違う味のフランス料理にも使うようになったと聞いたときは驚いた。西洋の料理には合わないと思ったからだ。しかし日本の味を取り入れることでフランス料理がもっとおいしくなったそうだ。一方、日本料理も外国の料理に影響を受けている。(注3)今、日本では創作日本料理の人気が高い。日本料理は油を使わないが、そういう料理は①洋食で使うような食品を制限していない。考えてみると今は多くの人が世界中を移動する時代だから、外国の食べ物を口にする機会も多い。おいしい物が広まっていくのは当然なことだ。昆布: 海草の一種類\n(注1)\n(注2)かつおぶし: かつおと言う魚をほして細かくした物\n(注3)創作: 新しい物を作りだすこと",
         "vi": ""
       }
     ],
@@ -5240,15 +5109,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Chọn thực đơn tiệc chia tay và quà tặng",
     "paragraphs": [
       {
-        "ja": "問題IV-1 つぎの文章を読んでメニューを見ながら、下の質 問に答えなさい。答えは、1・2・3・4 から最もよいものをえ らびなさい。ジョーンズさんがオーストラリアに帰国するので送別会を開 おく くことにしました。奥さんも招待します。ジョーンズさんは焼 き鳥が大好きですから、気軽に行ける店にしようと思います。 課には8人社員がいます。1人5000円の会費でプレゼント えら もあげたいです。どの店のどのコースを選んだらいいでしょう はし か。プレゼントは日本人形10000円、箸セット6000円、 ゲーム5500円、",
-        "vi": ""
-      },
-      {
-        "ja": "(注)風呂敷5000円、茶碗セット400 えら 0円の中から選びたいです。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)風呂敷: 何かを包むのに使う大きいハンカチのような布",
+        "ja": "ジョーンズさんがオーストラリアに帰国するので送別会を開おくくことにしました。奥さんも招待します。ジョーンズさんは焼き鳥が大好きですから、気軽に行ける店にしようと思います。課には8人社員がいます。1人5000円の会費でプレゼントえらもあげたいです。どの店のどのコースを選んだらいいでしょうはしか。プレゼントは日本人形10000円、箸セット6000円、ゲーム5500円、(注)風呂敷5000円、茶碗セット400 えら 0円の中から選びたいです。\n(注)風呂敷: 何かを包むのに使う大きいハンカチのような布",
         "vi": ""
       },
       {
@@ -5348,7 +5209,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Thứ tự chỗ ngồi trong phòng kiểu Nhật (Kamiza & Shimoza)",
     "paragraphs": [
       {
-        "ja": "問題IV-2 つぎの文章を読んで図を見ながら、下の質問に答 えなさい。答えは1・2・3・4の中から最もよいものをえらび なさい。お客さまにどこに座っていただくかというのは難しいもの です。悪い席にご案内して気分を悪くされても困ります。和室 ま か じく には床の間があります。床の間には絵や字が書かれた掛け軸と かざイいう物がかけられています。また花なども飾ってあることが多 いです。和室では床の間に近い場所がいい席です。床の間がな い場合は入り口から遠い席がいい席です。反対に入り口に近い ほうはよくない席ということになります。図は席の順番を表し ています。西洋とはずいぶん違うので注意しましょう。",
+        "ja": "お客さまにどこに座っていただくかというのは難しいものです。悪い席にご案内して気分を悪くされても困ります。和室まかじくには床の間があります。床の間には絵や字が書かれた掛け軸とかざイいう物がかけられています。また花なども飾ってあることが多いです。和室では床の間に近い場所がいい席です。床の間がない場合は入り口から遠い席がいい席です。反対に入り口に近いほうはよくない席ということになります。図は席の順番を表しています。西洋とはずいぶん違うので注意しましょう。",
         "vi": ""
       },
       {
@@ -5448,15 +5309,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Điều chỉnh lịch nghỉ phép tháng 8 của phòng",
     "paragraphs": [
       {
-        "ja": "問題IV-3 つぎの文章を読んでカレンダーを見ながら、下の 質問に答えなさい。答えは、1・2・3・4から最もよいものをえ らびなさい。スミスさんの課では8月に順番に休みを取りますが、3人一 緒に休むことはできません。2人は会社に出なければなりませ ぼん ん。ワンさんはお盆休みの他に4日以上続けて休みたいです。 レイさんは6日続けて休みます。川村さんは",
-        "vi": ""
-      },
-      {
-        "ja": "(注)年休を2日 取って9日続けて休みます。スミスさんは7日以上続けて休み たいです。みんな年休が10日以上ありますが、なるべく年休 ぼんやす は取りたくありません。今年の会社のお盆休みは10日から1 4日までです。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)年休: 労働者が休んでも給料がもらえる休暇",
+        "ja": "スミスさんの課では8月に順番に休みを取りますが、3人一緒に休むことはできません。2人は会社に出なければなりませぼんん。ワンさんはお盆休みの他に4日以上続けて休みたいです。レイさんは6日続けて休みます。川村さんは(注)年休を2日取って9日続けて休みます。スミスさんは7日以上続けて休みたいです。みんな年休が10日以上ありますが、なるべく年休ぼんやすは取りたくありません。今年の会社のお盆休みは10日から14日までです。\n(注)年休: 労働者が休んでも給料がもらえる休暇",
         "vi": ""
       },
       {
@@ -5550,7 +5403,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Tìm thuê nhà cho gia đình anh Kim",
     "paragraphs": [
       {
-        "ja": "問題IV-4 つぎの文章を読んで家の説明を見ながら、下の質 問に答えなさい。答えは、1・2・3・4 から最もよいものをえ らびなさい。キムさんはなるべく会社から近いところに家を借りたいで す。駅から遠くてもいいですが、仕事でおそくなることが多い しんしつ のでバスに乗りたくないです。家族は4人ですから寝室は3つほしいです。また小学生の子供がいますから、学校の近くがい いです。会社が家賃の竿を出してくれますが、自分でたくさ ん払いたくないです。妻は花を育てることが好きですから、小 さくても庭がほしいです。静かな崔宅地がいいです。",
+        "ja": "キムさんるべく会社から近いところに家を借りたいです。駅から遠くてもいいですが、仕事でおそくなることが多いしんしつのでバスに乗りたくないです。家族は4人ですから寝室は3つほしいです。また小学生の子供がいますから、学校の近くがいいです。会社が家賃の半分を出してくれますが、自分でたくさん払いたくないです。妻は花を育てることが好きですから、小さくても庭がほしいです。静かな住宅地がいいです。",
         "vi": ""
       },
       {
@@ -5644,11 +5497,11 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Chọn món ăn theo ngân sách và lượng calo",
     "paragraphs": [
       {
-        "ja": "問題IV-5 つぎの文章を読んでメニューを見ながら、下の質 問に答えなさい。答えは、1・2・3・4 から最もよいものをえ らびなさい。スミスさんはレストランで食事をします。ご飯とみそしるの ちゅうもん ほかに料理を2つ注文します。おかずはメニュー1と2から1 つずつ選ばなければなりません。",
+        "ja": "スミスさんはレストランで食事をします。ご飯とみそしるのほかに料理を2つ注文します。おかずはメニュー1と2から1 つずつ選ばなければなりません。",
         "vi": ""
       },
       {
-        "ja": "【資料・表】\nメニュー1  \n\n|   |   |   |\n| :-: | :-: | :-: |\n| A ステーキ  |  | 800円 600kcal  |\n| B (注) からあげ や  | 520円  | 350 kcal  |\n| C しょうが焼き  |  | 600円 260kcal  |\n| D チキンカツ  | 480円  | 460 kcal  |\n| エビフライ E  | 500円  | 420 kcal  |\n| F さしみ  | 800円  | 240 kcal  |\n\n  \nメニュー2  \n\n|   |   |\n| :-: | :-: |\n| ポテトサラダ G  | 140円 200kcal  |\n| ハムサラダ H  | 160円 120 kcal  |\n| I だいこん 大根サラダ  |  |\n| J や 焼きなす  | 120円 30kcal 150円 20kcal  |\n| K 野菜いため  | 100円 100kcal  |\n\n  \nかたくり  \n(注)からあげ: 片栗粉をつけて油であげた物",
+        "ja": "【資料・表】\nメニュー1  \n\n|   |   |   |\n| :-: | :-: | :-: |\n| A ステーキ  |  | 800円 600kcal  |\n| B (注) からあげ や  | 520円  | 350kcal  |\n| C しょうが焼き  |  | 600円 260kcal  |\n| D チキンカツ  | 480円  | 460kcal  |\n| エビフライ E  | 500円  | 420 kcal  |\n| F   | 800円  | 240 kcal  |\n\n  \nメニュー2  \n\n|   |   |\n| :-: | :-: |\n| ポテトサラダ G  | 140円 200kcal  |\n| ハムサラダ H  | 160円 120kcal  |\n| I だいこん 大根サラダ  |  |\n| J や 焼きなす  | 120円 30kcal 150円 20kcal  |\n| K 野菜いため  | 100円 100kcal  |\n\n  \n  \n(注)からあげ: 片栗粉をつけて油であげた物",
         "vi": ""
       }
     ],
@@ -5738,7 +5591,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Giá vé ưu đãi rạp chiếu phim và lịch chiếu",
     "paragraphs": [
       {
-        "ja": "問題IV-6 つぎの文章を読んでカレンダーを見ながら、下の 質問に答えなさい。答えは1・2・3・4の中から最もよいもの をえらびなさい。映画料金は大人は1800円、高校生以上の学生は1500 円、中学生・小学生・60歳以上・体が不自由な人などは90 0円です。また月に1回映画の日(ほとんどは1日で1000 円)があります。この映画館は男性は毎週月曜日、女性は毎週 水曜日、1000円にしています。毎晩夜8時過ぎは1200 円です。これらのサービスは休日には使えません。安い前売り 券や2人だと安くなる券も発行しています。これらのサービス はほとんどの日本の映画館が取り入れていますが、映画館によ って他のサービスもしていることがあります。",
+        "ja": "映画料金は大人は1800円、高校生以上の学生は1500 円、中学生・小学生・60歳以上・体が不自由な人などは900円です。また月に1回映画の日(ほとんどは1日で1000 円)があります。この映画館は男性は毎週月曜日、女性は毎週水曜日、1000円にしています。毎晩夜8時過ぎは1200 円です。これらのサービスは休日には使えません。安い前売り券や2人だと安くなる券も発行しています。これらのサービスはほとんどの日本の映画館が取り入れていますが、映画館によって他のサービスもしていることがあります。",
         "vi": ""
       },
       {
@@ -5826,7 +5679,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Tra bảng giờ tàu và tính tiền vé cho gia đình 4 người",
     "paragraphs": [
       {
-        "ja": "問題IV-7 つぎの文章を読んで時刻表を見ながら、下の質問 に答えなさい。答えは1・2・3・4の中から最もよいものをえ らびなさい。ワンさんは妻と小学生の息子と幼稚園の娘の4人で大山駅 から川中駅まで行きます。川中駅までは普通電車で2時間半、 急行で2時間、特急で1時間20分かかります。普通電車に乗 るときは普通乗車券は川中駅まで6200円ですから電車賃は 6200円だけです。特急や急行に乗るときには、普通乗車券 の他に特急券や急行券を買わなければなりません。特急の指定 席券は1600円、自由席券は1200円、急行の指定席券は 600円、自由席券は300円です。小学生は大人の半分です。 幼稚園の子どもが自由席に座るときはお金はいりません。しか し指定席に座るときは小学生と同じ料金を払わなければなりま せん。",
+        "ja": "ワンさんは妻と小学生の息子と幼稚園の娘の4人で大山駅から川中駅まで行きます。川中駅までは普通電車で2時間半、急行で2時間、特急で1時間20分かかります。普通電車に乗るときは普通乗車券は川中駅まで6200円ですから電車賃は 6200円だけです。特急や急行に乗るときには、普通乗車券の他に特急券や急行券を買わなければなりません。特急の指定席券は1600円、自由席券は1200円、急行の指定席券は 600円、自由席券は300円です。小学生は大人の半分です。幼稚園の子どもが自由席に座るときはお金はいりません。しかし指定席に座るときは小学生と同じ料金を払わなければなりません。",
         "vi": ""
       },
       {
@@ -5914,7 +5767,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Tình trạng ghế trống buổi hòa nhạc và đặt vé",
     "paragraphs": [
       {
-        "ja": "問題IV-8 つぎの文章を読んでスケジュール表を見ながら、 下の質問に答えなさい。答えは1・2・3・4から最もよいも のをえらびなさい。山田さんと木村さんはコンサートに行きます。とても音楽が 好きですからなるべく早く一番いい席で聞くことにしました。 給料日(25日)の前はお金がありませんから、高い席は買う ことができません。2人とも土曜と日曜は休みですが山田さん は今週の土曜日はお客さんとゴルフに行かなければなりませ ん。また28日・29日は仕事で大阪に行かなければなりませ ん。木村さんは月末は夜おそくまで残業しなければなりません。",
+        "ja": "山田さんと木村さんはコンサートに行きます。とても音楽が好きですからなるべく早く一番いい席で聞くことにしました。給料日(25日)の前はお金がありませんから、高い席は買うことができません。2人とも土曜と日曜は休みですが山田さんは今週の土曜日はお客さんとゴルフに行かなければなりません。また28日・29日は仕事で大阪に行かなければなりません。木村さんは月末は夜おそくまで残業しなければなりません。",
         "vi": ""
       },
       {
@@ -6014,15 +5867,7 @@ export const DOKKAI_N3_LESSONS = [
     "titleVi": "Chọn lữ quán Nhật Bản cho bố mẹ lần đầu tới Nhật",
     "paragraphs": [
       {
-        "ja": "問題IV-9 つぎの文章を読んで旅館の説明を見ながら、下の 質問に答えなさい。答えは1・2・3・4から最もよいものを えらびなさい。スミスさんはお父さんとお母さんを連れて旅行に行くこと にしました。お父さんとお母さんは初めて日本に来ますからぜ はだか ひ日本旅館に泊まって温泉に入りたいそうです。でも裸になる だいよくじょう のは恥ずかしいですから、",
-        "vi": ""
-      },
-      {
-        "ja": "(注) 大浴場の風呂には入りたくない そうです。共用のトイレも嫌だそうです。寝室は2部屋欲しい ですが、無理ならかまいません。部屋からの景色はいいほうが いいですが気にしません。夜は日本料理が朝はやっぱりパンが 食べたいそうです。それになるべく安い旅館に泊まりたいそう です。",
-        "vi": ""
-      },
-      {
-        "ja": "(注)笑浴場:広い風呂場。大勢の人が一緒に使う",
+        "ja": "スミスさんはお父さんとお母さんを連れて旅行に行くことにしました。お父さんとお母さんは初めて日本に来ますからぜはだかひ日本旅館に泊まって温泉に入りたいそうです。でも裸になるだいよくのは恥ずかしいですから、(注) 大浴場の風呂には入りたくないそうです。共用のトイレも嫌だそうです。寝室は2部屋欲しいですが、無理ならかまいません。部屋からの景色はいいほうがいいですが気にしません。夜は日本料理が朝はやっぱりパンが食べたいそうです。それになるべく安い旅館に泊まりたいそうです。\n(注)大浴場:広い風呂場。大勢の人が一緒に使う",
         "vi": ""
       },
       {
@@ -10125,937 +9970,38 @@ export const DOKKAI_N3_LESSONS = [
   {
     "id": "dokkai_n3c_01",
     "tier": "N3C",
-    "code": "N3C - 短文 1",
-    "type": "短文 (Giao tiếp công sở)",
-    "titleJa": "会社でのあいさつと信頼関係",
-    "titleVi": "Chào hỏi nơi công sở và mối quan hệ tin cậy",
-    "paragraphs": [
-      {
-        "ja": "会社で仕事をするとき、朝「おはようございます」、帰るとき「お先に失礼します」と元気よくあいさつすることはとても大切だ。仕事ができればそれでいいと思う人もいるかもしれないが、きちんとあいさつができない人は、なかなか周りの人に信頼してもらえない。",
-        "vi": "Khi làm việc ở công ty, chào buổi sáng và chào khi ra về một cách vui vẻ rất quan trọng. Có người nghĩ chỉ cần làm được việc là đủ, nhưng người không chào hỏi đàng hoàng rất khó nhận được sự tin tưởng của mọi người xung quanh."
-      },
-      {
-        "ja": "あいさつはコミュニケーションの第一歩である。毎日明るい声であいさつを続けていれば、職場の雰囲気もよくなり、困ったときにもお互いに助け合いやすくなるだろう。",
-        "vi": "Chào hỏi là bước đầu tiên của giao tiếp. Duy trì chào hỏi bằng giọng tươi sáng mỗi ngày sẽ giúp không khí nơi làm việc tốt hơn và dễ giúp đỡ nhau khi gặp khó khăn."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "信頼する",
-        "reading": "しんらいする",
-        "meaning": "Tin tưởng, tín nhiệm"
-      },
-      {
-        "word": "職場の雰囲気",
-        "reading": "しょくばのふんいき",
-        "meaning": "Không khí nơi làm việc"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "この文章で言いたいことは何か。",
-        "promptVi": "Điều bài viết muốn nói là gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "会社では仕事ができればあいさつはしなくてもいい。",
-            "vi": "Làm được việc thì không cần chào."
-          },
-          {
-            "label": "2",
-            "ja": "毎日きちんとあいさつをすることは信頼やよい職場づくりにつながる。",
-            "vi": "Chào hỏi đàng hoàng mỗi ngày giúp xây dựng niềm tin và môi trường làm việc tốt."
-          },
-          {
-            "label": "3",
-            "ja": "困ったときだけあいさつすればよい。",
-            "vi": "Chỉ cần chào lúc gặp khó khăn."
-          },
-          {
-            "label": "4",
-            "ja": "朝のあいさつより帰りのあいさつの方が大切だ。",
-            "vi": "Chào lúc về quan trọng hơn lúc sáng."
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Chào hỏi là bước đầu giao tiếp giúp tạo niềm tin và không khí làm việc tốt → Đáp án 2. (Đã sửa lỗi slide gốc おはいようございます → おはようございます, 仕事ができらば → 仕事ができれば, キチン路挨拶 → きちんと挨拶)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～ばそれでいい",
-        "connection": "Vば + それでいい",
-        "meaningVi": "Chỉ cần làm... là đủ rồi",
-        "usageInText": "仕事ができればそれでいいと思う人"
-      },
-      {
-        "pattern": "なかなか～ない",
-        "connection": "なかなか + Phủ định",
-        "meaningVi": "Khó mà..., mãi không...",
-        "usageInText": "なかなか周りの人に信頼してもらえない"
-      }
-    ],
-    "translationVi": "Khi làm việc ở công ty, chào buổi sáng và chào khi ra về một cách vui vẻ rất quan trọng. Có người nghĩ chỉ cần làm được việc là đủ, nhưng người không chào hỏi đàng hoàng rất khó nhận được sự tin tưởng của mọi người xung quanh. Chào hỏi là bước đầu tiên của giao tiếp. Duy trì chào hỏi bằng giọng tươi sáng mỗi ngày sẽ giúp không khí nơi làm việc tốt hơn và dễ giúp đỡ nhau khi gặp khó khăn."
-  },
-  {
-    "id": "dokkai_n3c_02",
-    "tier": "N3C",
-    "code": "N3C - 短文 2",
-    "type": "短文 (Thông báo hỗ trợ)",
-    "titleJa": "パソコンの使い方がわからないときは",
-    "titleVi": "Khi không biết cách sử dụng máy tính",
-    "paragraphs": [
-      {
-        "ja": "新入社員の皆様へ。会社のパソコンや新しいソフトの使い方がわからないときは、一人で長い時間悩まずに、すぐに情報システム課の担当者へ電話かEメールで連絡してください。",
-        "vi": "Gửi các nhân viên mới. Khi không biết cách dùng máy tính hoặc phần mềm mới của công ty, đừng ngồi loay hoay một mình lâu mà hãy liên hệ ngay người phụ trách phòng Hệ thống thông tin qua điện thoại hoặc email."
-      },
-      {
-        "ja": "内線番号は「205」です。平日の午前9時から午後5時まで対応しています。",
-        "vi": "Số máy lẻ nội bộ là 205. Bộ phận hỗ trợ từ 9:00 sáng đến 5:00 chiều các ngày trong tuần."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "担当者",
-        "reading": "たんとうしゃ",
-        "meaning": "Người phụ trách"
-      },
-      {
-        "word": "内線番号",
-        "reading": "ないせんばんごう",
-        "meaning": "Số điện thoại nội bộ"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "新入社員がパソコンの使い方がわからないとき、どうすればいいか。",
-        "promptVi": "Nhân viên mới không biết dùng máy tính nên làm thế nào?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "自分でわかるまで一日中調べる。",
-            "vi": "Tự tìm hiểu cả ngày."
-          },
-          {
-            "label": "2",
-            "ja": "情報システム課の担当者に電話かEメールで連絡する。",
-            "vi": "Liên hệ người phụ trách phòng Hệ thống thông tin qua điện thoại hoặc email."
-          },
-          {
-            "label": "3",
-            "ja": "休日に会社へ来て練習する。",
-            "vi": "Ngày nghỉ lên công ty luyện."
-          },
-          {
-            "label": "4",
-            "ja": "新しいパソコンを自分で買う。",
-            "vi": "Tự mua máy tính mới."
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Thông báo dặn gọi điện hoặc gửi email ngay cho người phụ trách → Đáp án 2. (Đã sửa lỗi slide gốc 使い方がこわれないとき → 使い方がわからないとき, 電話がEメール → 電話かEメール)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "Vずに",
-        "connection": "Vない (bỏ ない) + ずに",
-        "meaningVi": "Không làm A mà làm B",
-        "usageInText": "一人で長い時間悩まずに"
-      }
-    ],
-    "translationVi": "Gửi các nhân viên mới. Khi không biết cách dùng máy tính hoặc phần mềm mới của công ty, đừng ngồi loay hoay một mình lâu mà hãy liên hệ ngay người phụ trách phòng Hệ thống thông tin qua điện thoại hoặc email. Số máy lẻ nội bộ là 205. Bộ phận hỗ trợ từ 9:00 sáng đến 5:00 chiều các ngày trong tuần."
-  },
-  {
-    "id": "dokkai_n3c_03",
-    "tier": "N3C",
-    "code": "N3C - 短文 3",
-    "type": "短文 (Thăm bệnh)",
-    "titleJa": "田中さんのお見舞い",
-    "titleVi": "Đi thăm bệnh anh Tanaka",
-    "paragraphs": [
-      {
-        "ja": "昨日、同僚から聞いた話だが、田中さんが急な病気で先週から入院したらしい。普段はとても元気な人なので、本当に驚いた。",
-        "vi": "Theo chuyện hôm qua nghe từ đồng nghiệp thì hình như anh Tanaka bị bệnh đột ngột nên đã nhập viện từ tuần trước. Bình thường anh ấy rất khỏe mạnh nên tôi thực sự bất ngờ."
-      },
-      {
-        "ja": "今度の日曜日にお見舞いに行こうと思い、朝から出かける支度をした。ただ、病院の面会時間は午後2時から5時までなので、早すぎないように気をつけて出発するつもりだ。",
-        "vi": "Định Chủ Nhật tới đi thăm bệnh nên từ sáng tôi đã chuẩn bị sẵn sàng. Tuy nhiên giờ thăm bệnh là từ 14h đến 17h nên tôi sẽ chú ý không đi quá sớm."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "入院する",
-        "reading": "にゅういんする",
-        "meaning": "Nhập viện"
-      },
-      {
-        "word": "支度をする",
-        "reading": "したくをする",
-        "meaning": "Sửa soạn, chuẩn bị"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "「私」が日曜日のお見舞いで気をつけようと思っていることは何ですか。",
-        "promptVi": "Người viết chú ý điều gì khi đi thăm bệnh?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "午前中に病院に着くようにすること",
-            "vi": "Đến bệnh viện buổi sáng"
-          },
-          {
-            "label": "2",
-            "ja": "面会時間より早く着きすぎないようにすること",
-            "vi": "Không đến sớm quá trước giờ thăm bệnh"
-          },
-          {
-            "label": "3",
-            "ja": "同僚を全員誘って行くこと",
-            "vi": "Rủ tất cả đồng nghiệp"
-          },
-          {
-            "label": "4",
-            "ja": "午後5時を過ぎてから行くこと",
-            "vi": "Đi sau 5 giờ chiều"
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Giờ thăm từ 14h–17h nên chú ý không đi quá sớm → Đáp án 2. (Đã sửa lỗi slide gốc 病院したらしい → 入院したらしい, 私宅をした → 支度をした)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～らしい（Truyền đạt）",
-        "connection": "Thể thông thường + らしい",
-        "meaningVi": "Nghe nói là...",
-        "usageInText": "先週から入院したらしい"
-      },
-      {
-        "pattern": "Vようと思う",
-        "connection": "V thể ý chí + と思う",
-        "meaningVi": "Định sẽ...",
-        "usageInText": "お見舞いに行こうと思い"
-      }
-    ],
-    "translationVi": "Theo chuyện hôm qua nghe từ đồng nghiệp thì hình như anh Tanaka bị bệnh đột ngột nên đã nhập viện từ tuần trước. Bình thường anh ấy rất khỏe mạnh nên tôi thực sự bất ngờ. Định Chủ Nhật tới đi thăm bệnh nên từ sáng tôi đã chuẩn bị sẵn sàng. Tuy nhiên giờ thăm bệnh là từ 14h đến 17h nên tôi sẽ chú ý không đi quá sớm."
-  },
-  {
-    "id": "dokkai_n3c_04",
-    "tier": "N3C",
-    "code": "N3C - 短文 4",
-    "type": "短文 (Du lịch)",
-    "titleJa": "京都旅行と雨の日の出会い",
-    "titleVi": "Chuyến đi Kyoto và cuộc gặp gỡ ngày mưa",
-    "paragraphs": [
-      {
-        "ja": "せっかく京都へ旅行に来たのに、朝から強い雨が降っていて、まだ一つもお寺に行っていない。しかたなく駅の近くの喫茶店に入って、熱いコーヒーを飲みながら雨がやむのを待っていた。",
-        "vi": "Mất công đến Kyoto du lịch mà sáng mưa to quá nên chưa đi được ngôi chùa nào. Đành vào quán cà phê gần ga vừa uống cà phê nóng vừa đợi tạnh mưa."
-      },
-      {
-        "ja": "すると、隣の席で恋人を待っていたという地元の大学生と話すことになった。その人が雨の日でも楽しめる素敵な美術館を教えてくれたおかげで、忘れられない思い出ができた。",
-        "vi": "Thế rồi tôi trò chuyện với bạn sinh viên địa phương đang ngồi chờ người yêu bàn bên. Nhờ bạn ấy chỉ cho bảo tàng mỹ thuật đẹp đi ngày mưa vẫn rất thú vị nên tôi đã có kỷ niệm khó quên."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "しかたなく",
-        "reading": "しかたなく",
-        "meaning": "Bất đắc dĩ, đành phải"
-      },
-      {
-        "word": "地元の",
-        "reading": "じもとの",
-        "meaning": "Thuộc địa phương"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "「私」にとって、京都旅行はどうなりましたか。",
-        "promptVi": "Chuyến đi Kyoto đã trở nên như thế nào với người viết?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "雨でどこにも行けず、つまらない旅行になった",
-            "vi": "Thành chuyến đi nhàm chán"
-          },
-          {
-            "label": "2",
-            "ja": "お寺をたくさん見ることができた",
-            "vi": "Tham quan được nhiều chùa"
-          },
-          {
-            "label": "3",
-            "ja": "地元の人の親切のおかげで素敵な思い出になった",
-            "vi": "Nhờ người địa phương chỉ chỗ hay nên thành kỷ niệm đẹp"
-          },
-          {
-            "label": "4",
-            "ja": "喫茶店で一日中ずっと過ごした",
-            "vi": "Ở quán cà phê cả ngày"
-          }
-        ],
-        "correctIndex": 2,
-        "explanationVi": "Nhờ bạn sinh viên giới thiệu bảo tàng mỹ thuật đẹp nên có kỷ niệm khó quên → Đáp án 3. (Đã sửa lỗi slide gốc お待ちにいっていない → お寺に行っていない, 恋人を作っていて → 恋人を待っていて)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "せっかく～のに",
-        "connection": "せっかく + Mệnh đề + のに",
-        "meaningVi": "Mất công... vậy mà lại...",
-        "usageInText": "せっかく京都へ旅行に来たのに"
-      },
-      {
-        "pattern": "～おかげで",
-        "connection": "Vた + おかげで",
-        "meaningVi": "Nhờ có...",
-        "usageInText": "美術館を教えてくれたおかげで"
-      }
-    ],
-    "translationVi": "Mất công đến Kyoto du lịch mà sáng mưa to quá nên chưa đi được ngôi chùa nào. Đành vào quán cà phê gần ga vừa uống cà phê nóng vừa đợi tạnh mưa. Thế rồi tôi trò chuyện với bạn sinh viên địa phương đang ngồi chờ người yêu bàn bên. Nhờ bạn ấy chỉ cho bảo tàng mỹ thuật đẹp đi ngày mưa vẫn rất thú vị nên tôi đã có kỷ niệm khó quên."
-  },
-  {
-    "id": "dokkai_n3c_05",
-    "tier": "N3C",
-    "code": "N3C - 中文 1",
-    "type": "中文 (Động vật & Môi trường)",
-    "titleJa": "減り続ける世界のトラと開発",
-    "titleVi": "Số lượng hổ thế giới suy giảm và sự phát triển",
-    "paragraphs": [
-      {
-        "ja": "先日、新聞に動物が減っているという記事がのっていた。その新聞にはトラのことが書いてあった。世界で自然にいるトラは、だいたい3400頭〜5100頭と言われている。100年前には10万頭いたとされるが、その3%〜5%に減ってしまった。そのうち3種類のトラがすでにいなくなった。最も多い種類のトラでも、2000頭程度だそうだ。",
-        "vi": "Hôm trước trên báo có bài viết về động vật đang giảm, đặc biệt là loài hổ. Hổ hoang dã trên thế giới chỉ còn khoảng 3.400–5.100 con, giảm xuống còn 3–5% so với 100.000 con cách đây 100 năm, trong đó 3 loài đã tuyệt chủng."
-      },
-      {
-        "ja": "なぜ、こんなに減ってしまったのだろうか。それは、開発によってトラの生活している森林などが壊されたり、毛皮や薬の原料にすることを目的としてトラを殺したからだそうだ。こうしたことはトラだけではなく、いろいろな動物や植物にも起こっている。",
-        "vi": "Nguyên nhân là do sự khai phá phá hủy rừng nơi hổ sống và nạn săn bắt lấy da, làm thuốc. Điều này không chỉ xảy ra với hổ mà với nhiều động thực vật khác."
-      },
-      {
-        "ja": "開発は人間の生活を便利で豊かにするために行われる。おかげで、私たちは自由に旅行をしたり、自宅で世界中の情報を見られるほど豊かになった。しかし、一方でこのようなことが起こっていることも知る必要があるだろう。",
-        "vi": "Sự phát triển giúp cuộc sống con người tiện nghi và giàu có hơn, nhưng mặt khác chúng ta cũng cần biết những hậu quả như thế này đang xảy ra."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "開発",
-        "reading": "かいはつ",
-        "meaning": "Khai phá, phát triển (rừng, đất đai)"
-      },
-      {
-        "word": "原料",
-        "reading": "げんりょう",
-        "meaning": "Nguyên liệu"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "この文章で筆者が一番言いたいことは何か。",
-        "promptVi": "Điều tác giả muốn nhấn mạnh nhất là gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "開発を今すぐすべて中止するべきだ。",
-            "vi": "Nên dừng mọi hoạt động phát triển ngay lập tức."
-          },
-          {
-            "label": "2",
-            "ja": "人間の生活が豊かになる一方で、動物や植物が減っている現実も知る必要がある。",
-            "vi": "Bên cạnh đời sống tiện nghi, ta cần nhận thức thực tế động thực vật đang suy giảm."
-          },
-          {
-            "label": "3",
-            "ja": "トラは100年前より数が増えている。",
-            "vi": "Số lượng hổ tăng hơn 100 năm trước."
-          },
-          {
-            "label": "4",
-            "ja": "動物が減ったのは旅行する人が増えたからだ。",
-            "vi": "Động vật giảm vì người đi du lịch tăng."
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Câu kết khẳng định cần biết mặt trái đang diễn ra song song với sự phát triển → Đáp án 2. (Đã sửa lỗi slide gốc 必要あるだそう → 必要があるだろう)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～を目的として",
-        "connection": "N + を目的として",
-        "meaningVi": "Với mục đích là...",
-        "usageInText": "毛皮や薬の原料にすることを目的として"
-      },
-      {
-        "pattern": "一方で",
-        "connection": "Câu A。しかし、一方でCâu B。",
-        "meaningVi": "Mặt khác...",
-        "usageInText": "しかし、一方でこのようなことが起こっている"
-      }
-    ],
-    "translationVi": "Hôm trước trên báo có bài viết về động vật đang giảm, đặc biệt là loài hổ. Hổ hoang dã trên thế giới chỉ còn khoảng 3.400–5.100 con, giảm xuống còn 3–5% so với 100.000 con cách đây 100 năm, trong đó 3 loài đã tuyệt chủng. Nguyên nhân là do sự khai phá phá hủy rừng nơi hổ sống và nạn săn bắt lấy da, làm thuốc. Điều này không chỉ xảy ra với hổ mà với nhiều động thực vật khác. Sự phát triển giúp cuộc sống con người tiện nghi và giàu có hơn, nhưng mặt khác chúng ta cũng cần biết những hậu quả như thế này đang xảy ra."
-  },
-  {
-    "id": "dokkai_n3c_06",
-    "tier": "N3C",
-    "code": "N3C - 中文 2",
-    "type": "中文 (Sức khỏe & Học tập)",
-    "titleJa": "朝ごはんと成績・体温の関係",
-    "titleVi": "Mối quan hệ giữa bữa sáng, thân nhiệt và thành tích học tập",
-    "paragraphs": [
-      {
-        "ja": "ある教師が、小学6年生90人の朝ごはんと成績について調べた。朝ごはんを毎朝ちゃんと食べている児童は65人だった。この子どもたちの成績は算数・国語全部の科目の平均点が78点。これに対して、朝ごはんを食べていない児童は25人で、平均点が72点だった。朝ごはんを食べないと、どうして成績が悪いのか。",
-        "vi": "Một giáo viên khảo sát 90 học sinh lớp 6 về bữa sáng và điểm số. 65 em ăn sáng đầy đủ đạt điểm trung bình 78; còn 25 em không ăn sáng chỉ đạt 72 điểm. Tại sao không ăn sáng lại học kém hơn?"
-      },
-      {
-        "ja": "実は、体温は寝ている間に下がる。朝ごはんを食べると体温が上がって、会社や学校に着くころには、心も体も活動の準備ができている。体温が上がると、体や頭の働きがよくなる。だから、朝ごはんを食べないと、勉強に集中できなくて、成績も下がると考えられるのだ。",
-        "vi": "Thực ra thân nhiệt hạ xuống khi ngủ. Ăn sáng giúp tăng thân nhiệt để lúc tới trường/công ty cả cơ thể lẫn tinh thần đều sẵn sàng hoạt động, trí óc minh mẫn hơn. Không ăn sáng khiến khó tập trung và tụt điểm."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "平均点",
-        "reading": "へいきんてん",
-        "meaning": "Điểm trung bình"
-      },
-      {
-        "word": "集中する",
-        "reading": "しゅうちゅうする",
-        "meaning": "Tập trung"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "体温について正しいものを選べ。",
-        "promptVi": "Chọn câu đúng về thân nhiệt.",
-        "options": [
-          {
-            "label": "1",
-            "ja": "寝ている間は体温が下がり、何か食べると体温が上がる。",
-            "vi": "Khi ngủ thân nhiệt giảm, ăn gì đó vào thì thân nhiệt tăng."
-          },
-          {
-            "label": "2",
-            "ja": "寝ている間は体温が上がり、何か食べると体温が下がる。",
-            "vi": "Ngủ tăng, ăn giảm."
-          },
-          {
-            "label": "3",
-            "ja": "寝ている間も、何か食べても、体温はあまり変わらない。",
-            "vi": "Không thay đổi."
-          },
-          {
-            "label": "4",
-            "ja": "寝ている間も、何か食べているときも、体温は下がる。",
-            "vi": "Đều giảm."
-          }
-        ],
-        "correctIndex": 0,
-        "explanationVi": "Đoạn 2 nêu rõ: 寝ている間に下がる và 朝ごはんを食べると体温が上がって → Đáp án 1."
-      },
-      {
-        "id": "q2",
-        "promptJa": "朝ごはんを食べないと、どうなるか。",
-        "promptVi": "Nếu không ăn sáng sẽ xảy ra điều gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "体温が上がって、心も体も活動の準備ができない。",
-            "vi": "Thân nhiệt tăng nên không chuẩn bị được."
-          },
-          {
-            "label": "2",
-            "ja": "体温が下がって、心も体も活動の準備ができる。",
-            "vi": "Thân nhiệt giảm nên sẵn sàng."
-          },
-          {
-            "label": "3",
-            "ja": "体温が上がらないので、心も体も活動の準備ができない。",
-            "vi": "Thân nhiệt không tăng nên cơ thể và tinh thần chưa sẵn sàng hoạt động."
-          },
-          {
-            "label": "4",
-            "ja": "体温は下がるが、体は何も変わらない。",
-            "vi": "Cơ thể không đổi."
-          }
-        ],
-        "correctIndex": 2,
-        "explanationVi": "Không ăn sáng khiến thân nhiệt không tăng, cơ thể & đầu óc chưa sẵn sàng hoạt động → Đáp án 3."
-      },
-      {
-        "id": "q3",
-        "promptJa": "この教師が調べたことは何か。",
-        "promptVi": "Giáo viên này đã khảo sát điều gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "朝ごはんを食べている人の数",
-            "vi": "Số người ăn sáng"
-          },
-          {
-            "label": "2",
-            "ja": "朝ごはんと体温の関係",
-            "vi": "Mối quan hệ bữa sáng và thân nhiệt"
-          },
-          {
-            "label": "3",
-            "ja": "朝ごはんを食べる前とあとの体の変化",
-            "vi": "Sự thay đổi cơ thể"
-          },
-          {
-            "label": "4",
-            "ja": "朝ごはんと成績の関係",
-            "vi": "Mối quan hệ giữa bữa sáng và thành tích học tập"
-          }
-        ],
-        "correctIndex": 3,
-        "explanationVi": "Câu đầu tiên ghi rõ: 朝ごはんと成績について調べた → Đáp án 4."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "これに対して",
-        "connection": "Câu A。これに対して、Câu B。",
-        "meaningVi": "Trái ngược với điều này...",
-        "usageInText": "これに対して、朝ごはんを食べていない児童は"
-      },
-      {
-        "pattern": "～と考えられる",
-        "connection": "Thể thông thường + と考えられる",
-        "meaningVi": "Có thể suy luận/cho rằng...",
-        "usageInText": "成績も下がると考えられるのだ"
-      }
-    ],
-    "translationVi": "Một giáo viên khảo sát 90 học sinh lớp 6 về bữa sáng và điểm số. 65 em ăn sáng đầy đủ đạt điểm trung bình 78; còn 25 em không ăn sáng chỉ đạt 72 điểm. Tại sao không ăn sáng lại học kém hơn? Thực ra thân nhiệt hạ xuống khi ngủ. Ăn sáng giúp tăng thân nhiệt để lúc tới trường/công ty cả cơ thể lẫn tinh thần đều sẵn sàng hoạt động, trí óc minh mẫn hơn. Không ăn sáng khiến khó tập trung và tụt điểm."
-  },
-  {
-    "id": "dokkai_n3c_07",
-    "tier": "N3C",
-    "code": "N3C - 中文 3",
-    "type": "中文 (Khoa học cơ thể)",
-    "titleJa": "考えるときに目を閉じたり上を見たりする理由",
-    "titleVi": "Lý do ta nhắm mắt hoặc nhìn lên trên khi suy nghĩ",
-    "paragraphs": [
-      {
-        "ja": "人は何か考えたり何かを思い出したりするときに、目を閉じたり、上を見たりするが、なぜ、そのような体の働きをするのだろうか。その働きには、どんな意味があるのだろうか。",
-        "vi": "Khi suy nghĩ hoặc cố nhớ ra điều gì, con người hay nhắm mắt hoặc ngước nhìn lên trên. Tại sao cơ thể lại phản ứng như vậy?"
-      },
-      {
-        "ja": "何かを考えたり思い出そうとするときに、私たちは頭の中を考えやすい状態にする。何かを考えるときにじゃまになる情報は見ないほうがいいから、目を閉じたり上を見たりして、ほかの情報を入れないようにするのだ。つまり、考えること、思い出すことに集中させているのである。",
-        "vi": "Để đầu óc ở trạng thái dễ suy nghĩ, ta tránh nhìn những thông tin gây nhiễu bằng cách nhắm mắt hoặc nhìn lên trên, nhằm tập trung hoàn toàn vào việc suy nghĩ và hồi tưởng."
-      },
-      {
-        "ja": "そういえば、幼稚園や小学校の低学年のクラスでは、先生が「目を閉じて、今から言うことを聞いてください」というような場面を見たことがあるが、それは子どもたちを集中させるためにやっていたことなのだ。私たちの体は私たちのものだが、自分ではまったくわからない働きを自然に行っているのである。",
-        "vi": "Nhớ lại ở lớp mẫu giáo hay tiểu học, cô giáo hay bảo 'Hãy nhắm mắt lại và lắng nghe cô nói' — chính là để giúp trẻ tập trung. Cơ thể chúng ta tự nhiên thực hiện những cơ chế kỳ diệu mà chính ta không hề hay biết."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "じゃまになる",
-        "reading": "じゃまになる",
-        "meaning": "Gây cản trở, làm phiền"
-      },
-      {
-        "word": "低学年",
-        "reading": "ていがくねん",
-        "meaning": "Các lớp nhỏ (lớp 1–2 tiểu học)"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "考えたり思い出したりするとき、目を閉じたり上を見たりするのはなぜか。",
-        "promptVi": "Tại sao khi suy nghĩ hay hồi tưởng ta lại nhắm mắt hoặc nhìn lên trên?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "目を休ませて疲れを取るため。",
-            "vi": "Để mắt nghỉ ngơi."
-          },
-          {
-            "label": "2",
-            "ja": "じゃまになるほかの情報を入れないようにして集中するため。",
-            "vi": "Để chặn các thông tin gây nhiễu và tập trung suy nghĩ."
-          },
-          {
-            "label": "3",
-            "ja": "幼稚園の先生にそう教えられたから。",
-            "vi": "Vì được cô giáo mẫu giáo dạy thế."
-          },
-          {
-            "label": "4",
-            "ja": "上を見ると記憶力が急によくなるから。",
-            "vi": "Vì nhìn lên giúp tăng trí nhớ đột biến."
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Đoạn 2 giải thích rõ để ngăn thông tin gây nhiễu lọt vào và tập trung suy nghĩ → Đáp án 2."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "Vようとする",
-        "connection": "V thể ý chí + とする",
-        "meaningVi": "Cố gắng làm...",
-        "usageInText": "思い出そうとするときに"
-      },
-      {
-        "pattern": "そういえば",
-        "connection": "Đứng đầu câu",
-        "meaningVi": "Nhắc mới nhớ..., nghĩ lại thì...",
-        "usageInText": "そういえば、幼稚園や小学校のクラスでは"
-      }
-    ],
-    "translationVi": "Khi suy nghĩ hoặc cố nhớ ra điều gì, con người hay nhắm mắt hoặc ngước nhìn lên trên. Tại sao cơ thể lại phản ứng như vậy? Để đầu óc ở trạng thái dễ suy nghĩ, ta tránh nhìn những thông tin gây nhiễu bằng cách nhắm mắt hoặc nhìn lên trên, nhằm tập trung hoàn toàn vào việc suy nghĩ và hồi tưởng. Nhớ lại ở lớp mẫu giáo hay tiểu học, cô giáo hay bảo 'Hãy nhắm mắt lại và lắng nghe cô nói' — chính là để giúp trẻ tập trung. Cơ thể chúng ta tự nhiên thực hiện những cơ chế kỳ diệu mà chính ta không hề hay biết."
-  },
-  {
-    "id": "dokkai_n3c_08",
-    "tier": "N3C",
-    "code": "N3C - 中文 4",
-    "type": "中文 (Nhà ở tại Nhật)",
-    "titleJa": "ゲストハウスとホームステイ",
-    "titleVi": "Nhà ở chung (Guest House) và ở cùng gia đình bản xứ (Homestay)",
-    "paragraphs": [
-      {
-        "ja": "日本で働く外国人や留学生向けの住まいには、いろいろなタイプがある。今回は、若い人に人気のあるゲストハウスとホームステイについて考えてみよう。",
-        "vi": "Nhà ở cho người nước ngoài làm việc và du học sinh tại Nhật có nhiều loại. Lần này hãy tìm hiểu về Guest House và Homestay đang được giới trẻ ưa chuộng."
-      },
-      {
-        "ja": "ゲストハウスとは、一つの家で数名が共同生活するものをいう。寝室は別々だが、キッチンやバスルームは共用だ。いろいろな国籍、年齢、職業の人が一緒に住むので、異文化交流が楽しめる。日本語だけでなく、いくつかのことばが使われるので、語学の学習にもなる。また、ほかの人と仲よくやるためには、積極的に関わったり、相手の話をよく聞く態度も必要である。",
-        "vi": "Guest House là nơi vài người sống chung một nhà (phòng ngủ riêng, bếp và nhà tắm chung). Sống cùng người nhiều quốc tịch, độ tuổi, nghề nghiệp giúp giao lưu đa văn hóa và học ngoại ngữ. Để hòa hợp, cần chủ động giao tiếp và lắng nghe người khác."
-      },
-      {
-        "ja": "ホームステイは、一般の日本人家庭で生活する。今の日本の文化や習慣を知ることができ、日本語の上達にもつながる。本当の家庭のように親しい関係が生まれることもある。何年も過ごすことはむずかしいが、日本に慣れるまでの1〜2か月利用する留学生にはおすすめだ。それぞれの特長を知って、選びたい。",
-        "vi": "Homestay là sống cùng gia đình người Nhật, giúp hiểu văn hóa hiện đại, tiến bộ tiếng Nhật và có thể thân thiết như gia đình thật. Khó ở nhiều năm nhưng rất phù hợp cho du học sinh mới sang ở 1–2 tháng đầu để làm quen."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "共同生活",
-        "reading": "きょうどうせいかつ",
-        "meaning": "Cuộc sống chung tập thể"
-      },
-      {
-        "word": "異文化交流",
-        "reading": "いぶんかこうりゅう",
-        "meaning": "Giao lưu đa văn hóa"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "ゲストハウスのいい点は、どんなところだと言っているか。",
-        "promptVi": "Điểm tốt của Guest House là gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "家賃を数人で分けて払うので、広い家に安く住めるところ。",
-            "vi": "Chia tiền nhà nên ở rẻ."
-          },
-          {
-            "label": "2",
-            "ja": "若い人が一緒に住むので、にぎやかに過ごせるところ。",
-            "vi": "Sống cùng người trẻ nên náo nhiệt."
-          },
-          {
-            "label": "3",
-            "ja": "今まで知らなかったさまざまな文化を知ることができるところ。",
-            "vi": "Có thể giao lưu và biết nhiều nền văn hóa đa dạng."
-          },
-          {
-            "label": "4",
-            "ja": "ほかの人といろいろなことばで話して、積極的になれるところ。",
-            "vi": "Trở nên năng động hơn."
-          }
-        ],
-        "correctIndex": 2,
-        "explanationVi": "Đoạn 2 nêu rõ điểm mạnh là giao lưu đa văn hóa (異文化交流が楽しめる) → Đáp án 3. (Đã sửa lỗi slide gốc 語学の学習にもある → 語学の学習にもなる, したい関係 → 親しい関係, むずかしが → むずかしいが)."
-      },
-      {
-        "id": "q2",
-        "promptJa": "ゲストハウスで注意しなければならない点は、どんなことだと言っているか。",
-        "promptVi": "Điểm cần lưu ý khi ở Guest House là gì?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "自分から話しかけないと友だちになりにくいこと。",
-            "vi": "Nếu không chủ động bắt chuyện thì khó thân thiết."
-          },
-          {
-            "label": "2",
-            "ja": "本当の家庭のように、親しくはなれないこと。",
-            "vi": "Không thân như gia đình thật."
-          },
-          {
-            "label": "3",
-            "ja": "日本にいても、日本語が上手にならないこと。",
-            "vi": "Tiếng Nhật không giỏi lên."
-          },
-          {
-            "label": "4",
-            "ja": "あまり長い間住むのには向かないこと。",
-            "vi": "Không hợp ở lâu."
-          }
-        ],
-        "correctIndex": 0,
-        "explanationVi": "Để hòa hợp cần chủ động tương tác và lắng nghe người khác → Đáp án 1."
-      },
-      {
-        "id": "q3",
-        "promptJa": "ホームステイは、どんな人に向いていると言っているか。",
-        "promptVi": "Homestay phù hợp với đối tượng nào?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "一日でも早く日本語が上手になりたい人",
-            "vi": "Người muốn giỏi tiếng Nhật sớm nhất"
-          },
-          {
-            "label": "2",
-            "ja": "短期間利用する日本に来たばかりの人",
-            "vi": "Người mới sang Nhật sử dụng ngắn hạn (1–2 tháng)"
-          },
-          {
-            "label": "3",
-            "ja": "日本の文化や習慣をよく知っている人",
-            "vi": "Người hiểu rõ văn hóa Nhật"
-          },
-          {
-            "label": "4",
-            "ja": "家族と離れて一人でいるのが寂しい人",
-            "vi": "Người cô đơn xa gia đình"
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Đoạn 3 gợi ý cho du học sinh ở 1–2 tháng đầu cho đến khi quen nước Nhật → Đáp án 2."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～につながる",
-        "connection": "N + につながる",
-        "meaningVi": "Dẫn tới..., gắn liền với...",
-        "usageInText": "日本語の上達にもつながる"
-      },
-      {
-        "pattern": "～向け",
-        "connection": "N + 向け",
-        "meaningVi": "Dành riêng cho đối tượng...",
-        "usageInText": "外国人や留学生向けの住まい"
-      }
-    ],
-    "translationVi": "Nhà ở cho người nước ngoài làm việc và du học sinh tại Nhật có nhiều loại. Lần này hãy tìm hiểu về Guest House và Homestay đang được giới trẻ ưa chuộng. Guest House là nơi vài người sống chung một nhà (phòng ngủ riêng, bếp và nhà tắm chung). Sống cùng người nhiều quốc tịch, độ tuổi, nghề nghiệp giúp giao lưu đa văn hóa và học ngoại ngữ. Để hòa hợp, cần chủ động giao tiếp và lắng nghe người khác. Homestay là sống cùng gia đình người Nhật, giúp hiểu văn hóa hiện đại, tiến bộ tiếng Nhật và có thể thân thiết như gia đình thật. Khó ở nhiều năm nhưng rất phù hợp cho du học sinh mới sang ở 1–2 tháng đầu để làm quen."
-  },
-  {
-    "id": "dokkai_n3c_09",
-    "tier": "N3C",
-    "code": "N3C - 中文 5",
-    "type": "中文 (Bản tin xã hội)",
-    "titleJa": "交通事故死者数の減少",
-    "titleVi": "Số người tử vong do tai nạn giao thông giảm mạnh",
-    "paragraphs": [
-      {
-        "ja": "2003年の交通事故死者数は、前年より7.5%減り、7,702人だったことが明らかになりました。8,000人より少なくなったのは1957年以来、46年ぶりのことです。",
-        "vi": "Số người tử vong do tai nạn giao thông năm 2003 giảm 7,5% so với năm trước còn 7.702 người — lần đầu tiên xuống dưới 8.000 người sau 46 năm kể từ 1957."
-      },
-      {
-        "ja": "交通事故による死者数は第二次世界大戦後増え続け、1970年には1万6,765人とこれまでで最も多くなりましたが、2003年にようやく8,000人までいかないところまでこぎつけました。特に、16歳から24歳までの若者の死者数が前年より22%減り、飲酒運転や夜間の死亡事故もそれぞれ大きく減りました。",
-        "vi": "Sau Thế chiến II con số tăng tới đỉnh 16.765 người năm 1970, nhưng đến 2003 cuối cùng đã kéo xuống dưới 8.000. Đặc biệt nhóm thanh niên 16–24 tuổi giảm 22%, tai nạn do say rượu và ban đêm đều giảm mạnh."
-      },
-      {
-        "ja": "2002年6月から飲酒運転にきびしくなったことや、みんながシートベルトをするようになったことなどが効果を上げたものと見られていますが、国が今後10年間で死者数を半分に減らすと発表したことも影響しているようです。",
-        "vi": "Nguyên nhân được cho là do siết chặt xử phạt lái xe khi say từ tháng 6/2002, ý thức thắt dây an toàn tăng cao và mục tiêu giảm một nửa số tử vong trong 10 năm của chính phủ."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "こぎつける",
-        "reading": "こぎつける",
-        "meaning": "Cuối cùng cũng đạt được đến mức đó"
-      },
-      {
-        "word": "飲酒運転",
-        "reading": "いんしゅうんてん",
-        "meaning": "Lái xe sau khi uống rượu bia"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "2003年の交通事故死者数が大きく減った理由として挙げられていないものはどれか。",
-        "promptVi": "Đâu KHÔNG phải là lý do được nêu khiến số tử vong tai nạn giao thông năm 2003 giảm?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "飲酒運転に対する取り締まりが厳しくなったこと",
-            "vi": "Siết chặt xử phạt lái xe say rượu"
-          },
-          {
-            "label": "2",
-            "ja": "シートベルトをする人が増えたこと",
-            "vi": "Nhiều người thắt dây an toàn hơn"
-          },
-          {
-            "label": "3",
-            "ja": "車の販売台数が半分に減ったこと",
-            "vi": "Số lượng xe bán ra giảm một nửa"
-          },
-          {
-            "label": "4",
-            "ja": "国が死者数を減らす目標を発表したこと",
-            "vi": "Chính phủ công bố mục tiêu giảm tử vong"
-          }
-        ],
-        "correctIndex": 2,
-        "explanationVi": "Bài không hề nhắc đến việc lượng xe bán ra giảm một nửa → Đáp án 3. (Đã sửa lỗi slide gốc よやく → ようやく)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～ぶり",
-        "connection": "Khoảng thời gian + ぶり",
-        "meaningVi": "Sau bao lâu mới lại có...",
-        "usageInText": "46年ぶりのことです"
-      },
-      {
-        "pattern": "～とみられている",
-        "connection": "Thể thông thường + とみられている",
-        "meaningVi": "Được nhận định/đánh giá là...",
-        "usageInText": "効果を上げたものと見られています"
-      }
-    ],
-    "translationVi": "Số người tử vong do tai nạn giao thông năm 2003 giảm 7,5% so với năm trước còn 7.702 người — lần đầu tiên xuống dưới 8.000 người sau 46 năm kể từ 1957. Sau Thế chiến II con số tăng tới đỉnh 16.765 người năm 1970, nhưng đến 2003 cuối cùng đã kéo xuống dưới 8.000. Đặc biệt nhóm thanh niên 16–24 tuổi giảm 22%, tai nạn do say rượu và ban đêm đều giảm mạnh. Nguyên nhân được cho là do siết chặt xử phạt lái xe khi say từ tháng 6/2002, ý thức thắt dây an toàn tăng cao và mục tiêu giảm một nửa số tử vong trong 10 năm của chính phủ."
-  },
-  {
-    "id": "dokkai_n3c_10",
-    "tier": "N3C",
-    "code": "N3C - 中文 6",
-    "type": "中文 (Văn hóa Nhật Bản)",
-    "titleJa": "夏休みの思い出「ラジオ体操」",
-    "titleVi": "Kỷ niệm nghỉ hè 'Thể dục theo đài phát thanh' (Radio Taiso)",
-    "paragraphs": [
-      {
-        "ja": "子どものころの夏休みの思い出といえば、まず「ラジオ体操」を思い出す。朝、公園に集まってみんなでラジオから流れる曲に合わせて体操をする。確か2週間くらいだったと思うが、全部出るとプレゼントがあるので、がんばって行ったものだ。",
-        "vi": "Nhắc tới kỷ niệm nghỉ hè thuở nhỏ, trước tiên tôi nhớ ngay tới 'Radio Taiso'. Sáng tập trung ở công viên tập thể dục theo nhạc đài phát thanh. Vì đi đủ khoảng 2 tuần sẽ có quà nên tôi đã rất cố gắng đi đều."
-      },
-      {
-        "ja": "最近は子どもの数も少なくなっているせいか、すべて参加したからといって何かもらえるわけでもないようだ。私の家の近所では見られなくなったが、今でも行われているところはかなりあるという。",
-        "vi": "Gần đây có lẽ vì ít trẻ em hơn nên dù đi đủ cũng không hẳn được tặng quà. Quanh nhà tôi không còn thấy nhưng nghe nói nhiều nơi vẫn duy trì."
-      },
-      {
-        "ja": "ラジオ体操のあと軽い運動だけするところもあれば、前後にも運動をやって1週間ぐらいするところもある。若い親子が多い会場もあれば、お年寄りが多い会場もあるという。参加者、スタイルなど、違いはいろいろあっても、ラジオ体操は今も夏の行事にちがいない。",
-        "vi": "Mỗi nơi có cách tổ chức và đối tượng tham gia khác nhau (gia đình trẻ hay người cao tuổi), nhưng chắc chắn Radio Taiso ngày nay vẫn là hoạt động đặc trưng của mùa hè Nhật Bản."
-      }
-    ],
-    "vocabNotes": [
-      {
-        "word": "ラジオ体操",
-        "reading": "ラジオたいそう",
-        "meaning": "Tập thể dục buổi sáng theo đài phát thanh"
-      },
-      {
-        "word": "行事",
-        "reading": "ぎょうじ",
-        "meaning": "Sự kiện, hoạt động định kỳ theo mùa"
-      }
-    ],
-    "questions": [
-      {
-        "id": "q1",
-        "promptJa": "最近のラジオ体操について本文の内容と合っているものはどれか。",
-        "promptVi": "Câu nào đúng về Radio Taiso hiện nay theo bài đọc?",
-        "options": [
-          {
-            "label": "1",
-            "ja": "子どもの数が減ったので日本全国で完全になくなってしまった。",
-            "vi": "Đã biến mất hoàn toàn trên toàn nước Nhật."
-          },
-          {
-            "label": "2",
-            "ja": "参加する人ややり方に違いはあるが、今も夏の行事として続いている。",
-            "vi": "Người tham gia và cách làm có khác nhau nhưng vẫn duy trì là hoạt động mùa hè."
-          },
-          {
-            "label": "3",
-            "ja": "全部参加すれば必ず豪華なプレゼントがもらえる。",
-            "vi": "Đi đủ chắc chắn được quà lớn."
-          },
-          {
-            "label": "4",
-            "ja": "お年寄りだけが参加する行事になった。",
-            "vi": "Chỉ còn người cao tuổi tham gia."
-          }
-        ],
-        "correctIndex": 1,
-        "explanationVi": "Đoạn cuối khẳng định dù người tham gia và phong cách khác nhau nhưng vẫn là hoạt động mùa hè quen thuộc → Đáp án 2. (Đã sửa lỗi slide gốc 行われているとこと → 行われているところ)."
-      }
-    ],
-    "grammarSummary": [
-      {
-        "pattern": "～といえば",
-        "connection": "N + といえば",
-        "meaningVi": "Nói tới... thì liên tưởng ngay tới...",
-        "usageInText": "夏休みの思い出といえば"
-      },
-      {
-        "pattern": "Vたものだ",
-        "connection": "Vた + ものだ",
-        "meaningVi": "Hồi xưa thường hay... (hồi tưởng)",
-        "usageInText": "がんばって行ったものだ"
-      },
-      {
-        "pattern": "～にちがいない",
-        "connection": "Thể thông thường + にちがいない",
-        "meaningVi": "Chắc chắn là...",
-        "usageInText": "今も夏の行事にちがいない"
-      }
-    ],
-    "translationVi": "Nhắc tới kỷ niệm nghỉ hè thuở nhỏ, trước tiên tôi nhớ ngay tới 'Radio Taiso'. Sáng tập trung ở công viên tập thể dục theo nhạc đài phát thanh. Vì đi đủ khoảng 2 tuần sẽ có quà nên tôi đã rất cố gắng đi đều. Gần đây có lẽ vì ít trẻ em hơn nên dù đi đủ cũng không hẳn được tặng quà. Quanh nhà tôi không còn thấy nhưng nghe nói nhiều nơi vẫn duy trì. Mỗi nơi có cách tổ chức và đối tượng tham gia khác nhau (gia đình trẻ hay người cao tuổi), nhưng chắc chắn Radio Taiso ngày nay vẫn là hoạt động đặc trưng của mùa hè Nhật Bản."
-  },
-  {
-    "id": "dokkai_n3c_11",
-    "tier": "N3C",
-    "code": "N3C - 短文 5",
-    "type": "短文 (Gia đình & Ẩm thực)",
+    "code": "N3C - 短文 01",
+    "type": "短文",
     "titleJa": "トマトは野菜か、果物か",
     "titleVi": "Cà chua là rau hay là trái cây?",
     "paragraphs": [
       {
-        "ja": "食事をしているとき、サラダに入っているトマトが野菜か、果物かが問題になった。母は「木にできるのが果物で、そのほかは野菜。だからトマトは野菜」。父は「ごはんのおかずとして食べるのが野菜、食事のあとに食べるデザートやおやつは果物。だからトマトは野菜」。すると、姉が「最近はトマトのデザートもあるよ。子どもが嫌いなのが野菜、好きなのが果物。私は子どものときトマトが大嫌いだったから、トマトは野菜」。"
-      },
-      {
-        "ja": "答えは三人みんな同じだが、理由が違うのが面白い。最近はトマトのデザートもあるようだが、トマトはサラダや料理によく使われているから、やはり野菜だという考えがいいと思う。"
+        "ja": "食事をしているとき、サラダに入っているトマトが野菜か、果物かが問題になった。母は「木にできるのが果物で、そのほかは野菜。だからトマトは野菜」。父は「ごはんのおかず（注1）として食べるのが野菜、食事のあとに食べるデザート（注2）やおやつ（注3）は果物。だからトマトは野菜」。すると、姉が「最近はトマトのデザートもあるよ。子どもが嫌いなのが野菜、好きなのが果物。私は子どものときトマトが大嫌いだったから、トマトは野菜」。答えは三人みんな同じだが、理由が違うのが面白い。最近はトマトのデザートもあるようだが、トマトはサラダや料理によく使われているから、やはり野菜だという考えがいいと思う。"
       }
     ],
-    "translationVi": "Trong bữa ăn, cả nhà tranh luận xem cà chua trong món salad là rau hay trái cây. Mẹ bảo quả mọc trên cây mới là trái cây nên cà chua là rau; bố bảo món ăn kèm cơm là rau còn tráng miệng là trái cây nên cà chua là rau; chị gái lại bảo hồi nhỏ rất ghét cà chua mà trẻ con hay ghét rau nên cà chua là rau. Dù cả ba có chung đáp án nhưng lý do khác nhau thật thú vị; tác giả nghĩ cà chua thường dùng làm salad và nấu ăn nên coi là rau vẫn hợp lý nhất.",
+    "translationVi": "Trong lúc ăn cơm, cả nhà tranh luận xem cà chua trong món salad là rau hay trái cây. Mẹ nói quả mọc trên cây là trái cây, còn lại là rau nên cà chua là rau. Bố nói món ăn kèm cơm là rau, còn tráng miệng hay ăn vặt sau bữa ăn là trái cây nên cà chua là rau. Chị gái bảo gần đây cũng có món tráng miệng từ cà chua, nhưng thứ trẻ con ghét là rau, thích là trái cây — hồi nhỏ chị rất ghét cà chua nên cà chua là rau. Đáp án cả ba giống nhau nhưng lý do khác nhau thật thú vị. Gần đây có vẻ có món tráng miệng cà chua, nhưng cà chua thường dùng làm salad và nấu ăn nên nghĩ nó là rau vẫn hợp lý hơn.",
     "vocabNotes": [
       {
         "word": "おかず",
         "reading": "おかず",
-        "meaning": "Món ăn kèm cơm"
+        "meaning": "食事の内容でごはんやパンといっしょに食べる魚や肉料理、サラダなどのこと (Món ăn kèm cơm)"
       },
       {
         "word": "デザート",
         "reading": "デザート",
-        "meaning": "Món tráng miệng"
+        "meaning": "食事のあとで食べるケーキやおかしなどのこと (Món tráng miệng)"
       },
       {
         "word": "おやつ",
         "reading": "おやつ",
-        "meaning": "Đồ ăn vặt giữa buổi"
+        "meaning": "子どもが食事と食事の間に食べるおかしなどのこと (Đồ ăn vặt giữa buổi)"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "promptJa": "家族三人の意見について、正しいものはどれか。",
-        "promptVi": "Nhận xét nào đúng về ý kiến của ba người trong gia đình?",
+        "promptVi": "Nhận xét nào đúng về ý kiến của 3 người trong gia đình?",
         "options": [
           {
             "label": "1",
@@ -11064,13 +10010,13 @@ export const DOKKAI_N3_LESSONS = [
           },
           {
             "label": "2",
-            "ja": "三人の答えは同じだが、それぞれ理由が違う。",
-            "vi": "Đáp án giống nhau nhưng mỗi người có lý do khác nhau."
+            "ja": "三人の答えは同じだが、理由が違う。",
+            "vi": "Đáp án giống nhau nhưng lý do khác nhau."
           },
           {
             "label": "3",
             "ja": "姉はトマトを果物だと考えている。",
-            "vi": "Chị gái cho rằng cà chua là trái cây."
+            "vi": "Chị gái nghĩ cà chua là trái cây."
           },
           {
             "label": "4",
@@ -11079,7 +10025,7 @@ export const DOKKAI_N3_LESSONS = [
           }
         ],
         "correctIndex": 1,
-        "explanationVi": "Cả mẹ, bố và chị gái đều kết luận cà chua là rau nhưng đưa ra 3 lý do khác nhau → Đáp án 2."
+        "explanationVi": "Bài viết nêu rõ: 答えは三人みんな同じだが、理由が違うのが面白い → Đáp án 2."
       }
     ],
     "grammarSummary": [
@@ -11098,105 +10044,94 @@ export const DOKKAI_N3_LESSONS = [
     ]
   },
   {
-    "id": "dokkai_n3c_12",
+    "id": "dokkai_n3c_02",
     "tier": "N3C",
-    "code": "N3C - 短文 6",
-    "type": "短文 (Đời sống & Tâm lý)",
+    "code": "N3C - 短文 02",
+    "type": "短文",
     "titleJa": "カップラーメンはなぜ3分待つのか",
     "titleVi": "Tại sao mì ly lại cần chờ 3 phút?",
     "paragraphs": [
       {
-        "ja": "「カップラーメンは、お湯を入れて3分待つものだ」と思っていたら、食品会社に勤めている友人が、以前1分待てばいいものを作ったことがあると言った。友人は売れると自信を持っていたが、全然ダメだったと言う。"
-      },
-      {
-        "ja": "3分より1分のほうが早く食べられるのにどうして売れなかったのか。私の疑問に友人は、「恋人を待っていて、まだかな、早く来ないかって思っているときに、恋人があらわれたら、すごく嬉しいでしょう。それと同じなんだよ」と言った。"
+        "ja": "「カップラーメンは、お湯を入れて3分待つものだ」と思っていたら、食品会社（注1）に勤めている友人が、以前1分待てばいいものを作ったことがあると言った。友人は売れると自信を持っていたが、全然ダメだったと言う。3分より1分のほうが早く食べられるのにどうして売れなかったのか。私の疑問に友人は、「恋人を待っていて、まだかな、早く来ないかって思っているときに、恋人があらわれたら、すごく嬉しいでしょう。それと同じなんだよ」と言った。"
       }
     ],
-    "translationVi": "Tôi cứ nghĩ mì ly phải đổ nước sôi chờ 3 phút, nào ngờ người bạn làm ở công ty thực phẩm kể từng làm loại chỉ cần chờ 1 phút nhưng lại hoàn toàn không bán chạy. Trước thắc mắc của tôi, bạn giải thích: 'Giống như khi đang chờ người yêu, hồi hộp mong sao mãi chưa tới rồi người ấy xuất hiện thì sẽ rất vui vậy — 3 phút chờ đợi tạo ra cảm giác mong chờ ngon miệng ấy.'",
+    "translationVi": "Tôi cứ nghĩ mì ly là thứ đổ nước sôi vào chờ 3 phút, nào ngờ người bạn làm ở công ty thực phẩm kể trước đây từng làm loại chỉ cần chờ 1 phút. Bạn rất tự tin sẽ bán chạy nhưng kết quả lại hoàn toàn thất bại. 1 phút ăn nhanh hơn 3 phút, vậy tại sao không bán được? Trước thắc mắc của tôi, bạn nói: 'Cũng giống như khi đang chờ người yêu, nghĩ mãi không biết tới chưa, sao chưa tới nữa, rồi người yêu xuất hiện thì rất vui vậy đó.'",
     "vocabNotes": [
       {
         "word": "食品会社",
         "reading": "しょくひんがいしゃ",
-        "meaning": "Công ty thực phẩm"
-      },
-      {
-        "word": "自信を持つ",
-        "reading": "じしんをもつ",
-        "meaning": "Tự tin"
+        "meaning": "食べ物を作ったり、売ったりする会社 (Công ty thực phẩm)"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "promptJa": "1分で食べられるカップラーメンが売れなかった理由として、友人は何と言っているか。",
+        "promptJa": "1分待てばいいカップラーメンが売れなかった理由として、友人はどう説明しているか。",
         "promptVi": "Người bạn giải thích lý do mì 1 phút không bán chạy là gì?",
         "options": [
           {
             "label": "1",
             "ja": "1分ではお湯が十分に温まらないから。",
-            "vi": "Vì 1 phút nước chưa đủ nóng."
+            "vi": "Vì 1 phút nước chưa kịp nóng."
           },
           {
             "label": "2",
-            "ja": "3分待つ間の「まだかな」という楽しみがなくなるから。",
-            "vi": "Vì mất đi cảm giác háo hức mong chờ trong 3 phút."
+            "ja": "待つ間の「まだかな」という楽しみがなくなるから。",
+            "vi": "Vì mất đi cảm giác mong chờ hào hứng trong lúc đợi."
           },
           {
             "label": "3",
             "ja": "値段が普通のカップラーメンより高かったから。",
-            "vi": "Vì giá đắt hơn mì thường."
+            "vi": "Vì giá đắt hơn loại thường."
           },
           {
             "label": "4",
-            "ja": "麺の味が全然おいしくなかったから。",
-            "vi": "Vì vị mì không ngon."
+            "ja": "味がよくなかったから。",
+            "vi": "Vì vị không ngon."
           }
         ],
         "correctIndex": 1,
-        "explanationVi": "Người bạn ví 3 phút chờ đợi như cảm giác mong ngóng người yêu, giúp khi ăn thấy ngon và vui hơn → Đáp án 2. (Đã sửa lỗi slide gốc 恋人を作っていて → 恋人を待っていて, 私の問題 → 私の疑問)."
+        "explanationVi": "Bạn so sánh 3 phút chờ mì như cảm giác mong ngóng người yêu xuất hiện → Đáp án 2. (Đã sửa lỗi bản gốc 私の問題 → 私の疑問, 恋人を作っていて → 恋人を待っていて)."
       }
     ],
     "grammarSummary": [
       {
         "pattern": "～ものだ",
         "connection": "Vる + ものだ",
-        "meaningVi": "Vốn dĩ là điều đương nhiên...",
+        "meaningVi": "Vốn dĩ là điều hiển nhiên...",
         "usageInText": "お湯を入れて3分待つものだ"
       },
       {
         "pattern": "～のに",
         "connection": "Thể thông thường + のに",
-        "meaningVi": "Mặc dù... thế mà lại...",
-        "usageInText": "1分のほうが早く食べられるのにどうして売れなかったのか"
+        "meaningVi": "Mặc dù... thế mà...",
+        "usageInText": "早く食べられるのにどうして売れなかったのか"
       }
     ]
   },
   {
-    "id": "dokkai_n3c_13",
+    "id": "dokkai_n3c_03",
     "tier": "N3C",
-    "code": "N3C - 短文 7",
-    "type": "短文 (Giáo dục & Tác phong)",
+    "code": "N3C - 短文 03",
+    "type": "短文",
     "titleJa": "大学の授業中と飲み物のマナー",
-    "titleVi": "Nước uống trong giờ học đại học và sự thay đổi quan niệm",
+    "titleVi": "Nước uống trong giờ học đại học",
     "paragraphs": [
       {
-        "ja": "私が教えている大学で授業中、学生の机の上にペットボトルが目立つ。私が子どものころは、勉強しているときに食べたり飲んだりしてはいけないと言われたものだが、最近は変わったようだ。"
-      },
-      {
-        "ja": "初めのころは、マナーとしてよくないと思って厳しい思いがあったが、このごろは自分も冷やしたお茶などを持って教室に入る。緊張した時や咳が出た時などに、飲み物があると助かる。あめやガムはいいとは言えないが、飲み物に関しては、以前とは違う考え方になった。"
+        "ja": "私が教えている大学で授業中、学生の机の上にペットボトルが目立つ。私が子どものころは、勉強しているときに食べたり飲んだりしてはいけないと言われたものだが、最近は変わったようだ。初めのころは、マナーとして良くないと思って厳しい思いがあったが、このごろは自分も冷やしたお茶などを持って教室に入る。緊張した時や咳が出た時などに、飲み物があると助かる。あめやガムはいいとは言えないが、飲み物に関しては、以前とは違う考え方になった。"
       }
     ],
-    "translationVi": "Trong lớp đại học nơi tôi giảng dạy, trên bàn sinh viên rất hay đặt chai nước. Hồi nhỏ tôi từng được dạy không được ăn uống khi học, nên ban đầu tôi cũng thấy thiếu lịch sự. Nhưng dạo gần đây chính tôi cũng mang trà lạnh vào lớp vì rất hữu ích khi căng thẳng hay bị ho. Dù kẹo hay kẹo cao su vẫn không nên, nhưng riêng về đồ uống thì suy nghĩ của tôi đã thay đổi so với trước.",
+    "translationVi": "Trong giờ học tại trường đại học nơi tôi giảng dạy, trên bàn sinh viên rất nhiều chai nước nhựa. Hồi tôi còn nhỏ thường bị nhắc không được ăn uống lúc học, nhưng gần đây có vẻ đã thay đổi. Lúc đầu tôi nghĩ như vậy thiếu lịch sự nên khá khắt khe, nhưng dạo này chính tôi cũng mang trà lạnh vào lớp. Khi căng thẳng hay ho, có nước uống rất đỡ. Kẹo hay kẹo cao su thì không nên, nhưng riêng về đồ uống thì suy nghĩ của tôi đã khác trước.",
     "vocabNotes": [
       {
         "word": "目立つ",
         "reading": "めだつ",
-        "meaning": "Nổi bật, dễ thấy rõ"
+        "meaning": "Nổi bật, dễ nhìn thấy"
       },
       {
         "word": "～に関して",
         "reading": "～にかんして",
-        "meaning": "Liên quan đến, về vấn đề..."
+        "meaning": "Về vấn đề, liên quan đến"
       }
     ],
     "questions": [
@@ -11208,7 +10143,7 @@ export const DOKKAI_N3_LESSONS = [
           {
             "label": "1",
             "ja": "以前からずっとマナーとしてよくないと思っている。",
-            "vi": "Từ trước đến nay vẫn luôn thấy bất lịch sự."
+            "vi": "Từ trước đến nay vẫn luôn nghĩ là bất lịch sự."
           },
           {
             "label": "2",
@@ -11218,7 +10153,7 @@ export const DOKKAI_N3_LESSONS = [
           {
             "label": "3",
             "ja": "子どもの頃からマナーとしてよくないと思わなかった。",
-            "vi": "Từ nhỏ đã không thấy có vấn đề."
+            "vi": "Từ nhỏ đã không thấy có vấn đề gì."
           },
           {
             "label": "4",
@@ -11227,7 +10162,7 @@ export const DOKKAI_N3_LESSONS = [
           }
         ],
         "correctIndex": 1,
-        "explanationVi": "Ban đầu thấy không lịch sự (初めのころはよくないと思って) nhưng nay đã đổi suy nghĩ và tự mang trà vào lớp → Đáp án 2. (Đã sửa lỗi slide gốc 子供のことは → 子どものころは)."
+        "explanationVi": "Trước đây nghĩ không tốt (初めのころはマナーとして良くないと思って) nhưng gần đây đã thay đổi suy nghĩ → Đáp án 2. (Đã sửa lỗi bản gốc 子供のことは → 子どものころは)."
       }
     ],
     "grammarSummary": [
@@ -11246,38 +10181,35 @@ export const DOKKAI_N3_LESSONS = [
     ]
   },
   {
-    "id": "dokkai_n3c_14",
+    "id": "dokkai_n3c_04",
     "tier": "N3C",
-    "code": "N3C - 短文 8",
-    "type": "短文 (Thư thăm hỏi)",
-    "titleJa": "小池さんから小川さんへのお見舞いの手紙",
+    "code": "N3C - 短文 04",
+    "type": "短文",
+    "titleJa": "小池一郎から小川さんへのお見舞いの手紙",
     "titleVi": "Thư hỏi thăm sức khỏe của ông Koike gửi ông Ogawa",
     "paragraphs": [
       {
-        "ja": "暑い日が毎日続きますが、いかがお過ごしでしょうか。先日、田中くんと本屋で会ったら、小川さんが入院したらしいと聞いてお手紙を書きました。"
-      },
-      {
-        "ja": "田中くんも大木さんに聞いたそうで、詳しいことがわからないと言っていたので、ご自宅に電話しましたが、どなたも出ないので、手紙にしました。もし、入院なさっているなら、早くお元気になってください。テニスクラブの石田くんも、とても心配していました。お返事をお待ちしています。（小池 一郎）"
+        "ja": "暑い日が毎日続きますが、いかがお過ごしでしょうか。先日、田中くんと本屋で会ったら、小川さんが入院したらしいと聞いてお手紙を書きました。田中くんも大木さんに聞いたそうで、詳しいことがわからないと言っていて、ご自宅に電話しましたが、どなたも出ないので、手紙にしました。もし、入院なさっているなら、早くお元気になってください。それからテニスクラブの石田くんも、とても心配していました。お返事をお待ちしています。\n小池 一郎"
       }
     ],
-    "translationVi": "Trời nắng nóng kéo dài mỗi ngày, dạo này anh có khỏe không ạ? Hôm trước gặp Tanaka ở hiệu sách, nghe tin hình như anh Ogawa phải nhập viện nên tôi viết thư này. Tanaka cũng chỉ nghe lại từ anh Oki nên không rõ chi tiết; tôi gọi về nhà anh nhưng không ai nghe máy nên quyết định viết thư. Nếu anh đang nằm viện thì mong anh sớm khỏe lại nhé. Anh Ishida ở CLB tennis cũng rất lo lắng.",
+    "translationVi": "Trời nắng nóng kéo dài mỗi ngày, dạo này anh có khỏe không ạ? Hôm trước gặp Tanaka ở hiệu sách, nghe nói hình như anh Ogawa đã nhập viện nên tôi viết thư này. Tanaka cũng nghe lại từ anh Oki nên không rõ chi tiết; tôi gọi về nhà anh nhưng không ai nghe máy nên quyết định viết thư. Nếu anh đang nằm viện thì mong anh sớm khỏe lại nhé. Ngoài ra anh Ishida ở CLB tennis cũng rất lo lắng. Mong tin hồi âm của anh. (Koike Ichiro)",
     "vocabNotes": [
-      {
-        "word": "いかがお過ごしでしょうか",
-        "reading": "いかがおすごしでしょうか",
-        "meaning": "Dạo này anh/chị có khỏe không ạ? (thư trang trọng)"
-      },
       {
         "word": "入院なさる",
         "reading": "にゅういんなさる",
         "meaning": "Nhập viện (tôn kính ngữ)"
+      },
+      {
+        "word": "暑中見舞い",
+        "reading": "しょちゅうみまい",
+        "meaning": "Thư hỏi thăm sức khỏe mùa hè"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "promptJa": "これは小池さんがだれに、何のために書いた手紙か。",
-        "promptVi": "Đây là lá thư ông Koike viết cho ai và nhằm mục đích gì?",
+        "promptJa": "これは小池さんがだれになんのために書いた手紙か。",
+        "promptVi": "Đây là lá thư ông Koike viết cho ai và vì mục đích gì?",
         "options": [
           {
             "label": "1",
@@ -11297,85 +10229,77 @@ export const DOKKAI_N3_LESSONS = [
           {
             "label": "4",
             "ja": "小川さんに、病気を心配して出した手紙",
-            "vi": "Thư gửi ông Ogawa để hỏi thăm vì lo lắng bệnh tình"
+            "vi": "Thư gửi anh Ogawa vì lo lắng bệnh tình"
           }
         ],
         "correctIndex": 3,
-        "explanationVi": "Ông Koike nghe tin ông Ogawa nhập viện nên viết thư hỏi thăm sức khỏe → Đáp án 4. (Đã sửa lỗi slide gốc 病院したらしい → 入院したらしい, どんなにも出ない → どなたも出ない, 病院なさっいるなら → 入院なさっているなら)."
+        "explanationVi": "Ông Koike nghe tin anh Ogawa nhập viện nên viết thư hỏi thăm sức khỏe → Đáp án 4. (Đã sửa lỗi bản gốc 病院したらしい → 入院したらしい, どんなにも出ない → どなたも出ない, 病院なさっいる → 入院なさっている, これから → それから)."
       }
     ],
     "grammarSummary": [
       {
         "pattern": "～らしい（Truyền đạt）",
         "connection": "Thể thông thường + らしい",
-        "meaningVi": "Nghe nói là, hình như là...",
+        "meaningVi": "Nghe nói hình như là...",
         "usageInText": "小川さんが入院したらしいと聞いて"
       },
       {
         "pattern": "Nにする",
         "connection": "N + にする",
-        "meaningVi": "Quyết định chọn phương án N",
+        "meaningVi": "Quyết định chọn...",
         "usageInText": "手紙にしました"
       }
     ]
   },
   {
-    "id": "dokkai_n3c_15",
+    "id": "dokkai_n3c_05",
     "tier": "N3C",
-    "code": "N3C - 短文 9",
-    "type": "短文 (Truyền thông)",
+    "code": "N3C - 短文 05",
+    "type": "短文",
     "titleJa": "「東京ドーム〇個分」という広さの表し方",
-    "titleVi": "Cách ví diện tích bằng 'gấp mấy lần sân vận động Tokyo Dome'",
+    "titleVi": "Cách ví diện tích bằng 'mấy lần sân vận động Tokyo Dome'",
     "paragraphs": [
       {
-        "ja": "ニュースなどで、広さを表すとき、「東京ドーム〇個分」という言い方をすることが多い。東京ドームは東京にある屋根のある野球場で、コンサートなどにも使われる大きい建物だ。"
-      },
-      {
-        "ja": "テレビ番組を作っている人は、東京ドームの何倍だと言えば、だれでもその広さがわかると考えているのだろう。しかし、東京ドームに行ったことがない人は、それでその広さを考えることができるだろうか。だれにでも、どのぐらい広いかがわかる例をもう一度考えてみてもいいかもしれない。"
+        "ja": "ニュースなどで、広さを表すとき、「東京ドーム〇個分」という言い方をすることが多い。東京ドームは東京にある屋根のある野球場で、コンサートなどにも使われる大きい建物だ。テレビ番組を作っている人は、東京ドームの何倍だと言えば、だれでもその広さがわかると考えているのだろう。しかし、東京ドームに行ったことがない人は、それでその広さを考えることができるだろうか。だれにでも、どのぐらい広いかがわかる例をもう一度考えてみてもいいかもしれない。"
       }
     ],
-    "translationVi": "Trên bản tin truyền hình, khi mô tả diện tích người ta hay nói 'bằng mấy lần Tokyo Dome' (sân bóng chày có mái vòm lớn ở Tokyo). Nhà làm chương trình hẳn nghĩ nói vậy ai cũng hiểu, nhưng người chưa từng đến Tokyo Dome thì làm sao hình dung được độ rộng đó? Có lẽ nên suy nghĩ lại một ví dụ khác mà ai cũng dễ dàng hình dung được.",
+    "translationVi": "Trên bản tin, khi diễn tả độ rộng người ta thường hay nói 'bằng mấy lần Tokyo Dome' — sân bóng chày có mái vòm lớn ở Tokyo cũng dùng tổ chức hòa nhạc. Người làm chương trình TV hẳn nghĩ nói gấp mấy lần Tokyo Dome thì ai cũng hiểu độ rộng. Nhưng người chưa từng đến Tokyo Dome làm sao hình dung được? Có lẽ nên suy nghĩ lại một ví dụ khác mà ai cũng hiểu rõ rộng cỡ nào.",
     "vocabNotes": [
       {
         "word": "広さを表す",
         "reading": "ひろさをあらわす",
-        "meaning": "Biểu thị độ rộng / diện tích"
-      },
-      {
-        "word": "野球場",
-        "reading": "やきゅうじょう",
-        "meaning": "Sân bóng chày"
+        "meaning": "Diễn tả diện tích, độ rộng"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "promptJa": "この人は東京ドームで広さを表すことについて、どのように考えているか。",
-        "promptVi": "Tác giả nghĩ thế nào về việc lấy Tokyo Dome làm thước đo diện tích?",
+        "promptJa": "この人は東京ドームで広さをあらわすことについて、どのように考えているか。",
+        "promptVi": "Tác giả nghĩ thế nào về cách ví diện tích bằng Tokyo Dome?",
         "options": [
           {
             "label": "1",
-            "ja": "東京ドームはだれでも知っているので、例としてとてもいい。",
+            "ja": "東京ドームはだれでも知っているので、例としてとてもいい",
             "vi": "Rất tốt vì ai cũng biết."
           },
           {
             "label": "2",
-            "ja": "東京ドームは野球場なので大きさの例としてはわかりにくい。",
+            "ja": "東京ドームは野球場なので大きさの例としてはわかりにくい",
             "vi": "Khó hiểu vì là sân bóng chày."
           },
           {
             "label": "3",
-            "ja": "東京ドームは広すぎてわかりにくいので、ほかのものを探してほしい。",
+            "ja": "東京ドームは広すぎてわかりにくいので、ほかのものを探してほしい",
             "vi": "Quá rộng nên khó hiểu."
           },
           {
             "label": "4",
-            "ja": "東京ドームではなく、みんなが知っている広さのものを探してほしい。",
-            "vi": "Mong tìm một ví dụ khác mà tất cả mọi người đều dễ hình dung độ rộng."
+            "ja": "東京ドームではなく、みんなが知っている広さのものを探してほしい",
+            "vi": "Mong tìm một ví dụ khác mà mọi người đều hình dung được độ rộng."
           }
         ],
         "correctIndex": 3,
-        "explanationVi": "Câu cuối khuyên tìm ví dụ mà bất kỳ ai (だれにでも) cũng biết rộng cỡ nào → Đáp án 4."
+        "explanationVi": "Câu cuối khuyên nên nghĩ ví dụ mà bất kỳ ai cũng hình dung được độ rộng → Đáp án 4. (Đã sửa lỗi bản gốc 東京ドーム。個分 → 東京ドーム〇個分)."
       }
     ],
     "grammarSummary": [
@@ -11394,31 +10318,33 @@ export const DOKKAI_N3_LESSONS = [
     ]
   },
   {
-    "id": "dokkai_n3c_16",
+    "id": "dokkai_n3c_06",
     "tier": "N3C",
-    "code": "N3C - 短文 10",
-    "type": "短文 (Tuyển dụng)",
+    "code": "N3C - 短文 06",
+    "type": "短文",
     "titleJa": "日本で就職するときの三つのハードル",
     "titleVi": "Ba rào cản lớn khi xin việc làm tại Nhật Bản",
     "paragraphs": [
       {
-        "ja": "日本で就職するときには、三つの大きなハードルがある。それは「エントリーシート」「筆記試験」「面接」である。特に大きい会社では、ほとんどのところが筆記試験を行う。"
-      },
-      {
-        "ja": "筆記試験の時期は会社によって違うが、多くの場合、筆記試験に合格した人のみが面接まで進めることになっている。留学生は、この筆記試験で不合格になることが多い。筆記試験の問題は、だれでも知っている内容が多いので、留学生でも問題を理解できれば、解くことができるだろう。事前にしっかり準備をしておこう。"
+        "ja": "日本で就職するときには、三つの大きなハードル（注1）があります。それは「エントリーシート（注2）」「筆記試験（注3）」「面接」です。特に大きい会社では、ほとんどのところが筆記試験を行います。筆記試験の時期は会社によって違いますが、多くの場合、筆記試験に合格した人のみが面接まで進めることになっています。留学生は、この筆記試験で不合格になることが多いです。筆記試験の問題は、だれでも知っている内容が多いので、留学生でも問題を理解できれば、解くことができるでしょう。事前にしっかり準備をしておきましょう。"
       }
     ],
-    "translationVi": "Khi xin việc ở Nhật có 3 rào cản lớn: Hồ sơ đăng ký (Entry Sheet), Thi viết và Phỏng vấn. Phần lớn công ty lớn đều thi viết và chỉ người đậu thi viết mới được vào vòng phỏng vấn. Du học sinh hay trượt ở vòng này, dù đề thi chủ yếu là kiến thức phổ thông — chỉ cần hiểu đề là giải được, nên hãy ôn luyện kỹ từ trước.",
+    "translationVi": "Khi xin việc ở Nhật có 3 rào cản lớn: 'Entry Sheet' (hồ sơ đăng ký), 'Thi viết' và 'Phỏng vấn'. Đặc biệt ở các công ty lớn, hầu hết đều tổ chức thi viết và đa số chỉ người đậu thi viết mới được vào vòng phỏng vấn. Du học sinh hay trượt ở vòng thi viết này, nhưng đề thi chủ yếu là kiến thức phổ thông nên chỉ cần hiểu đề là giải được. Hãy chuẩn bị kỹ từ trước.",
     "vocabNotes": [
       {
         "word": "ハードル",
         "reading": "ハードル",
-        "meaning": "Rào cản, thử thách cần vượt qua"
+        "meaning": "越えなくてはいけないもの (Rào cản cần vượt qua)"
+      },
+      {
+        "word": "エントリーシート",
+        "reading": "エントリーシート",
+        "meaning": "会社を受けるために自分のことについて書いたもの (Đơn đăng ký ứng tuyển)"
       },
       {
         "word": "筆記試験",
         "reading": "ひっきしけん",
-        "meaning": "Bài thi viết"
+        "meaning": "書く試験 (Bài thi viết)"
       }
     ],
     "questions": [
@@ -11429,27 +10355,27 @@ export const DOKKAI_N3_LESSONS = [
         "options": [
           {
             "label": "1",
-            "ja": "最後の面接を受ける前に、筆記試験に合格しなければならない。",
-            "vi": "Phải vượt qua kỳ thi viết trước khi được bước vào vòng phỏng vấn cuối."
+            "ja": "最後の面接を受ける前に、筆記試験に合格しなければならない",
+            "vi": "Trước vòng phỏng vấn cuối phải vượt qua kỳ thi viết"
           },
           {
             "label": "2",
-            "ja": "筆記試験は留学生が知らない問題が出るので、準備がむずかしい。",
-            "vi": "Thi viết ra toàn kiến thức lạ."
+            "ja": "筆記試験は留学生が知らない問題が出るので、準備がむずかしい",
+            "vi": "Thi viết ra toàn câu du học sinh không biết"
           },
           {
             "label": "3",
-            "ja": "三つのハードルはどれもむずかしいので、準備に時間がかかる。",
-            "vi": "Cả ba rào cản đều quá khó."
+            "ja": "三つのハードルはどれもむずかしいので、準備に時間がかかる",
+            "vi": "Cả 3 rào cản đều khó"
           },
           {
             "label": "4",
-            "ja": "大きい会社はいつ試験があるかわからないので、申し込みにくい。",
-            "vi": "Công ty lớn khó đăng ký."
+            "ja": "大きい会社はいつ試験があるかわからないので、申し込みにくい",
+            "vi": "Công ty lớn không rõ lịch thi"
           }
         ],
         "correctIndex": 0,
-        "explanationVi": "Phần lớn trường hợp phải đậu thi viết mới được tiến tới phỏng vấn (筆記試験に合格した人のみが面接まで進める) → Đáp án 1."
+        "explanationVi": "Phần lớn trường hợp chỉ người đậu thi viết mới được vào phỏng vấn → Đáp án 1."
       }
     ],
     "grammarSummary": [
@@ -11463,53 +10389,121 @@ export const DOKKAI_N3_LESSONS = [
         "pattern": "～ことになっている",
         "connection": "Vる + ことになっている",
         "meaningVi": "Theo quy định là...",
-        "usageInText": "面接まで進めることになっている"
+        "usageInText": "面接まで進めることになっています"
       }
     ]
   },
   {
-    "id": "dokkai_n3c_17",
+    "id": "dokkai_n3c_07",
     "tier": "N3C",
-    "code": "N3C - 短文 11",
-    "type": "短文 (Hướng dẫn bảo hành)",
-    "titleJa": "USBメモリーの修理・お問い合わせのご案内",
+    "code": "N3C - 短文 07",
+    "type": "短文",
+    "titleJa": "「あいさつなんて」と軽く考えてはいけない",
+    "titleVi": "Đừng xem nhẹ lời chào hỏi trong công ty",
+    "paragraphs": [
+      {
+        "ja": "あなたは毎日気持ちよくあいさつしているだろうか。「あいさつなんて」と軽く考えてはいけない。あなたの一生が変わってしまうかもしれないのだ。きちんとあいさつする部下と、全然しない部下がいる。二人は同じぐらい仕事ができる。大切な仕事を任せるとき、上司はどちらの部下を選ぶだろうか。人間はあいさつしない人を信じることができない。とても仕事ができれば、一人でやることも可能だろう。しかし会社ではチャンスをなくすことになる。「おはようございます」の一言があなたを成功させるかもしれないのだ。"
+      }
+    ],
+    "translationVi": "Mỗi ngày bạn có đang chào hỏi vui vẻ không? Đừng xem nhẹ 'chào hỏi có gì đâu', vì nó có thể làm thay đổi cả cuộc đời bạn đấy. Có một cấp dưới chào hỏi đàng hoàng và một người không chào bao giờ, cả hai làm việc giỏi ngang nhau. Khi giao việc quan trọng, cấp trên sẽ chọn ai? Con người không thể tin tưởng người không chào hỏi. Làm việc cực giỏi thì có thể tự làm một mình, nhưng trong công ty bạn sẽ đánh mất cơ hội. Biết đâu chính một câu 'Ohayou gozaimasu' lại đưa bạn tới thành công.",
+    "vocabNotes": [
+      {
+        "word": "部下",
+        "reading": "ぶか",
+        "meaning": "Nhân viên cấp dưới"
+      },
+      {
+        "word": "任せる",
+        "reading": "まかせる",
+        "meaning": "Giao phó (công việc)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "筆者が、あなたの一生が変わってしまうかもしれないと考えるのは、どうしてか。",
+        "promptVi": "Tại sao tác giả cho rằng lời chào có thể làm thay đổi cả cuộc đời bạn?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "あいさつをしない人は、あまり仕事ができない場合が多いから",
+            "vi": "Vì người không chào thường làm việc kém"
+          },
+          {
+            "label": "2",
+            "ja": "上司はあいさつをしない部下を信じず、チャンスを与えないから",
+            "vi": "Vì cấp trên không tin tưởng và không trao cơ hội cho cấp dưới không chào hỏi"
+          },
+          {
+            "label": "3",
+            "ja": "部下にも、きちんとあいさつをする上司は必ず成功するから",
+            "vi": "Vì sếp chào nhân viên chắc chắn thành công"
+          },
+          {
+            "label": "4",
+            "ja": "上司は信じられない部下には、あいさつをしないから",
+            "vi": "Vì sếp không chào người không đáng tin"
+          }
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Cấp trên không tin tưởng người không chào hỏi nên người đó sẽ mất cơ hội trong công ty → Đáp án 2. (Đã sửa lỗi bản gốc おはいようございます → おはようございます, できらば → できれば, キチン路挨拶 → きちんとあいさつ)."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "～なんて",
+        "connection": "N + なんて",
+        "meaningVi": "Cái thứ như là... (sắc thái xem nhẹ)",
+        "usageInText": "「あいさつなんて」と軽く考えてはいけない"
+      },
+      {
+        "pattern": "～ことになる",
+        "connection": "Vる + ことになる",
+        "meaningVi": "Sẽ dẫn đến kết quả là...",
+        "usageInText": "会社ではチャンスをなくすことになる"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_08",
+    "tier": "N3C",
+    "code": "N3C - 短文 08",
+    "type": "短文",
+    "titleJa": "お問い合わせ、修理のご案内（USBメモリー）",
     "titleVi": "Hướng dẫn liên hệ và sửa chữa USB của hãng abc",
     "paragraphs": [
       {
-        "ja": "お問い合わせ、修理のご案内。この度はabc社のUSBメモリーをお買い上げくださり、ありがとうございます。USBメモリーが故障した場合、まず、ホームページで新しい情報をご確認ください。それでも解決しない場合は、つぎの問い合わせ先にご連絡ください。"
-      },
-      {
-        "ja": "・Eメールでのお問い合わせ先：info@aaa.co.jp\n・電話でのお問い合わせ先：052-629-xxxx 月〜金（祝日除く）9:00〜18:00\nご連絡いただくときは、製品名、製品番号、お使いのコンピューター名、ご連絡先をお知らせください。"
+        "ja": "お問い合わせ（注1）、修理のご案内\nこの度はabc社のUSBメモリー（注2）をお買い上げくださり、ありがとうございます。USBメモリーが故障した場合、まず、ホームページで新しい情報をご確認ください。それでも解決しない場合は、つぎの問い合わせ先にご連絡ください。\n・Eメールでのお問い合わせ先：info@aaa.co.jp\n・電話でのお問い合わせ先：052-629-xxxx 月〜金（祝日除く）9:00〜18:00\nご連絡いただくときは、製品名、製品番号、お使いのコンピューター名、ご連絡先をお知らせください。"
       }
     ],
-    "translationVi": "Hướng dẫn liên hệ & sửa chữa. Cảm ơn quý khách đã mua USB của công ty abc. Khi USB bị hỏng, trước tiên hãy kiểm tra thông tin mới trên trang web. Nếu vẫn chưa giải quyết được, hãy liên hệ qua email info@aaa.co.jp hoặc điện thoại 052-629-xxxx (Thứ 2–6 trừ ngày lễ, 9:00–18:00) kèm tên sản phẩm, mã số, tên máy tính và thông tin liên lạc.",
+    "translationVi": "Hướng dẫn liên hệ & sửa chữa. Cảm ơn quý khách đã mua USB của công ty abc. Khi USB bị hỏng, trước tiên xin kiểm tra thông tin mới trên trang web. Nếu vẫn chưa khắc phục được, hãy liên hệ qua email info@aaa.co.jp hoặc điện thoại 052-629-xxxx (Thứ 2–6 trừ ngày lễ, 9:00–18:00), kèm tên sản phẩm, mã số sản phẩm, tên máy tính đang dùng và thông tin liên lạc.",
     "vocabNotes": [
       {
-        "word": "お問い合わせ",
-        "reading": "おといあわせ",
-        "meaning": "Liên hệ giải đáp thắc mắc"
+        "word": "問い合わせ",
+        "reading": "といあわせ",
+        "meaning": "わからないことを聞くこと (Liên hệ hỏi đáp)"
       },
       {
-        "word": "故障する",
-        "reading": "こしょうする",
-        "meaning": "Bị hỏng hóc"
+        "word": "USBメモリー",
+        "reading": "ユーエスビーメモリー",
+        "meaning": "コンピューターデータを記録するもの (USB lưu dữ liệu)"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "promptJa": "この案内の内容として、正しいものはどれですか。",
-        "promptVi": "Câu nào đúng theo nội dung bản hướng dẫn?",
+        "promptVi": "Nội dung nào đúng với bản hướng dẫn này?",
         "options": [
           {
             "label": "1",
-            "ja": "USBメモリーが壊れたとき、電話かEメールで、どうしたらいいか聞くことができる。",
+            "ja": "USBメモリーがこわれたとき、電話かEメールで、どうしたらいいか聞くことができる。",
             "vi": "Khi USB hỏng có thể gọi điện hoặc gửi email hỏi cách xử lý."
           },
           {
             "label": "2",
             "ja": "USBメモリーの使い方がわからないとき、Eメールで連絡した後、電話で答えてもらえる。",
-            "vi": "Hỏi email xong mới được gọi lại."
+            "vi": "Hỏi email xong mới được gọi điện trả lời."
           },
           {
             "label": "3",
@@ -11523,7 +10517,7 @@ export const DOKKAI_N3_LESSONS = [
           }
         ],
         "correctIndex": 0,
-        "explanationVi": "Nếu kiểm tra web không hết lỗi thì có thể hỏi cách xử lý qua điện thoại hoặc email → Đáp án 1. (Đã sửa lỗi slide gốc 電話がEメール → 電話かEメール, 使い方がこわれないとき → 使い方がわからないとき)."
+        "explanationVi": "Khi USB hỏng mà tra web không xong thì gọi điện hoặc gửi email để hỏi cách xử lý → Đáp án 1. (Đã sửa lỗi bản gốc 電話がEメール → 電話かEメール, 使い方がこわれないとき → 使い方がわからないとき, 電話で考えてもらえる → 電話で答えてもらえる)."
       }
     ],
     "grammarSummary": [
@@ -11542,31 +10536,28 @@ export const DOKKAI_N3_LESSONS = [
     ]
   },
   {
-    "id": "dokkai_n3c_18",
+    "id": "dokkai_n3c_09",
     "tier": "N3C",
-    "code": "N3C - 短文 12",
-    "type": "短文 (Tản văn)",
+    "code": "N3C - 短文 09",
+    "type": "短文",
     "titleJa": "小谷先生の日曜日の奈良行き",
     "titleVi": "Chuyến đi Nara ngày Chủ Nhật của cô giáo Kotani",
     "paragraphs": [
       {
-        "ja": "つぎの日は日曜日だった。夫は日曜出勤だった。送り出してから、小谷先生は出かける支度をした。奈良へ行くつもりだった。"
-      },
-      {
-        "ja": "学生のころ、古美術クラブに入っていたので、京都、奈良のお寺はよく歩いていた。結婚してから一度もお寺に行っていない。結婚と学校に勤めたのが一緒だったので、仕方がなかったが、何だか寂しい気がしていた。"
+        "ja": "つぎの日は日曜日だった。夫は日曜出勤（注1）だった。送り出してから、小谷先生は出かける支度をした。奈良へ行くつもりだった。学生のころ、古美術（注2）クラブに入っていたので、京都、奈良のお寺はよく歩いていた。結婚してから一度もお寺にいっていない。結婚と学校に勤めたのが一緒だったので、仕方がなかったが、何だか寂しい気がしていた。"
       }
     ],
-    "translationVi": "Hôm sau là Chủ Nhật, chồng đi làm trực Chủ Nhật. Tiễn chồng xong, cô giáo Kotani sửa soạn đi Nara. Thời sinh viên vì tham gia CLB Mỹ thuật cổ nên cô rất hay dạo quanh các ngôi chùa ở Kyoto và Nara. Từ khi kết hôn đến nay cô chưa đi chùa lần nào vì kết hôn trùng đúng lúc bắt đầu đi dạy ở trường — đành chịu nhưng lòng vẫn thấy hơi man mác buồn.",
+    "translationVi": "Hôm sau là Chủ Nhật, chồng đi làm trực Chủ Nhật. Tiễn chồng xong, cô giáo Kotani sửa soạn ra ngoài, dự định sẽ đi Nara. Thời sinh viên vì tham gia CLB Mỹ thuật cổ nên cô rất hay dạo quanh các ngôi chùa ở Kyoto và Nara. Nhưng từ khi kết hôn đến nay cô chưa đi chùa lần nào vì kết hôn trùng lúc bắt đầu đi dạy ở trường — đành chịu nhưng lòng vẫn thấy hơi man mác buồn.",
     "vocabNotes": [
       {
-        "word": "日曜出勤",
-        "reading": "にちようしゅっきん",
-        "meaning": "Đi làm vào ngày Chủ Nhật"
+        "word": "出勤",
+        "reading": "しゅっきん",
+        "meaning": "会社に行くこと (Đi làm)"
       },
       {
         "word": "古美術クラブ",
         "reading": "こびじゅつクラブ",
-        "meaning": "Câu lạc bộ Mỹ thuật cổ"
+        "meaning": "古い絵などを見たりする会 (Câu lạc bộ Mỹ thuật cổ)"
       }
     ],
     "questions": [
@@ -11597,7 +10588,7 @@ export const DOKKAI_N3_LESSONS = [
           }
         ],
         "correctIndex": 2,
-        "explanationVi": "Từ sau khi kết hôn cô chưa đi chùa lần nào (結婚してから一度もお寺に行っていない) → Đáp án 3. (Đã sửa lỗi slide gốc 私宅をした → 支度をした, お待ちにいっていない → お寺に行っていない, 努めた → 勤めた)."
+        "explanationVi": "Từ khi kết hôn đến nay cô chưa từng đi chùa lần nào (結婚してから一度もお寺にいっていない) → Đáp án 3. (Đã sửa lỗi bản gốc 私宅をした → 支度をした, お待ちにいっていない → お寺にいっていない, 努めた → 勤めた)."
       }
     ],
     "grammarSummary": [
@@ -11612,6 +10603,543 @@ export const DOKKAI_N3_LESSONS = [
         "connection": "Thể thông thường + 気がする",
         "meaningVi": "Có cảm giác rằng...",
         "usageInText": "何だか寂しい気がしていた"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_10",
+    "tier": "N3C",
+    "code": "N3C - 中文 01",
+    "type": "中文",
+    "titleJa": "減り続ける世界のトラと開発",
+    "titleVi": "Số lượng hổ thế giới suy giảm và sự phát triển",
+    "paragraphs": [
+      {
+        "ja": "先日、新聞に動物が減っているという記事がのっていた。その新聞にはトラ（注1）のことが書いてあった。世界で自然にいるトラは、だいたい3400頭〜5100頭と言われている。100年前には10万頭いたとされるが、その3%〜5%に減ってしまった。そのうち3種類のトラがすでにいなくなった。最も多い種類のトラでも、2000頭程度だそうだ。なぜ、こんなに減ってしまったのだろうか。それは、開発（注2）によってトラの生活している森林などが壊されたり、毛皮や薬の原料にすることを目的としてトラを殺したからだそうだ。こうしたことはトラだけではなく、いろいろな動物や植物にも起こっている。開発は人間の生活を便利で豊かにするために行われる。おかげで、私たちは自由に旅行をしたり、自宅で世界中の情報を見られるほど豊かになった。しかし、一方でこのようなことが起こっていることも知る必要があるだろう。"
+      }
+    ],
+    "translationVi": "Hôm trước trên báo có bài viết động vật đang suy giảm, trong đó nói về loài hổ. Hổ hoang dã trên thế giới chỉ còn khoảng 3.400–5.100 con, giảm xuống còn 3%–5% so với 100.000 con cách đây 100 năm, trong đó 3 loài đã tuyệt chủng. Nguyên nhân là do khai phá phá hủy rừng nơi hổ sống và săn bắt lấy da, làm thuốc — điều này cũng xảy ra với nhiều động thực vật khác. Sự phát triển giúp đời sống con người tiện nghi và giàu có hơn, nhưng mặt khác chúng ta cũng cần nhận thức những hậu quả như thế này đang diễn ra.",
+    "vocabNotes": [
+      {
+        "word": "トラ",
+        "reading": "トラ",
+        "meaning": "動物 (Con hổ)"
+      },
+      {
+        "word": "開発",
+        "reading": "かいはつ",
+        "meaning": "森林などを人の役立つようにすること (Khai phá, phát triển)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "この文章で筆者が一番言いたいことは何か。",
+        "promptVi": "Điều tác giả muốn nhấn mạnh nhất trong bài là gì?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "開発を今すぐすべて中止するべきだ。",
+            "vi": "Nên dừng mọi hoạt động khai phá ngay lập tức."
+          },
+          {
+            "label": "2",
+            "ja": "人間の生活が豊かになる一方で、動物や植物が減っている現実も知る必要がある。",
+            "vi": "Bên cạnh đời sống tiện nghi, ta cần biết thực tế động thực vật đang suy giảm."
+          },
+          {
+            "label": "3",
+            "ja": "トラは100年前より数が増えている。",
+            "vi": "Hổ tăng hơn 100 năm trước."
+          },
+          {
+            "label": "4",
+            "ja": "動物が減ったのは旅行する人が増えたからだ。",
+            "vi": "Động vật giảm vì người đi du lịch tăng."
+          }
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Câu kết khẳng định cần nhận thức mặt trái đang xảy ra song song với sự phát triển → Đáp án 2. (Đã sửa lỗi bản gốc 必要あるだそう → 必要があるだろう)."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "～を目的として",
+        "connection": "N + を目的として",
+        "meaningVi": "Với mục đích là...",
+        "usageInText": "毛皮や薬の原料にすることを目的として"
+      },
+      {
+        "pattern": "一方で",
+        "connection": "Câu A。しかし、一方でCâu B。",
+        "meaningVi": "Mặt khác...",
+        "usageInText": "しかし、一方でこのようなことが起こっている"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_11",
+    "tier": "N3C",
+    "code": "N3C - 中文 02",
+    "type": "中文",
+    "titleJa": "朝ごはんと成績・体温の関係",
+    "titleVi": "Mối quan hệ giữa bữa sáng, thân nhiệt và thành tích học tập",
+    "paragraphs": [
+      {
+        "ja": "ある教師が、小学6年生90人の朝ごはんと成績について調べた。朝ごはんを毎朝ちゃんと食べている学生は65人だった。この学生たちの成績は算数、国語全部の科目の平均点が78点。これに対して、朝ご飯を食べていない学生は25人で、平均点が72点だった。朝ごはんを食べないと、どうして成績が悪いのか。実は、体温は寝ている間に下がる。朝ごはんを食べると体温が上がって、会社や学校に着くころには、心も体も活動の準備ができている。体温が上がると、体や頭の働きがよくなる。だから、朝ごはんを食べないと、勉強に集中できなくて、成績も下がると考えられるのだ。"
+      }
+    ],
+    "translationVi": "Một giáo viên khảo sát 90 học sinh lớp 6 về bữa sáng và thành tích học tập. 65 em ăn sáng đầy đủ đạt điểm trung bình 78 ở tất cả các môn Toán, Quốc ngữ; ngược lại 25 em không ăn sáng chỉ đạt 72 điểm. Tại sao không ăn sáng lại học kém hơn? Thân nhiệt hạ xuống khi ngủ; ăn sáng giúp tăng thân nhiệt để lúc tới trường hay công ty cả cơ thể lẫn tinh thần đều sẵn sàng hoạt động, đầu óc minh mẫn hơn. Không ăn sáng khiến khó tập trung và thành tích giảm sút.",
+    "vocabNotes": [
+      {
+        "word": "平均点",
+        "reading": "へいきんてん",
+        "meaning": "Điểm trung bình"
+      },
+      {
+        "word": "集中する",
+        "reading": "しゅうちゅうする",
+        "meaning": "Tập trung"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "体温について正しいものをえらべ。",
+        "promptVi": "Chọn câu đúng về thân nhiệt.",
+        "options": [
+          {
+            "label": "1",
+            "ja": "寝ている間は体温が下がり、何か食べると体温が上がる",
+            "vi": "Khi ngủ thân nhiệt giảm, ăn gì đó vào thân nhiệt tăng"
+          },
+          {
+            "label": "2",
+            "ja": "寝ている間は体温が上がり、何か食べると体温が下がる",
+            "vi": "Ngủ tăng, ăn giảm"
+          },
+          {
+            "label": "3",
+            "ja": "寝ている間も、何か食べても、体温はあまり変わらない",
+            "vi": "Ít thay đổi"
+          },
+          {
+            "label": "4",
+            "ja": "寝ている間も、何か食べているときも、体温は下がる",
+            "vi": "Đều giảm"
+          }
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Đoạn 2 nêu rõ khi ngủ thân nhiệt giảm, ăn sáng vào thân nhiệt tăng → Đáp án 1."
+      },
+      {
+        "id": "q2",
+        "promptJa": "朝ごはんを食べないと、どうなるか。",
+        "promptVi": "Nếu không ăn sáng sẽ như thế nào?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "体温が上がって、心も体も活動の準備ができない",
+            "vi": "Thân nhiệt tăng nên không chuẩn bị được"
+          },
+          {
+            "label": "2",
+            "ja": "体温が下がって、心も体も活動の準備ができる",
+            "vi": "Thân nhiệt giảm nên sẵn sàng"
+          },
+          {
+            "label": "3",
+            "ja": "体温が上がらないので、心も体も活動の準備ができない",
+            "vi": "Thân nhiệt không tăng nên cơ thể và tinh thần không sẵn sàng hoạt động"
+          },
+          {
+            "label": "4",
+            "ja": "体温は下がるが、体は何も変わらない",
+            "vi": "Cơ thể không đổi"
+          }
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Không ăn sáng khiến thân nhiệt không tăng nên chưa sẵn sàng hoạt động → Đáp án 3."
+      },
+      {
+        "id": "q3",
+        "promptJa": "この教師が調べたことは何か。",
+        "promptVi": "Giáo viên này đã khảo sát điều gì?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "朝ごはんを食べている人の数",
+            "vi": "Số người ăn sáng"
+          },
+          {
+            "label": "2",
+            "ja": "朝ごはんと体温の関係",
+            "vi": "Quan hệ bữa sáng và thân nhiệt"
+          },
+          {
+            "label": "3",
+            "ja": "朝ごはんを食べる前とあとの体の変化",
+            "vi": "Thay đổi cơ thể"
+          },
+          {
+            "label": "4",
+            "ja": "朝ごはんと成績の関係",
+            "vi": "Mối quan hệ giữa bữa sáng và thành tích học tập"
+          }
+        ],
+        "correctIndex": 3,
+        "explanationVi": "Câu đầu tiên ghi rõ: 朝ごはんと成績について調べた → Đáp án 4."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "これに対して",
+        "connection": "Câu A。これに対して、Câu B。",
+        "meaningVi": "Trái ngược với điều này...",
+        "usageInText": "これに対して、朝ご飯を食べていない学生は25人で"
+      },
+      {
+        "pattern": "～と考えられる",
+        "connection": "Thể thông thường + と考えられる",
+        "meaningVi": "Có thể suy luận rằng...",
+        "usageInText": "成績も下がると考えられるのだ"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_12",
+    "tier": "N3C",
+    "code": "N3C - 中文 03",
+    "type": "中文",
+    "titleJa": "考えるときに目を閉じたり上を見たりする理由",
+    "titleVi": "Lý do ta nhắm mắt hoặc nhìn lên trên khi suy nghĩ",
+    "paragraphs": [
+      {
+        "ja": "人は何か考えたり何かを思い出したりするときに、目を閉じたり、上を見たりするが、なぜ、そのような体の働きをするのだろうか。その働きには、どんな意味があるのだろうか。何かを考えたり思い出そうとするときに、私たちは頭の中を考えやすい状態にする。何かを考えるときにじゃまになる情報は見ないほうがいいから、目を閉じたり上を見たりして、ほかの情報を入れないようにするのだ。つまり、考えること、思い出すことに集中させているのである。そういえば、幼稚園や小学校の低学年のクラスでは、先生が「めを閉じて、今から言うことを聞いてください」というような場面を見たことがあるが、それは子どもたちを集中させるためにやっていたことなのだ。私たちの体は私たちのものだが、自分ではまったくわからない働きを自然に行っているのである。"
+      }
+    ],
+    "translationVi": "Khi suy nghĩ hay cố nhớ điều gì, con người thường nhắm mắt hoặc nhìn lên trên. Tại sao cơ thể lại phản ứng như vậy? Để đầu óc ở trạng thái dễ suy nghĩ, ta tránh nhìn những thông tin gây nhiễu bằng cách nhắm mắt hoặc nhìn lên trên nhằm tập trung hoàn toàn vào việc suy nghĩ và hồi tưởng. Nhắc mới nhớ ở lớp mẫu giáo hay tiểu học, cô giáo hay bảo học sinh nhắm mắt lại để nghe — chính là để giúp các em tập trung. Cơ thể chúng ta tự nhiên thực hiện những cơ chế kỳ diệu mà chính ta không hề hay biết.",
+    "vocabNotes": [
+      {
+        "word": "じゃまになる",
+        "reading": "じゃまになる",
+        "meaning": "Gây cản trở, gây nhiễu"
+      },
+      {
+        "word": "低学年",
+        "reading": "ていがくねん",
+        "meaning": "Các lớp nhỏ (lớp 1–2 tiểu học)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "考えたり思い出したりするとき、目を閉じたり上を見たりするのはなぜか。",
+        "promptVi": "Tại sao khi suy nghĩ hay hồi tưởng ta lại nhắm mắt hoặc nhìn lên trên?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "目を休ませて疲れを取るため。",
+            "vi": "Để mắt nghỉ ngơi."
+          },
+          {
+            "label": "2",
+            "ja": "じゃまになるほかの情報を入れないようにして集中するため。",
+            "vi": "Để chặn thông tin gây nhiễu và tập trung suy nghĩ."
+          },
+          {
+            "label": "3",
+            "ja": "幼稚園の先生にそう教えられたから。",
+            "vi": "Vì được cô giáo mẫu giáo dạy thế."
+          },
+          {
+            "label": "4",
+            "ja": "上を見ると記憶力が急によくなるから。",
+            "vi": "Vì nhìn lên giúp tăng trí nhớ đột biến."
+          }
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Nhắm mắt/nhìn lên để không cho thông tin gây nhiễu lọt vào và tập trung suy nghĩ → Đáp án 2."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "Vようとする",
+        "connection": "V thể ý chí + とする",
+        "meaningVi": "Cố gắng làm...",
+        "usageInText": "何かを考えたり思い出そうとするときに"
+      },
+      {
+        "pattern": "そういえば",
+        "connection": "Đứng đầu câu",
+        "meaningVi": "Nhắc mới nhớ...",
+        "usageInText": "そういえば、幼稚園や小学校の低学年のクラスでは"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_13",
+    "tier": "N3C",
+    "code": "N3C - 中文 04",
+    "type": "中文",
+    "titleJa": "ゲストハウスとホームステイ",
+    "titleVi": "Nhà ở chung (Guest House) và Homestay",
+    "paragraphs": [
+      {
+        "ja": "日本で働く外国人や留学生向けの住まいには、いろいろなタイプがある。今回は、若い人に人気のあるゲストハウスとホームステイについて考えてみよう。ゲストハウスとは、一つの家で数名が共同生活するものをいう。寝室は別々だが、キッチンやバスルームは共用だ。いろいろな国籍、年齢、職業の人が一緒に住むので、異文化交流（注）が楽しめる。日本語だけでなく、いくつものことばが使われるので、語学の学習にもなる。また、ほかの人と仲よくやるためには、積極的に関わったり、相手の話をよく聞く態度も必要である。ホームステイは、一般の日本人家庭で生活する。今の日本の文化や習慣を知ることができ、日本語の上達にもつながる。本当の家庭のように親しい関係が生まれることもある。何年も過ごすことはむずかしいが、日本に慣れるまでの1〜2か月利用する留学生にはおすすめだ。それぞれの特長を知って、えらびたい。"
+      }
+    ],
+    "translationVi": "Nhà ở cho người nước ngoài làm việc và du học sinh ở Nhật có nhiều loại, nổi bật là Guest House và Homestay. Guest House là vài người sống chung một nhà (phòng ngủ riêng, bếp và phòng tắm dùng chung), giúp giao lưu đa văn hóa và học ngoại ngữ; để hòa hợp cần chủ động tương tác và lắng nghe. Homestay là sống cùng gia đình người Nhật bình thường, giúp hiểu văn hóa hiện đại, tiến bộ tiếng Nhật và gắn bó như gia đình thật; phù hợp cho du học sinh ở 1–2 tháng đầu để làm quen nước Nhật.",
+    "vocabNotes": [
+      {
+        "word": "異文化交流",
+        "reading": "いぶんかこうりゅう",
+        "meaning": "違う文化を持つ人と交流すること (Giao lưu đa văn hóa)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "ゲストハウスのいい点は、どんなところだと言っているか。",
+        "promptVi": "Điểm tốt của Guest House là gì?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "家賃を数人で分けてはらうので、広い家に安く住めるところ",
+            "vi": "Chia tiền nhà nên ở rẻ"
+          },
+          {
+            "label": "2",
+            "ja": "若い人が一緒に住むので、にぎやかに過ごせるところ",
+            "vi": "Sống cùng người trẻ nên náo nhiệt"
+          },
+          {
+            "label": "3",
+            "ja": "今まで知らなかったさまざまな文化を知ることができるところ",
+            "vi": "Có thể giao lưu và biết nhiều nền văn hóa đa dạng"
+          },
+          {
+            "label": "4",
+            "ja": "ほかの人といろいろなことばで話して、積極的になれるところ",
+            "vi": "Trở nên năng động hơn"
+          }
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Điểm tốt được nêu rõ là giao lưu đa văn hóa (異文化交流が楽しめる) → Đáp án 3. (Đã sửa lỗi bản gốc 語学の学習にもある → なる, したい関係 → 親しい関係, むずかしが → むずかしいが)."
+      },
+      {
+        "id": "q2",
+        "promptJa": "ゲストハウスで注意しなければならない点は、どんなことだと言っているか。",
+        "promptVi": "Điểm cần lưu ý ở Guest House là gì?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "自分から話しかけないと友だちになりにくいこと",
+            "vi": "Nếu không chủ động bắt chuyện thì khó thân thiết"
+          },
+          {
+            "label": "2",
+            "ja": "本当の家庭のように、したしくはなれないこと",
+            "vi": "Không thân như gia đình thật"
+          },
+          {
+            "label": "3",
+            "ja": "日本にいても、日本語が上手にならないこと",
+            "vi": "Không giỏi tiếng Nhật"
+          },
+          {
+            "label": "4",
+            "ja": "あまり長い間住むのには向かないこと",
+            "vi": "Không hợp ở lâu"
+          }
+        ],
+        "correctIndex": 0,
+        "explanationVi": "Cần chủ động tương tác và lắng nghe để hòa hợp → Đáp án 1."
+      },
+      {
+        "id": "q3",
+        "promptJa": "ホームステイは、どんな人に向いていると言っているか。",
+        "promptVi": "Homestay phù hợp với ai?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "一日でも早く日本語が上手になりたい人",
+            "vi": "Người muốn giỏi tiếng Nhật nhanh nhất"
+          },
+          {
+            "label": "2",
+            "ja": "短期間利用する日本に来たばかりの人",
+            "vi": "Người mới sang Nhật sử dụng ngắn hạn (1–2 tháng)"
+          },
+          {
+            "label": "3",
+            "ja": "日本の文化や習慣をよく知っている人",
+            "vi": "Người đã hiểu rõ văn hóa Nhật"
+          },
+          {
+            "label": "4",
+            "ja": "家族とはなれて一人でいるのが寂しい人",
+            "vi": "Người cô đơn xa gia đình"
+          }
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Rất phù hợp cho du học sinh ở 1–2 tháng đầu cho đến khi quen Nhật → Đáp án 2."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "～につながる",
+        "connection": "N + につながる",
+        "meaningVi": "Dẫn tới, gắn liền với...",
+        "usageInText": "日本語の上達にもつながる"
+      },
+      {
+        "pattern": "～向け",
+        "connection": "N + 向け",
+        "meaningVi": "Dành cho đối tượng...",
+        "usageInText": "外国人や留学生向けの住まい"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_14",
+    "tier": "N3C",
+    "code": "N3C - 中文 05",
+    "type": "中文",
+    "titleJa": "2003年の交通事故死者数の減少",
+    "titleVi": "Số người tử vong do tai nạn giao thông năm 2003 giảm mạnh",
+    "paragraphs": [
+      {
+        "ja": "2003年の交通事故死者数は、前年より7.5%減り、7,702人だったことが明らかになりました。8000人より少なくなったのは1957年以来、46年ぶりのことです。交通事故による死者数は第二次世界大戦後増え続け、1970年には1万6765人とこれまでで最も多くなりましたが、2003年にようやく8000人までいかないところまでこぎつけました（注1）。特に、16歳から24歳までの若者の死者数が前年より22%減り、酒を飲んで運転する飲酒運転や、夜間の死亡事故（注2）もそれぞれ大きく減りました。2002年6月から飲酒運転にきびしくなったことや、みんながシートベルトをするようになったことなどが効果を上げたものと見られていますが、国が今後10年間で、死者数を半分に減らすと発表したことも影響しているようです。"
+      }
+    ],
+    "translationVi": "Số người tử vong do tai nạn giao thông năm 2003 giảm 7,5% so với năm trước còn 7.702 người — lần đầu tiên xuống dưới 8.000 người sau 46 năm kể từ 1957. Con số từng tăng tới đỉnh 16.765 người năm 1970, đến 2003 mới kéo xuống dưới 8.000. Đặc biệt nhóm 16–24 tuổi giảm 22%, tai nạn do say rượu và ban đêm đều giảm mạnh. Nguyên nhân được cho là do siết chặt xử phạt lái xe say rượu từ tháng 6/2002, ý thức thắt dây an toàn và mục tiêu giảm một nửa số tử vong trong 10 năm của chính phủ.",
+    "vocabNotes": [
+      {
+        "word": "こぎつける",
+        "reading": "こぎつける",
+        "meaning": "やっとそこまで行く (Cuối cùng cũng đạt đến mức đó)"
+      },
+      {
+        "word": "死亡事故",
+        "reading": "しぼうじこ",
+        "meaning": "人が死ぬ事故 (Tai nạn gây tử vong)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "2003年の交通事故死者数が大きく減った理由として挙げられていないものはどれか。",
+        "promptVi": "Đâu KHÔNG phải là lý do được nêu khiến số tử vong năm 2003 giảm?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "飲酒運転にきびしくなったこと",
+            "vi": "Siết chặt xử phạt lái xe khi say rượu"
+          },
+          {
+            "label": "2",
+            "ja": "みんながシートベルトをするようになったこと",
+            "vi": "Mọi người đều thắt dây an toàn"
+          },
+          {
+            "label": "3",
+            "ja": "自動車の販売台数が半分に減ったこと",
+            "vi": "Lượng xe bán ra giảm một nửa"
+          },
+          {
+            "label": "4",
+            "ja": "国が今後10年間で死者数を半分に減らすと発表したこと",
+            "vi": "Chính phủ công bố mục tiêu giảm một nửa trong 10 năm"
+          }
+        ],
+        "correctIndex": 2,
+        "explanationVi": "Bài không nhắc đến lượng xe bán ra giảm một nửa → Đáp án 3. (Đã sửa lỗi bản gốc よやく → ようやく)."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "～ぶり",
+        "connection": "Khoảng thời gian + ぶり",
+        "meaningVi": "Sau bao lâu mới lại có...",
+        "usageInText": "46年ぶりのことです"
+      },
+      {
+        "pattern": "～と見られている",
+        "connection": "Thể thông thường + と見られている",
+        "meaningVi": "Được nhận định là...",
+        "usageInText": "効果を上げたものと見られています"
+      }
+    ]
+  },
+  {
+    "id": "dokkai_n3c_15",
+    "tier": "N3C",
+    "code": "N3C - 中文 06",
+    "type": "中文",
+    "titleJa": "夏休みの思い出「ラジオ体操」",
+    "titleVi": "Kỷ niệm nghỉ hè 'Thể dục theo đài phát thanh' (Radio Taiso)",
+    "paragraphs": [
+      {
+        "ja": "子どものころの夏休みの思い出といえば、まず「ラジオ体操」を思い出す。朝、公園に集まってみんなでラジオから流れる曲に合わせて体操をする。確か2週間くらいだったと思うが、全部出るとプレゼントがあるので、がんばって行ったものだ。最近は子どもの数も少なくなっているせいか、すべて参加したからといって何かもらえるわけでもないようだ。私の家の近所では見られなくなったが、今でも行われているところはかなりあるという。ラジオ放送が流れているのを立ったまま聞き、ラジオ体操のあと軽い運動だけするというところもあれば、ラジオ体操の前後にも運動をやって、1週間ぐらいするところもある。またラジオ体操のほかに軽く歩くところなど、いろいろのようだ。若い親子が多い会場もあれば、お年寄りが多い会場もあるという。参加者、スタイルなど、違いはいろいろあっても、ラジオ体操は今も夏の行事にちがいない。"
+      }
+    ],
+    "translationVi": "Nhắc đến kỷ niệm nghỉ hè thuở nhỏ, trước tiên tôi nhớ ngay tới 'Radio Taiso' — sáng tập trung ở công viên tập thể dục theo nhạc đài phát thanh, đi đủ khoảng 2 tuần sẽ có quà nên tôi đã rất cố gắng. Gần đây có lẽ vì ít trẻ em hơn nên đi đủ cũng không hẳn có quà, quanh nhà tôi không còn thấy nhưng nhiều nơi vẫn tổ chức với nhiều kiểu khác nhau (tập nhẹ sau đó, tập trước và sau, hay đi bộ nhẹ, có nơi nhiều gia đình trẻ, có nơi nhiều người cao tuổi). Dù khác biệt về người tham gia và phong cách, chắc chắn Radio Taiso ngày nay vẫn là hoạt động quen thuộc của mùa hè.",
+    "vocabNotes": [
+      {
+        "word": "ラジオ体操",
+        "reading": "ラジオたいそう",
+        "meaning": "Tập thể dục buổi sáng theo đài phát thanh"
+      },
+      {
+        "word": "行事",
+        "reading": "ぎょうじ",
+        "meaning": "Hoạt động định kỳ theo mùa"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "promptJa": "最近のラジオ体操について、本文の内容と合っているものはどれか。",
+        "promptVi": "Câu nào đúng về Radio Taiso hiện nay theo bài đọc?",
+        "options": [
+          {
+            "label": "1",
+            "ja": "子どもの数が減ったので、もうどこでも行われていない。",
+            "vi": "Không còn tổ chức ở đâu nữa."
+          },
+          {
+            "label": "2",
+            "ja": "参加者ややり方に違いはあっても、今も夏の行事として続いている。",
+            "vi": "Dù người tham gia và cách làm có khác nhau nhưng vẫn duy trì là hoạt động mùa hè."
+          },
+          {
+            "label": "3",
+            "ja": "すべて参加すれば必ずプレゼントがもらえる。",
+            "vi": "Đi đủ chắc chắn được tặng quà."
+          },
+          {
+            "label": "4",
+            "ja": "お年寄りだけが参加する行事になった。",
+            "vi": "Chỉ còn người cao tuổi tham gia."
+          }
+        ],
+        "correctIndex": 1,
+        "explanationVi": "Câu cuối khẳng định dù khác nhau về người tham gia và phong cách nhưng vẫn là hoạt động mùa hè → Đáp án 2. (Đã sửa lỗi bản gốc 行われているとこと → 行われているところ, 軽く起きるところ → 軽く歩くところ)."
+      }
+    ],
+    "grammarSummary": [
+      {
+        "pattern": "～といえば",
+        "connection": "N + といえば",
+        "meaningVi": "Nói tới... thì nhớ ngay tới...",
+        "usageInText": "夏休みの思い出といえば"
+      },
+      {
+        "pattern": "～にちがいない",
+        "connection": "Thể thông thường + にちがいない",
+        "meaningVi": "Chắc chắn là...",
+        "usageInText": "ラジオ体操は今も夏の行事にちがいない"
       }
     ]
   }

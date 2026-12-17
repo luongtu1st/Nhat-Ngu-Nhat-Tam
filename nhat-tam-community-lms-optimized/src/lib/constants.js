@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.58';
+export const APP_VERSION = 'Ver.sw01.59';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Trọn bộ 112 bài Đọc hiểu N3 (55 N3A • 39 N3B • 18 N3C), sửa lỗi đăng nhập Bản Test & tối ưu Check-in Tâm trạng 1 lần/ngày!',
+  headline: 'Nâng cấp toàn diện Trung tâm Luyện đề (30 đề/kỳ thi: JLPT, 介護 115 câu, 社会 129 câu 2026) & chuẩn hóa 99% Đọc hiểu N3A–N3C!',
   highlights: [
     {
-      icon: '🔐',
-      title: 'Khắc phục triệt để lỗi không tìm thấy ID luongtu1st trên Bản Test',
-      desc: 'Tự động nhận diện chế độ cách ly cục bộ & tự khởi tạo tài khoản Super Admin gốc khi cơ sở dữ liệu Test còn trống.'
-    },
-    {
       icon: '📖',
-      title: 'Trọn bộ 112 bài Đọc hiểu N3 (55 N3A • 39 N3B • 18 N3C)',
-      desc: 'Gỡ bỏ mục “Tất cả” trong Giáo án bài giảng, bỏ số thứ tự đầu đoạn, giữ nguyên văn bản đọc hiểu chuẩn & gộp bản dịch tiếng Việt thành 1 đoạn dưới bài đọc.'
+      title: 'Chuẩn hóa 99% dữ liệu gốc Đọc hiểu N3A (55 bài) & N3C (15 bài)',
+      desc: 'Bỏ ngắt dòng tự động giữa câu ở N3A, hiệu đính sạch lỗi OCR và đồng bộ chính xác 100% nội dung gốc từ bộ slide 短文 & 中文 cho N3C.'
     },
     {
-      icon: '💚',
-      title: 'Tinh gọn hộp thoại “Hôm nay tâm trạng của bạn như thế nào?” (1 lần/ngày)',
-      desc: 'Bỏ nút “Để sau” và dòng “(không bắt buộc)”; sau khi gửi xong sẽ không hiện lại khi đăng xuất/đăng nhập lại trong cùng ngày.'
+      icon: '📝',
+      title: 'Nâng cấp JLPT lên 30 bộ đề/cấp độ (Đề số 01 → Đề số 30, 0% trùng lặp)',
+      desc: 'Bổ sung cách đọc Hiragana chuẩn, bỏ dòng mô tả dư thừa và nâng cấp giao diện “Thi bấm giờ” sinh động giúp tập trung tối đa.'
     },
     {
-      icon: '⭐',
-      title: 'Kiểm tra sạch 114/114 tệp — 0 lỗi hệ thống',
-      desc: 'Vận hành mượt mà trên cả Bản Test (nhat-ngu-nhat-tam.vercel.app) và Bản Chính (nhattam.congdong.org).'
+      icon: '🩺',
+      title: '30 bộ đề 介護福祉士 (đủ 115 câu/đề) & 30 bộ đề 社会福祉士 (đủ 129 câu chuẩn 2026)',
+      desc: 'Giải thích song ngữ Nhật–Việt, kèm Hiragana cho Kanji khó (N3+ / N2+), tắt hoàn toàn chế độ random và bổ sung nút phóng to/thu nhỏ văn bản.'
+    },
+    {
+      icon: '⏱️',
+      title: 'Đồng hồ phòng thi HH:MM:SS chuẩn thời gian thực tế + Bảng chọn nhanh câu hỏi',
+      desc: '220 phút cho 介護福祉士, 240 phút cho 社会福祉士 và lưới nhảy nhanh câu hỏi mượt mà.'
     }
   ]
 };
