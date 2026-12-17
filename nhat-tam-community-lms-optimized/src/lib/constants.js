@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.59';
+export const APP_VERSION = 'Ver.sw01.60';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Nâng cấp toàn diện Trung tâm Luyện đề (30 đề/kỳ thi: JLPT, 介護 115 câu, 社会 129 câu 2026) & chuẩn hóa 99% Đọc hiểu N3A–N3C!',
+  headline: 'Bổ sung nút “Chỉnh sửa văn bản” đồng bộ thời gian thực cho Đọc hiểu & Trung tâm luyện đề thi (Phó Super Admin & Super Admin)!',
   highlights: [
     {
-      icon: '📖',
-      title: 'Chuẩn hóa 99% dữ liệu gốc Đọc hiểu N3A (55 bài) & N3C (15 bài)',
-      desc: 'Bỏ ngắt dòng tự động giữa câu ở N3A, hiệu đính sạch lỗi OCR và đồng bộ chính xác 100% nội dung gốc từ bộ slide 短文 & 中文 cho N3C.'
+      icon: '✏️',
+      title: 'Nút “Chỉnh sửa văn bản” trực tiếp trong Đọc hiểu N3 (N3A • N3B • N3C)',
+      desc: 'Cho phép Phó Super Admin & Super Admin sửa tiêu đề, bài đọc tiếng Nhật, bản dịch tiếng Việt, câu hỏi & đáp án và đồng bộ ngay lên toàn hệ thống.'
     },
     {
       icon: '📝',
-      title: 'Nâng cấp JLPT lên 30 bộ đề/cấp độ (Đề số 01 → Đề số 30, 0% trùng lặp)',
-      desc: 'Bổ sung cách đọc Hiragana chuẩn, bỏ dòng mô tả dư thừa và nâng cấp giao diện “Thi bấm giờ” sinh động giúp tập trung tối đa.'
+      title: 'Nút “Chỉnh sửa văn bản” trực tiếp trong Trung tâm luyện đề thi (JLPT • 介護福祉士 • 社会福祉士)',
+      desc: 'Chỉnh sửa nhanh nội dung câu hỏi, từng đáp án, chọn đáp án đúng và giải thích song ngữ Nhật–Việt ngay trên từng câu hỏi.'
     },
     {
-      icon: '🩺',
-      title: '30 bộ đề 介護福祉士 (đủ 115 câu/đề) & 30 bộ đề 社会福祉士 (đủ 129 câu chuẩn 2026)',
-      desc: 'Giải thích song ngữ Nhật–Việt, kèm Hiragana cho Kanji khó (N3+ / N2+), tắt hoàn toàn chế độ random và bổ sung nút phóng to/thu nhỏ văn bản.'
+      icon: '🔒',
+      title: 'Phân quyền hiển thị nghiêm ngặt — chỉ Phó Super Admin & Super Admin nhìn thấy',
+      desc: 'Hoàn toàn ẩn với tất cả các vai trò khác, có nút “Khôi phục bản gốc” an toàn khi cần.'
     },
     {
-      icon: '⏱️',
-      title: 'Đồng hồ phòng thi HH:MM:SS chuẩn thời gian thực tế + Bảng chọn nhanh câu hỏi',
-      desc: '220 phút cho 介護福祉士, 240 phút cho 社会福祉士 và lưới nhảy nhanh câu hỏi mượt mà.'
+      icon: '✅',
+      title: 'Kế thừa trọn vẹn 109 bài Đọc hiểu chuẩn gốc & 30 bộ đề mỗi kỳ thi từ Ver.sw01.59',
+      desc: 'Kiểm tra sạch 115/115 tệp mã nguồn — 0 lỗi hệ thống.'
     }
   ]
 };

@@ -10,6 +10,8 @@ import { ExamRunner } from './ExamRunner';
 
 export function ShakaiPracticeView({
   t,
+  currentUser = null,
+  showToast,
   examScores,
   onSaveScore,
   onBackToHub,
@@ -33,6 +35,8 @@ export function ShakaiPracticeView({
       <div className="max-w-3xl mx-auto">
         <ExamRunner
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examSet={activeSet}
           trackLabel="社会福祉士"
           accentColor="rose"

@@ -130,6 +130,8 @@ export function WelfareTab({
       <Suspense fallback={<ViewLoader />}>
         <JlptPracticeView
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examScores={examScores}
           onSaveScore={onSaveScore}
           onBackToHub={() => onSelectTrack(null)}
@@ -145,6 +147,8 @@ export function WelfareTab({
       <Suspense fallback={<ViewLoader />}>
         <KaigoPracticeView
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examScores={examScores}
           onSaveScore={onSaveScore}
           onBackToHub={() => onSelectTrack(null)}
@@ -160,6 +164,8 @@ export function WelfareTab({
       <Suspense fallback={<ViewLoader />}>
         <ShakaiPracticeView
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examScores={examScores}
           onSaveScore={onSaveScore}
           onBackToHub={() => onSelectTrack(null)}
@@ -207,6 +213,8 @@ export function WelfareTab({
         <div className="max-w-3xl mx-auto">
           <ExamRunner
             t={t}
+            currentUser={currentUser}
+            showToast={showToast}
             examSet={activeMistakeExamSet}
             trackLabel="📕 Sổ tay câu làm sai"
             accentColor="rose"

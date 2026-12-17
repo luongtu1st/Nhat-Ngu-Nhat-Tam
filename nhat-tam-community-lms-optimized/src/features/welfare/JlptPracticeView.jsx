@@ -12,6 +12,8 @@ import { ExamRunner } from './ExamRunner';
 
 export function JlptPracticeView({
   t,
+  currentUser = null,
+  showToast,
   examScores,
   onSaveScore,
   onBackToHub,
@@ -46,6 +48,8 @@ export function JlptPracticeView({
       <div className="max-w-3xl mx-auto">
         <ExamRunner
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examSet={activeExamSet}
           trackLabel={`JLPT ${level}`}
           accentColor="indigo"

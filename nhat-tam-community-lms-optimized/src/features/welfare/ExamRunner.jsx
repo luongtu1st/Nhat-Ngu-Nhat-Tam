@@ -1,9 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { recordMistakeQuestion, removeMistakeQuestion } from '../../lib/mistakeReviewStore';
+import { getEffectiveSystemRole, isSuperOrDeputy } from '../../lib/constants';
+import {
+  getCachedExamQuestionOverrides,
+  mergeExamQuestionWithOverride,
+  resetExamQuestionOverride,
+  saveExamQuestionOverride,
+  subscribeExamQuestionOverrides
+} from '../../lib/contentTextOverridesService';
 import {
   CheckCircle2, X, RotateCcw, Clock,
   AlertCircle, ChevronLeft, ChevronRight, ArrowLeft, Award, Lightbulb,
-  ZoomIn, ZoomOut, LayoutGrid, Flame
+  ZoomIn, ZoomOut, LayoutGrid, Flame, Edit3, Save
 } from 'lucide-react';
 
 const FONT_LEVELS = [
@@ -52,6 +60,8 @@ function formatClock(secs) {
 
 export function ExamRunner({
   t,
+  currentUser = null,
+  showToast,
   examSet,
   trackLabel,
   accentColor = 'indigo', // 'indigo' | 'emerald' | 'rose'
@@ -72,6 +82,17 @@ export function ExamRunner({
   const [fontIdx, setFontIdx] = useState(1);
   const [showNavGrid, setShowNavGrid] = useState(false);
   const [localQuestions, setLocalQuestions] = useState(() => examSet.questions || []);
+  const [questionOverrides, setQuestionOverrides] = useState(() => getCachedExamQuestionOverrides());
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editDraft, setEditDraft] = useState(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+
+  // Chỉ Phó Super Admin và Super Admin mới thấy nút chỉnh sửa văn bản trong Trung tâm luyện đề thi
+  const canEditExamText = Boolean(
+    currentUser && isSuperOrDeputy(getEffectiveSystemRole(currentUser))
+  );
+
+  useEffect(() => subscribeExamQuestionOverrides(setQuestionOverrides), []);
 
   const attemptIdentity = examSet.attemptKey || examSet.id;
   const totalDuration = examSet.durationSec || 1800;
@@ -214,8 +235,68 @@ export function ExamRunner({
 
   const activeQuestionIndex =
     currentVisiblePos >= 0 ? filteredIndices[currentVisiblePos] : -1;
-  const activeQuestion =
-    activeQuestionIndex >= 0 ? localQuestions[activeQuestionIndex] : null;
+  const activeQuestion = useMemo(() => {
+    if (activeQuestionIndex < 0) return null;
+    const baseQ = localQuestions[activeQuestionIndex];
+    if (!baseQ) return null;
+    return mergeExamQuestionWithOverride(baseQ, questionOverrides[baseQ.id]);
+  }, [activeQuestionIndex, localQuestions, questionOverrides]);
+
+  const openQuestionEditor = (q) => {
+    if (!canEditExamText || !q) return;
+    setEditDraft({
+      id: q.id,
+      subject: q.subject || '',
+      questionJa: q.questionJa || '',
+      optionsJa: Array.isArray(q.optionsJa) ? [...q.optionsJa] : [],
+      correctIndices: Array.isArray(q.correctIndices) ? [...q.correctIndices] : [0],
+      selectCount: q.selectCount || 1,
+      explanationJa: q.explanationJa || '',
+      explanationVi: q.explanationVi || ''
+    });
+    setEditModalOpen(true);
+  };
+
+  const handleSaveQuestionEdit = async (e) => {
+    e.preventDefault();
+    if (!canEditExamText || !editDraft || savingEdit) return;
+    setSavingEdit(true);
+    try {
+      const cleanCorrect = editDraft.correctIndices.length > 0 ? editDraft.correctIndices : [0];
+      const ok = await saveExamQuestionOverride(
+        editDraft.id,
+        {
+          subject: editDraft.subject.trim(),
+          questionJa: editDraft.questionJa,
+          optionsJa: editDraft.optionsJa,
+          correctIndices: cleanCorrect,
+          explanationJa: editDraft.explanationJa,
+          explanationVi: editDraft.explanationVi
+        },
+        currentUser?.name || currentUser?.username || 'Admin'
+      );
+      setEditModalOpen(false);
+      setEditDraft(null);
+      if (showToast) {
+        showToast(ok ? '✓ Đã lưu chỉnh sửa câu hỏi lên hệ thống!' : 'Đã lưu cục bộ (chưa đồng bộ được đám mây).');
+      }
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
+  const handleResetQuestionEdit = async () => {
+    if (!canEditExamText || !editDraft || savingEdit) return;
+    setSavingEdit(true);
+    try {
+      await resetExamQuestionOverride(editDraft.id, currentUser?.name || 'Admin');
+      setEditModalOpen(false);
+      setEditDraft(null);
+      if (showToast) showToast('↺ Đã khôi phục câu hỏi về bản gốc.');
+    } finally {
+      setSavingEdit(false);
+    }
+  };
 
   const barColors = {
     indigo: 'bg-indigo-600',
@@ -500,11 +581,23 @@ export function ExamRunner({
                   </span>
                 )}
               </div>
-              {q.refCode && (
-                <span className="text-[11px] font-semibold text-slate-400">
-                  {q.refCode}
-                </span>
-              )}
+              <div className="flex items-center gap-2">
+                {canEditExamText && (
+                  <button
+                    type="button"
+                    onClick={() => openQuestionEditor(q)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-2xs transition"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                    <span>Chỉnh sửa văn bản</span>
+                  </button>
+                )}
+                {q.refCode && (
+                  <span className="text-[11px] font-semibold text-slate-400">
+                    {q.refCode}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80">
@@ -634,6 +727,163 @@ export function ExamRunner({
           </article>
         );
       })()}
+
+      {/* Hộp thoại chỉnh sửa văn bản câu hỏi (chỉ Phó Super Admin & Super Admin) */}
+      {canEditExamText && editModalOpen && editDraft && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Chỉnh sửa văn bản câu hỏi luyện đề"
+          className="fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+        >
+          <form
+            onSubmit={handleSaveQuestionEdit}
+            className="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-amber-300"
+          >
+            <div className="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <Edit3 className="w-5 h-5 shrink-0" />
+                <h4 className="font-black text-sm sm:text-base truncate">
+                  Chỉnh sửa văn bản câu hỏi ({activeQuestionIndex + 1}/{localQuestions.length})
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditModalOpen(false)}
+                className="p-1.5 rounded-xl bg-black/10 hover:bg-black/20 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 overflow-y-auto space-y-4 flex-1">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Môn / Phần thi</label>
+                <input
+                  type="text"
+                  value={editDraft.subject}
+                  onChange={(e) => setEditDraft((d) => ({ ...d, subject: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Nội dung câu hỏi (tiếng Nhật)</label>
+                <textarea
+                  rows={4}
+                  value={editDraft.questionJa}
+                  onChange={(e) => setEditDraft((d) => ({ ...d, questionJa: e.target.value }))}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-700">
+                  Các đáp án (tích chọn đáp án đúng)
+                </label>
+                {editDraft.optionsJa.map((opt, idx) => {
+                  const isCorrect = editDraft.correctIndices.includes(idx);
+                  return (
+                    <div key={idx} className="flex items-start gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditDraft((d) => {
+                            if ((d.selectCount || 1) === 1) {
+                              return { ...d, correctIndices: [idx] };
+                            }
+                            const exists = d.correctIndices.includes(idx);
+                            const next = exists
+                              ? d.correctIndices.filter((x) => x !== idx)
+                              : [...d.correctIndices, idx];
+                            return { ...d, correctIndices: next.length > 0 ? next : [idx] };
+                          });
+                        }}
+                        title="Đánh dấu đáp án đúng"
+                        className={`mt-1.5 w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 transition ${
+                          isCorrect
+                            ? 'bg-emerald-600 text-white shadow-xs'
+                            : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                        }`}
+                      >
+                        {idx + 1}
+                      </button>
+                      <textarea
+                        rows={2}
+                        value={opt}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setEditDraft((d) => ({
+                            ...d,
+                            optionsJa: d.optionsJa.map((o, k) => (k === idx ? val : o))
+                          }));
+                        }}
+                        className={`flex-1 px-3 py-1.5 rounded-xl border text-xs sm:text-sm ${
+                          isCorrect ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-300 bg-white'
+                        }`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">🇯🇵 Giải thích tiếng Nhật</label>
+                <textarea
+                  rows={2}
+                  value={editDraft.explanationJa}
+                  onChange={(e) => setEditDraft((d) => ({ ...d, explanationJa: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-emerald-800 mb-1">🇻🇳 Giải thích tiếng Việt</label>
+                <textarea
+                  rows={3}
+                  value={editDraft.explanationVi}
+                  onChange={(e) => setEditDraft((d) => ({ ...d, explanationVi: e.target.value }))}
+                  className="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              {questionOverrides[editDraft.id] ? (
+                <button
+                  type="button"
+                  disabled={savingEdit}
+                  onClick={handleResetQuestionEdit}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Khôi phục bản gốc</span>
+                </button>
+              ) : (
+                <span />
+              )}
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEditModalOpen(false)}
+                  className="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEdit}
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 text-xs sm:text-sm font-black shadow-xs transition"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>{savingEdit ? 'Đang lưu...' : 'Lưu thay đổi'}</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Hộp thoại xác nhận rời khỏi bài thi */}
       {confirmExitOpen && (

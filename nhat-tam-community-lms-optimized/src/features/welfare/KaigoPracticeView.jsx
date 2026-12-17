@@ -10,6 +10,8 @@ import { ExamRunner } from './ExamRunner';
 
 export function KaigoPracticeView({
   t,
+  currentUser = null,
+  showToast,
   examScores,
   onSaveScore,
   onBackToHub,
@@ -33,6 +35,8 @@ export function KaigoPracticeView({
       <div className="max-w-3xl mx-auto">
         <ExamRunner
           t={t}
+          currentUser={currentUser}
+          showToast={showToast}
           examSet={activeSet}
           trackLabel="介護福祉士"
           accentColor="emerald"
