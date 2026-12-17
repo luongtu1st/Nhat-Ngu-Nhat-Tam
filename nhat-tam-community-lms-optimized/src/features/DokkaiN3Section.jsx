@@ -355,43 +355,45 @@ export function DokkaiN3Section({
 
         {detailTab === 'reading' ? (
           <div className="space-y-4">
-            {/* Nội dung bài đọc chia đoạn rõ ràng cho giảng dạy */}
+            {/* Nội dung bài đọc nguyên bản (không đánh số đoạn) + Bản dịch tiếng Việt gộp chung 1 đoạn bên dưới */}
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4" />
                   <span>Nội dung bài đọc (本文)</span>
                 </h3>
-                <span className="text-[11px] font-semibold text-slate-500">
-                  {(activeLesson.paragraphs || []).length} đoạn văn
-                </span>
               </div>
 
-              <div className="space-y-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3.5">
                 {(activeLesson.paragraphs || []).map((para, pIdx) => (
-                  <div
+                  <p
                     key={pIdx}
-                    className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5"
+                    className={`text-slate-900 font-medium whitespace-pre-line ${fontCfg.textCls}`}
                   >
-                    <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-black flex items-center justify-center shrink-0 mt-1">
-                        {pIdx + 1}
-                      </span>
-                      <p className={`text-slate-900 font-medium ${fontCfg.textCls}`}>
-                        {para.ja}
-                      </p>
-                    </div>
-
-                    {canToggleVi && showViTranslation && para.vi && (
-                      <div className="ml-9 pl-3 border-l-2 border-emerald-400 bg-emerald-50/70 rounded-r-xl py-2 pr-3">
-                        <p className={`text-emerald-950 font-medium ${fontCfg.viCls}`}>
-                          🇻🇳 {para.vi}
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                    {para.ja}
+                  </p>
                 ))}
               </div>
+
+              {canToggleVi && showViTranslation && (() => {
+                const mergedVi =
+                  activeLesson.translationVi ||
+                  (activeLesson.paragraphs || [])
+                    .map((p) => String(p.vi || '').trim())
+                    .filter(Boolean)
+                    .join(' ');
+                if (!mergedVi) return null;
+                return (
+                  <div className="p-4 sm:p-5 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50/75 space-y-1.5">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
+                      🇻🇳 Bản dịch tiếng Việt
+                    </p>
+                    <p className={`text-emerald-950 font-medium whitespace-pre-line ${fontCfg.viCls}`}>
+                      {mergedVi}
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Từ vựng trọng tâm trong bài đọc */}

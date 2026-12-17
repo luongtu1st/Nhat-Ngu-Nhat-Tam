@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.57';
+export const APP_VERSION = 'Ver.sw01.58';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Khắc phục triệt để lỗi hiển thị Quản trị (getCachedMoodHealthLogs) & kiểm tra sạch 100% toàn hệ thống trên Ver.sw01.57!',
+  headline: 'Trọn bộ 112 bài Đọc hiểu N3 (55 N3A • 39 N3B • 18 N3C), sửa lỗi đăng nhập Bản Test & tối ưu Check-in Tâm trạng 1 lần/ngày!',
   highlights: [
     {
-      icon: '🛠️',
-      title: 'Sửa triệt để lỗi getCachedMoodHealthLogs, useEffect & Search trong tab Quản trị',
-      desc: 'Bổ sung đầy đủ toàn bộ import cho mục Sức khỏe trong AdminTab.jsx và quét sạch 114/114 tệp nguồn không còn lỗi thiếu khai báo.'
-    },
-    {
-      icon: '💚',
-      title: 'Vận hành trọn vẹn Check-in Tâm trạng & mục Quản trị “Sức khỏe”',
-      desc: 'Đồng bộ thời gian thực 5 biểu tượng tâm trạng kèm ghi chú chi tiết, bộ lọc nhanh và ô tìm kiếm.'
+      icon: '🔐',
+      title: 'Khắc phục triệt để lỗi không tìm thấy ID luongtu1st trên Bản Test',
+      desc: 'Tự động nhận diện chế độ cách ly cục bộ & tự khởi tạo tài khoản Super Admin gốc khi cơ sở dữ liệu Test còn trống.'
     },
     {
       icon: '📖',
-      title: 'Trọn bộ 52 bài Đọc hiểu N3 (25 N3A • 17 N3B • 10 N3C) & Xác nhận quay lại',
-      desc: 'Giữ nguyên giao diện tinh gọn, Bật/Tắt bản dịch tiếng Việt (Học viên trở lên), Tóm tắt ngữ pháp & link Chia sẻ.'
+      title: 'Trọn bộ 112 bài Đọc hiểu N3 (55 N3A • 39 N3B • 18 N3C)',
+      desc: 'Gỡ bỏ mục “Tất cả” trong Giáo án bài giảng, bỏ số thứ tự đầu đoạn, giữ nguyên văn bản đọc hiểu chuẩn & gộp bản dịch tiếng Việt thành 1 đoạn dưới bài đọc.'
+    },
+    {
+      icon: '💚',
+      title: 'Tinh gọn hộp thoại “Hôm nay tâm trạng của bạn như thế nào?” (1 lần/ngày)',
+      desc: 'Bỏ nút “Để sau” và dòng “(không bắt buộc)”; sau khi gửi xong sẽ không hiện lại khi đăng xuất/đăng nhập lại trong cùng ngày.'
     },
     {
       icon: '⭐',
-      title: 'Nút Ngôi sao ⭐ rung lắc nhẹ nhàng trên mọi thiết bị & lịch bảo trì 00:00–03:59:59 JST',
-      desc: 'Tự động làm mới bộ nhớ đệm trình duyệt ngay khi cập nhật phiên bản Ver.sw01.57.'
+      title: 'Kiểm tra sạch 114/114 tệp — 0 lỗi hệ thống',
+      desc: 'Vận hành mượt mà trên cả Bản Test (nhat-ngu-nhat-tam.vercel.app) và Bản Chính (nhattam.congdong.org).'
     }
   ]
 };

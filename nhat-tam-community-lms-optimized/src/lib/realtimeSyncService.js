@@ -19,6 +19,7 @@ import { db, isFirebaseConfigured } from './firebase';
 import { isIosDevice, isAndroidDevice } from './deviceNotifications';
 import { getEnvCollection, getEnvStorageKey } from './envNamespace';
 import { PRIMARY_SUPER_ADMIN_USERNAME } from './constants';
+import { INITIAL_USERS } from '../data/initialData';
 import { getMaintenanceState } from './maintenanceSchedule';
 
 export const USERS_DIRECTORY_PAGE_SIZE = 300;
@@ -87,8 +88,11 @@ function sleepMs(ms) {
 export async function findUserByUsernameInFirestore(rawUsername) {
   const trimmed = String(rawUsername || '').trim();
   const lower = trimmed.toLowerCase();
-  if (!isFirebaseConfigured || !db || !lower) {
-    return { ok: true, user: null, candidates: [] };
+  if (!lower) {
+    return { ok: true, user: null, candidates: [], localOnly: true };
+  }
+  if (!isFirebaseConfigured || !db) {
+    return { ok: true, user: null, candidates: [], localOnly: true };
   }
 
   const usersRef = collection(db, getEnvCollection('users'));
@@ -115,6 +119,39 @@ export async function findUserByUsernameInFirestore(rawUsername) {
     if (byId.size === 0 && lower !== trimmed) {
       const snapExactLower = await getDocs(query(usersRef, where('username', '==', lower), limit(5)));
       collectSnap(snapExactLower);
+    }
+
+    // 3. Bảo vệ tài khoản Super Admin gốc (luongtu1st): kiểm tra trực tiếp doc ID `u_super_admin` và tự khởi tạo nếu dự án Test mới tinh chưa có dữ liệu
+    if (byId.size === 0 && lower === PRIMARY_SUPER_ADMIN_USERNAME) {
+      try {
+        const superSnap = await getDoc(doc(db, getEnvCollection('users'), 'u_super_admin'));
+        if (superSnap.exists()) {
+          const sData = superSnap.data() || {};
+          if (sData.accessStatus !== 'deleted' && sData.deleted !== true) {
+            byId.set(superSnap.id, { id: superSnap.id, ...sData });
+          }
+        }
+      } catch {
+        // Bỏ qua lỗi đọc trực tiếp
+      }
+      if (byId.size === 0) {
+        const defaultSuper = INITIAL_USERS.find(
+          (u) => String(u.username || '').trim().toLowerCase() === PRIMARY_SUPER_ADMIN_USERNAME
+        );
+        if (defaultSuper) {
+          const seeded = { ...defaultSuper, usernameLower: PRIMARY_SUPER_ADMIN_USERNAME };
+          byId.set(seeded.id, seeded);
+          try {
+            await setDoc(
+              doc(db, getEnvCollection('users'), seeded.id),
+              { ...seeded, updatedAt: serverTimestamp() },
+              { merge: true }
+            );
+          } catch {
+            // Vẫn cho phép đăng nhập dù ghi seed bị chậm
+          }
+        }
+      }
     }
 
     const candidates = Array.from(byId.values()).sort((a, b) => {
