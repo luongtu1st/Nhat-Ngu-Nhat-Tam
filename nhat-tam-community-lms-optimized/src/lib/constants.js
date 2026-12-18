@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.64';
+export const APP_VERSION = 'Ver.sw01.65';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Khắc phục triệt để lỗi hiển thị nút “ふりがな (Ruby): Bật / Tắt” trong bài Đọc hiểu của mục Giáo án bài giảng!',
+  headline: 'Đã fix các lỗi xuất hiện trong phiên bản cũ',
   highlights: [
     {
-      icon: '🔤',
-      title: 'Hiển thị đầy đủ nút “ふりがな (Ruby): Bật / Tắt” ngay trong phần Giáo án bài giảng (Đọc hiểu N3)',
-      desc: 'Đặt ngay bên cạnh nút “Dịch tiếng Việt: Bật / Tắt”, áp dụng cho tiêu đề, toàn bộ bài đọc, câu hỏi, đáp án và câu ví dụ phần Tóm tắt ngữ pháp.'
+      icon: '🛠️',
+      title: 'Đã fix các lỗi xuất hiện trong phiên bản cũ',
+      desc: 'Khắc phục và ổn định lại các lỗi được ghi nhận từ phiên bản trước.'
     },
     {
-      icon: '🛠️',
-      title: 'Hiệu đính thêm lỗi OCR nhỏ ở N3A - Bài 03 (駐輪禁止のお願い)',
-      desc: 'Loại bỏ ký tự dư “いた”, tách dòng rõ tiêu đề “お願い” và sửa khoảng trắng trong “ご協力”.'
+      icon: '🔤',
+      title: 'Hiển thị đầy đủ nút “ふりがな (Ruby): Bật / Tắt” trong Giáo án bài giảng (Đọc hiểu N3)',
+      desc: 'Đặt ngay bên cạnh nút “Dịch tiếng Việt: Bật / Tắt”, áp dụng cho tiêu đề, bài đọc, câu hỏi, đáp án và câu ví dụ.'
     },
     {
       icon: '✅',
       title: 'Đồng bộ nút “ふりがな: Bật / Tắt” & “Dịch VI: Bật / Tắt” trên cả 3 phân hệ',
-      desc: 'Hoạt động thống nhất trên Giáo án bài giảng, Học cùng Nhất Tâm và Trung tâm luyện đề (122/122 tệp — 0 lỗi).'
+      desc: 'Hoạt động thống nhất trên Giáo án bài giảng, Học cùng Nhất Tâm và Trung tâm luyện đề.'
     }
   ]
 };
