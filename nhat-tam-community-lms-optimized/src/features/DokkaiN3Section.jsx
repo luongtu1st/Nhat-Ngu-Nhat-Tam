@@ -18,7 +18,7 @@ import {
   isSuperOrDeputy
 } from '../lib/constants';
 import { copyTextSafely } from '../lib/deviceNotifications';
-import { RubyText } from '../components/RubyText';
+import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../components/RubyText';
 import {
   getCachedDokkaiOverrides,
   mergeDokkaiLessonWithOverride,
@@ -79,6 +79,12 @@ export function DokkaiN3Section({
   const [selectedLessonId, setSelectedLessonId] = useState(lockedLessonId || '');
   const [detailTab, setDetailTab] = useState('reading'); // 'reading' | 'summary'
   const [showViTranslation, setShowViTranslation] = useState(false);
+  const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
+
+  const toggleRubyMode = (nextVal) => {
+    setShowRuby(nextVal);
+    saveRubyEnabled(nextVal);
+  };
   const [fontStepIdx, setFontStepIdx] = useState(1);
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [revealedQuestions, setRevealedQuestions] = useState({});
@@ -379,7 +385,7 @@ export function DokkaiN3Section({
                   {activeLesson.type}
                 </span>
               </div>
-              <h2 className="font-black text-lg sm:text-xl leading-snug">{activeLesson.titleJa}</h2>
+              <h2 className="font-black text-lg sm:text-xl leading-snug"><RubyText text={activeLesson.titleJa} level="N3" enabled={showRuby} /></h2>
               <p className="text-xs sm:text-sm text-white/90 font-semibold">{activeLesson.titleVi}</p>
             </div>
           </div>
@@ -465,7 +471,7 @@ export function DokkaiN3Section({
                     key={pIdx}
                     className={`text-slate-900 font-medium whitespace-pre-line leading-[2.25] ${fontCfg.textCls}`}
                   >
-                    <RubyText text={para.ja} level="N3" />
+                    <RubyText text={para.ja} level="N3" enabled={showRuby} />
                   </p>
                 ))}
               </div>

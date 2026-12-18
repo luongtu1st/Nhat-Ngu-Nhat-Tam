@@ -23,6 +23,7 @@ import {
 } from '../lib/constants';
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
+import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../components/RubyText';
 import {
   getCachedLearnLessonOverrides,
   mergeLearnLessonWithOverride,
@@ -108,6 +109,13 @@ export function LearnWithNhatTamSection({
   const [quickTestQuestions, setQuickTestQuestions] = useState([]);
   const [quickTestAnswers, setQuickTestAnswers] = useState({});
   const [quickTestSubmitted, setQuickTestSubmitted] = useState(false);
+  const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
+  const [showViTranslation, setShowViTranslation] = useState(true);
+
+  const toggleRubyMode = (nextVal) => {
+    setShowRuby(nextVal);
+    saveRubyEnabled(nextVal);
+  };
   const [kanjiN3Results, setKanjiN3Results] = useState(() => getCachedKanjiN3QuickTestResults());
   const [resultsScope, setResultsScope] = useState('current'); // 'current' | 'all'
   const [resultsSearch, setResultsSearch] = useState('');
@@ -1292,9 +1300,55 @@ export function LearnWithNhatTamSection({
                 )}
             </div>
 
-            <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">
-              ✓ {lt.masteredCountLabel || 'Đã thuộc'}: {masteredCount}/{words.length}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
+                <span className="font-bold text-white/95">ふりがな:</span>
+                <button
+                  type="button"
+                  onClick={() => toggleRubyMode(true)}
+                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                    showRuby ? 'bg-amber-300 text-slate-950' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  Bật
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleRubyMode(false)}
+                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                    !showRuby ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  Tắt
+                </button>
+              </div>
+
+              <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
+                <span className="font-bold text-white/95">Dịch VI:</span>
+                <button
+                  type="button"
+                  onClick={() => setShowViTranslation(true)}
+                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                    showViTranslation ? 'bg-emerald-300 text-slate-950' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  Bật
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowViTranslation(false)}
+                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                    !showViTranslation ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
+                  }`}
+                >
+                  Tắt
+                </button>
+              </div>
+
+              <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">
+                ✓ {lt.masteredCountLabel || 'Đã thuộc'}: {masteredCount}/{words.length}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -1669,8 +1723,8 @@ export function LearnWithNhatTamSection({
                     </p>
                   </div>
                   <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
-                    <p className="text-xs sm:text-sm font-bold text-slate-900">{currentCard.exampleJa}</p>
-                    <p className="text-xs text-slate-600">{currentCard.exampleVi}</p>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]"><RubyText text={currentCard.exampleJa} level="N4" enabled={showRuby} /></p>
+                    {showViTranslation && currentCard.exampleVi && <p className="text-xs text-slate-600">🇻🇳 {currentCard.exampleVi}</p>}
                   </div>
                   {currentCard.note && (
                     <div className="w-full p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-left text-xs text-amber-950 flex items-start gap-1.5">
@@ -1784,8 +1838,8 @@ export function LearnWithNhatTamSection({
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5 text-xs">
-                    <p className="font-semibold text-slate-800">{w.exampleJa}</p>
-                    <p className="text-slate-500">{w.exampleVi}</p>
+                    <p className="font-semibold text-slate-800 leading-[2.0]"><RubyText text={w.exampleJa} level="N4" enabled={showRuby} /></p>
+                    {showViTranslation && w.exampleVi && <p className="text-slate-500">🇻🇳 {w.exampleVi}</p>}
                   </div>
 
                   {w.note && (

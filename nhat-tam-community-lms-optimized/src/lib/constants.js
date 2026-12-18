@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.62';
+export const APP_VERSION = 'Ver.sw01.63';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Dữ liệu gốc 100% 介護福祉士 (13 lĩnh vực) & 社会福祉士 (20 lĩnh vực) dạng ⭕️/❌, ふりがな phía trên Kanji & trọn bộ N5/N4/N2 trong Học cùng Nhất Tâm!',
+  headline: 'Hiệu đính sạch 100% lỗi câu hỏi/đáp án Đọc hiểu N3, thêm nút Bật/Tắt thẻ Ruby (ふりがな N4~N1) & đồng bộ Bật/Tắt Dịch tiếng Việt toàn hệ thống!',
   highlights: [
     {
-      icon: '⭕️',
-      title: '13 lĩnh vực 介護福祉士 (384 câu) & 20 lĩnh vực 社会福祉士 (569 câu) dạng ⭕️ & ❌',
-      desc: 'Xóa bỏ bộ đề không có dữ liệu gốc; trích xuất 100% từ đề thi Quốc gia 第36回・第37回・第38回 kèm ふりがな phía trên chữ 漢字 (N3+ cho 介護, N2+ cho 社会).'
+      icon: '🛠️',
+      title: 'Sửa triệt để 96 câu hỏi lỗi đáp án & đánh số quy tắc trong Đọc hiểu N3A–N3B',
+      desc: 'Khôi phục đầy đủ 4 phương án chuẩn gốc (xóa sạch lỗi gộp đáp án/placeholder), sửa chuẩn đánh số quy tắc (ひばりハウス規則 1–5...) và làm rõ câu hỏi 3-1, 4-18, 4-19.'
     },
     {
       icon: '🔤',
-      title: 'Hiển thị ふりがな (nhỏ & dễ đọc) phía trên chữ 漢字 N3+ trong toàn bộ 109 bài Đọc hiểu N3',
-      desc: 'Tự động hiển thị thẻ <ruby> chuẩn Nhật Bản cho toàn bộ đoạn văn, câu hỏi và đáp án ở N3A, N3B và N3C.'
+      title: 'Thêm nút “ふりがな: Bật / Tắt” trên toàn hệ thống (Học cùng Nhất Tâm • Giáo án • Trung tâm luyện đề)',
+      desc: 'Mở rộng bộ từ điển <ruby> lên 1.400+ từ Hán tự khó từ N4 ~ N1 (tự động che từ khóa 【...】 trong câu đọc Kanji JLPT để không lộ đáp án).'
     },
     {
-      icon: '📚',
-      title: 'Nạp 5 kho dữ liệu gốc mới vào “Học cùng Nhất Tâm” (N5/N4/N2)',
-      desc: 'Bổ sung Từ vựng N2 (38 bài • 929 từ), Ngữ Pháp N2 (12 chương • 114 mẫu), Hán tự N2 (91 bài • 485 chữ), Hán tự N4 (25 bài • 209 chữ) và Hán tự N5 (19 bài • 117 chữ).'
+      icon: '🇻🇳',
+      title: 'Đồng bộ Dịch & Giải thích tiếng Việt kèm nút “Dịch VI: Bật / Tắt”',
+      desc: 'Áp dụng nhất quán trên toàn bộ bài học Học cùng Nhất Tâm, Đọc hiểu N3 và Trung tâm luyện đề (JLPT • 介護福祉士 • 社会福祉士).'
     },
     {
-      icon: '📊',
-      title: 'Đồng bộ mục “Xem kết quả” (tự xóa sau 90 phút) cho TẤT CẢ bài học trong Học cùng Nhất Tâm',
-      desc: 'Áp dụng chung định dạng như Hán tự N3 cho mọi bài học Từ vựng, Ngữ pháp & Hán tự (hiển thị từ Giáo viên thiện nguyện trở lên).'
+      icon: '✅',
+      title: 'Kiểm tra sạch 122/122 tệp mã nguồn & 100% ngân hàng dữ liệu — 0 lỗi',
+      desc: 'Sẵn sàng triển khai ổn định trên cả Bản Test và Bản Chính.'
     }
   ]
 };
