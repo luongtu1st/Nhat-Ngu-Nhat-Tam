@@ -1254,9 +1254,7 @@ export function LearnWithNhatTamSection({
                 <ClipboardCheck className="w-3.5 h-3.5" />
                 <span>Test nhanh</span>
               </button>
-              {(activeLesson?.folderId === 'kanji_N3' ||
-                (activeLesson?.level === 'N3' && activeLesson?.category === 'kanji')) &&
-                canViewKanjiN3Results && (
+              {canViewKanjiN3Results && (
                   <button
                     type="button"
                     onClick={() => {
@@ -1309,7 +1307,7 @@ export function LearnWithNhatTamSection({
                 </span>
                 <div>
                   <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
-                    Kết quả Test nhanh — Hán tự N3
+                    Kết quả Test nhanh — Học cùng Nhất Tâm
                   </h3>
                   <p className="text-xs text-slate-500">
                     Hiển thị kết quả của tất cả thành viên trong vòng 90 phút gần nhất (tự động xóa sau 90 phút để tiết kiệm dung lượng máy chủ).
@@ -1334,7 +1332,7 @@ export function LearnWithNhatTamSection({
                     resultsScope === 'all' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'
                   }`}
                 >
-                  Tất cả Hán tự N3
+                  Tất cả bài học
                 </button>
               </div>
             </div>
@@ -1593,10 +1591,7 @@ export function LearnWithNhatTamSection({
                   type="button"
                   onClick={() => {
                     setQuickTestSubmitted(true);
-                    const isKanjiN3 =
-                      activeLesson?.folderId === 'kanji_N3' ||
-                      (activeLesson?.level === 'N3' && activeLesson?.category === 'kanji');
-                    if (isKanjiN3 && !isGuestMode && currentUser?.id && quickTestQuestions.length > 0) {
+                    if (activeLesson?.id && !isGuestMode && currentUser?.id && quickTestQuestions.length > 0) {
                       const correctCnt = quickTestQuestions.filter(
                         (q) => quickTestAnswers[q.id] === q.correctIndex
                       ).length;

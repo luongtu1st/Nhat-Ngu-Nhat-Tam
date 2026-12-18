@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.61';
+export const APP_VERSION = 'Ver.sw01.62';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,27 +11,27 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Thêm nút “Xem kết quả” Test nhanh Hán tự N3 (tự động xóa sau 90 phút) dành riêng cho Giáo viên thiện nguyện trở lên!',
+  headline: 'Dữ liệu gốc 100% 介護福祉士 (13 lĩnh vực) & 社会福祉士 (20 lĩnh vực) dạng ⭕️/❌, ふりがな phía trên Kanji & trọn bộ N5/N4/N2 trong Học cùng Nhất Tâm!',
   highlights: [
     {
+      icon: '⭕️',
+      title: '13 lĩnh vực 介護福祉士 (384 câu) & 20 lĩnh vực 社会福祉士 (569 câu) dạng ⭕️ & ❌',
+      desc: 'Xóa bỏ bộ đề không có dữ liệu gốc; trích xuất 100% từ đề thi Quốc gia 第36回・第37回・第38回 kèm ふりがな phía trên chữ 漢字 (N3+ cho 介護, N2+ cho 社会).'
+    },
+    {
+      icon: '🔤',
+      title: 'Hiển thị ふりがな (nhỏ & dễ đọc) phía trên chữ 漢字 N3+ trong toàn bộ 109 bài Đọc hiểu N3',
+      desc: 'Tự động hiển thị thẻ <ruby> chuẩn Nhật Bản cho toàn bộ đoạn văn, câu hỏi và đáp án ở N3A, N3B và N3C.'
+    },
+    {
+      icon: '📚',
+      title: 'Nạp 5 kho dữ liệu gốc mới vào “Học cùng Nhất Tâm” (N5/N4/N2)',
+      desc: 'Bổ sung Từ vựng N2 (38 bài • 929 từ), Ngữ Pháp N2 (12 chương • 114 mẫu), Hán tự N2 (91 bài • 485 chữ), Hán tự N4 (25 bài • 209 chữ) và Hán tự N5 (19 bài • 117 chữ).'
+    },
+    {
       icon: '📊',
-      title: 'Nút “Xem kết quả” ngay bên phải “Test nhanh” trong Hán tự N3',
-      desc: 'Hiển thị danh sách kết quả bài Test nhanh của tất cả user vừa hoàn thành kèm thống kê lượt nộp, điểm trung bình và tỷ lệ đạt ≥80%.'
-    },
-    {
-      icon: '⏱️',
-      title: 'Tự động xóa kết quả khỏi máy chủ sau 90 phút',
-      desc: 'Mỗi bản ghi hiển thị rõ số phút còn lại và tự động dọn sạch khỏi Firestore sau 90 phút để tiết kiệm tối đa dung lượng lưu trữ.'
-    },
-    {
-      icon: '🎓',
-      title: 'Phân quyền chặt chẽ — chỉ từ Giáo viên thiện nguyện trở lên mới thấy',
-      desc: 'Hiển thị với Giáo viên thiện nguyện, Phó Admin, Admin, Phó Super Admin và Super Admin; ẩn hoàn toàn với Khách, Thành viên và Học viên.'
-    },
-    {
-      icon: '✏️',
-      title: 'Kế thừa trọn vẹn nút “Chỉnh sửa văn bản” Đọc hiểu & Luyện đề từ Ver.sw01.60',
-      desc: 'Kiểm tra sạch 116/116 tệp mã nguồn — 0 lỗi hệ thống.'
+      title: 'Đồng bộ mục “Xem kết quả” (tự xóa sau 90 phút) cho TẤT CẢ bài học trong Học cùng Nhất Tâm',
+      desc: 'Áp dụng chung định dạng như Hán tự N3 cho mọi bài học Từ vựng, Ngữ pháp & Hán tự (hiển thị từ Giáo viên thiện nguyện trở lên).'
     }
   ]
 };

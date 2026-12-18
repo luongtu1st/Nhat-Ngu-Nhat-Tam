@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { recordMistakeQuestion, removeMistakeQuestion } from '../../lib/mistakeReviewStore';
+import { RubyText } from '../../components/RubyText';
 import { getEffectiveSystemRole, isSuperOrDeputy } from '../../lib/constants';
 import {
   getCachedExamQuestionOverrides,
@@ -69,7 +70,8 @@ export function ExamRunner({
   onReshuffleAttempt,
   onSaveScore,
   isMistakeReviewMode = false,
-  disableRandom = false
+  disableRandom = false,
+  rubyLevel = '' // '' | 'N3' | 'N2'
 }) {
   const [focusIndex, setFocusIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState({});
@@ -601,12 +603,12 @@ export function ExamRunner({
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-              <p className={`text-slate-900 font-bold whitespace-pre-line ${fontCfg.qCls}`}>
-                {q.questionJa}
+              <p className={`text-slate-900 font-bold whitespace-pre-line ${rubyLevel ? 'leading-[2.3]' : ''} ${fontCfg.qCls}`}>
+                {rubyLevel ? <RubyText text={q.questionJa} level={rubyLevel} /> : q.questionJa}
               </p>
             </div>
 
-            <div className="space-y-2.5">
+            <div className={q.isTrueFalse ? 'grid grid-cols-2 gap-3' : 'space-y-2.5'}>
               {(q.optionsJa || []).map((optText, optIdx) => {
                 const picked = chosen.includes(optIdx);
                 const isAns = correctSet.has(optIdx);
@@ -639,7 +641,7 @@ export function ExamRunner({
                     <span className="w-7 h-7 rounded-xl bg-slate-900/10 text-slate-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {optIdx + 1}
                     </span>
-                    <span className={`flex-1 whitespace-pre-line ${fontCfg.optCls}`}>{optText}</span>
+                    <span className={`flex-1 whitespace-pre-line ${rubyLevel ? 'leading-[2.1]' : ''} ${fontCfg.optCls}`}>{rubyLevel ? <RubyText text={optText} level={rubyLevel} /> : optText}</span>
                     {isChecked && isAns && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
                     {isChecked && picked && !isAns && <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />}
                   </button>
@@ -680,8 +682,8 @@ export function ExamRunner({
                   </span>
                 </div>
                 {q.explanationJa && (
-                  <p className={`whitespace-pre-line font-medium ${fontCfg.expCls}`}>
-                    🇯🇵 {q.explanationJa}
+                  <p className={`whitespace-pre-line font-medium ${rubyLevel ? 'leading-[2.1]' : ''} ${fontCfg.expCls}`}>
+                    🇯🇵 {rubyLevel ? <RubyText text={q.explanationJa} level={rubyLevel} /> : q.explanationJa}
                   </p>
                 )}
                 {q.explanationVi && (

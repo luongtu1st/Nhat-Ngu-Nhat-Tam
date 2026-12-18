@@ -18,6 +18,7 @@ import {
   isSuperOrDeputy
 } from '../lib/constants';
 import { copyTextSafely } from '../lib/deviceNotifications';
+import { RubyText } from '../components/RubyText';
 import {
   getCachedDokkaiOverrides,
   mergeDokkaiLessonWithOverride,
@@ -462,9 +463,9 @@ export function DokkaiN3Section({
                 {(activeLesson.paragraphs || []).map((para, pIdx) => (
                   <p
                     key={pIdx}
-                    className={`text-slate-900 font-medium whitespace-pre-line ${fontCfg.textCls}`}
+                    className={`text-slate-900 font-medium whitespace-pre-line leading-[2.25] ${fontCfg.textCls}`}
                   >
-                    {para.ja}
+                    <RubyText text={para.ja} level="N3" />
                   </p>
                 ))}
               </div>
