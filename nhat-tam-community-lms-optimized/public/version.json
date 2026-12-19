@@ -1,27 +1,22 @@
 {
-  "version": "Ver.sw01.66",
-  "releasedAt": "2026-12-19T02:55:00.000Z",
-  "headline": "Tối giản đáp án ⭕️/❌ & giải thích kiến thức 介護/社会, thêm Giáo án Kaiwa 2026–2027, nút ✍️ đồng bộ & phát âm 🔊 Nữ/Nam tuần hoàn!",
+  "version": "Ver.sw01.67",
+  "releasedAt": "2026-12-19T03:30:00.000Z",
+  "headline": "Đã rà soát và fix triệt để các lỗi trên toàn hệ thống!",
   "highlights": [
     {
-      "icon": "⭕️",
-      "title": "Tối giản đáp án 介護福祉士 & 社会福祉士 chỉ còn ⭕️ / ❌ & giải thích kiến thức chuyên sâu",
-      "desc": "Xóa bỏ các câu “Trích từ...”, hiển thị “Đáp án đúng: ⭕️ / ❌” gọn gàng kèm giải thích kiến thức trọng tâm để ôn tập."
+      "icon": "🛠️",
+      "title": "Đã fix các lỗi xuất hiện trong phiên bản cũ",
+      "desc": "Khắc phục lỗi đảo đáp án ⭕️/❌ khi xáo trộn câu hỏi ở chế độ ôn câu sai, sửa nút Dịch VI: Tắt chưa ẩn nghĩa chính và dọn sạch ký tự OCR thừa trong kho N2."
     },
     {
-      "icon": "💬",
-      "title": "Thêm 10 bài giảng Kaiwa thực tế 2026–2027 trong Giáo án bài giảng (bỏ chữ (0))",
-      "desc": "Mỗi bài có 1 đoạn hội thoại mẫu sát thực tế kèm nút Ẩn / Hiện và nút ✍️ chỉnh sửa (có xác nhận lại) hỗ trợ giảng dạy."
-    },
-    {
-      "icon": "✍️",
-      "title": "Đồng bộ nút chỉnh sửa văn bản toàn hệ thống thành icon “✍️” có hộp thoại xác nhận lại",
-      "desc": "Gọn đẹp trên điện thoại lẫn máy tính ở Đọc hiểu, Kaiwa, Học cùng Nhất Tâm và Trung tâm luyện đề."
+      "icon": "🔗",
+      "title": "Chuẩn hóa điều hướng Giáo án (Kaiwa & Đọc hiểu) và link chia sẻ",
+      "desc": "Tự động đóng màn hình bài giảng khi chuyển tab Giáo án/Kho tài liệu và hỗ trợ đầy đủ tham số ?learn_folder= và ?dokkai=."
     },
     {
       "icon": "🔊",
-      "title": "Thêm nút phát âm “🔊” cho Từ vựng trong Học cùng Nhất Tâm (Nữ → Nam tuần hoàn)",
-      "desc": "Nhấn lần đầu nghe giọng nữ, nhấn lần 2 nghe giọng nam thay đổi tuần hoàn chuẩn tiếng Nhật."
+      "title": "Tự động ngắt âm thanh phát âm 🔊 khi chuyển bài & dọn sạch mã thừa",
+      "desc": "Đảm bảo âm thanh dừng gọn khi rời bài học và đạt 0 lỗi kiểm tra tĩnh trên toàn bộ 125 tệp."
     }
   ]
 }
