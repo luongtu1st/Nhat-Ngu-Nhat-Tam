@@ -1,22 +1,22 @@
 {
-  "version": "Ver.sw01.68",
-  "releasedAt": "2026-12-19T03:45:00.000Z",
-  "headline": "Fix triệt để lỗi kẹt cập nhật phiên bản mới & nạp trọn bộ 41 bài Kaiwa gốc (N3A • N3B • N3C) cập nhật thực tế Nhật Bản 2020–nay!",
+  "version": "Ver.sw01.69",
+  "releasedAt": "2026-12-19T04:10:00.000Z",
+  "headline": "Fix triệt để lỗi kẹt nâng cấp phiên bản khi tải đè nhiều đợt lên GitHub & tự đồng bộ phiên bản lúc build!",
   "highlights": [
     {
+      "icon": "🔒",
+      "title": "Chấm dứt hoàn toàn lỗi lệch phiên bản giữa version.json và mã nguồn khi upload nhiều đợt",
+      "desc": "Tích hợp plugin tự đồng bộ dist/version.json và dist/sw.js theo đúng APP_VERSION trong lúc build trên Vercel, cùng so sánh phiên bản tăng dần để không bao giờ lặp cập nhật."
+    },
+    {
       "icon": "🚀",
-      "title": "Fix triệt để lỗi không thể cập nhật phiên bản mới để vào hệ thống",
-      "desc": "Gỡ Service Worker cũ & xóa cache có giới hạn thời gian (1.8 giây), thêm cơ chế chống lặp tải lại và nút “Tiếp tục vào hệ thống” dự phòng để không bao giờ bị kẹt màn hình."
+      "title": "Tắt cache HTML trên mọi đường dẫn & chống kẹt màn hình nâng cấp",
+      "desc": "Cập nhật vercel.json, index.html và AppUpdateManager để tải ngay bản mới sau 1 lần bấm và luôn có nút thoát dự phòng sau 2.5 giây."
     },
     {
       "icon": "💬",
-      "title": "Cập nhật trọn bộ 41 bài học Kaiwa từ giáo trình gốc (Tuần 1–6: N3A • N3B • N3C)",
-      "desc": "Đầy đủ Ngữ pháp, Từ vựng, Tình huống đóng vai và Hội thoại mẫu được biên tập sát thực tế Nhật Bản từ 2020 đến nay (luật xe đạp mới, My Number, thanh toán số, nghỉ phép năm, Hybrid work...)."
-    },
-    {
-      "icon": "✍️",
-      "title": "Hỗ trợ đầy đủ Ẩn/Hiện hội thoại, chỉnh sửa ✍️ (có xác nhận lại), ふりがな & Dịch tiếng Việt",
-      "desc": "Thuận tiện cho giáo viên giảng dạy trực tiếp trên lớp và học viên tự luyện nói mỗi ngày."
+      "title": "Kế thừa trọn bộ 41 bài Kaiwa gốc (N3A • N3B • N3C), ⭕️/❌ 介護・社会, nút ✍️ và phát âm 🔊",
+      "desc": "Hoạt động đồng bộ trên cả Bản Test và Bản Chính (125/125 tệp — 0 lỗi)."
     }
   ]
 }
