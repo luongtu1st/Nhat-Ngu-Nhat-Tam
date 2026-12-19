@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  ArrowLeft, BookOpen, CheckCircle2, Copy, Check, Edit3, Eye, EyeOff, RotateCcw, Save,
+  ArrowLeft, BookOpen, CheckCircle2, Copy, Check, Eye, EyeOff, RotateCcw, Save,
   FileText, GraduationCap, HelpCircle, Languages, Link2, Lock,
   Search, Share2, Sparkles, X, ZoomIn, ZoomOut
 } from 'lucide-react';
@@ -93,6 +93,7 @@ export function DokkaiN3Section({
   const [pendingBackToList, setPendingBackToList] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [dokkaiOverrides, setDokkaiOverrides] = useState(() => getCachedDokkaiOverrides());
+  const [pendingConfirmEditLesson, setPendingConfirmEditLesson] = useState(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editDraft, setEditDraft] = useState(null);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -354,11 +355,12 @@ export function DokkaiN3Section({
             {canEditDokkai && (
               <button
                 type="button"
-                onClick={() => openEditModal(activeLesson)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-xs transition"
+                onClick={() => setPendingConfirmEditLesson(activeLesson)}
+                title="Chỉnh sửa văn bản"
+                aria-label="Chỉnh sửa văn bản"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-base shadow-xs transition"
               >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>Chỉnh sửa văn bản</span>
+                ✍️
               </button>
             )}
 
@@ -751,6 +753,59 @@ export function DokkaiN3Section({
           </div>
         )}
 
+        {canEditDokkai && pendingConfirmEditLesson && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Xác nhận chỉnh sửa bài Đọc hiểu"
+            className="fixed inset-0 z-[108] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+          >
+            <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-amber-200 space-y-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl shrink-0">✍️</span>
+                  <div>
+                    <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                      Xác nhận chỉnh sửa văn bản
+                    </h4>
+                    <p className="text-xs text-amber-700 font-semibold">{pendingConfirmEditLesson.code}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPendingConfirmEditLesson(null)}
+                  className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                Bạn có chắc chắn muốn mở trình chỉnh sửa văn bản cho bài Đọc hiểu này không?
+              </p>
+              <div className="flex gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPendingConfirmEditLesson(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = pendingConfirmEditLesson;
+                    setPendingConfirmEditLesson(null);
+                    openEditModal(target);
+                  }}
+                  className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-black transition"
+                >
+                  Xác nhận chỉnh sửa
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {canEditDokkai && editModalOpen && editDraft && (
           <div
             role="dialog"
@@ -764,7 +819,7 @@ export function DokkaiN3Section({
             >
               <div className="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Edit3 className="w-5 h-5 shrink-0" />
+                  <span className="text-lg shrink-0">✍️</span>
                   <h4 className="font-black text-sm sm:text-base truncate">
                     Chỉnh sửa văn bản — {editDraft.code}
                   </h4>

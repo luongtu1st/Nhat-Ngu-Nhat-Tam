@@ -12,7 +12,7 @@ import {
 import {
   CheckCircle2, X, RotateCcw, Clock,
   AlertCircle, ChevronLeft, ChevronRight, ArrowLeft, Award, Lightbulb,
-  ZoomIn, ZoomOut, LayoutGrid, Flame, Edit3, Save
+  ZoomIn, ZoomOut, LayoutGrid, Flame, Save
 } from 'lucide-react';
 
 const FONT_LEVELS = [
@@ -33,6 +33,10 @@ function shuffleLocalArray(arr) {
 
 function randomizeQuestionsLocal(rawQuestions) {
   return shuffleLocalArray(rawQuestions).map((q) => {
+    // Không bao giờ đảo vị trí 2 nút ⭕️ / ❌ ở câu Đúng/Sai để tránh lệch đáp án
+    if (q.isTrueFalse) {
+      return { ...q };
+    }
     const opts = Array.isArray(q.optionsJa) ? q.optionsJa : [];
     const correctSet = new Set(Array.isArray(q.correctIndices) ? q.correctIndices : [0]);
     const mixed = shuffleLocalArray(opts.map((text, idx) => ({ text, isCorrect: correctSet.has(idx) })));
@@ -92,6 +96,7 @@ export function ExamRunner({
   const [showNavGrid, setShowNavGrid] = useState(false);
   const [localQuestions, setLocalQuestions] = useState(() => examSet.questions || []);
   const [questionOverrides, setQuestionOverrides] = useState(() => getCachedExamQuestionOverrides());
+  const [pendingConfirmEditQ, setPendingConfirmEditQ] = useState(null);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editDraft, setEditDraft] = useState(null);
   const [savingEdit, setSavingEdit] = useState(false);
@@ -640,11 +645,12 @@ export function ExamRunner({
                 {canEditExamText && (
                   <button
                     type="button"
-                    onClick={() => openQuestionEditor(q)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-2xs transition"
+                    onClick={() => setPendingConfirmEditQ(q)}
+                    title="Chỉnh sửa văn bản"
+                    aria-label="Chỉnh sửa văn bản"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-base shadow-2xs transition"
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>Chỉnh sửa văn bản</span>
+                    ✍️
                   </button>
                 )}
                 {q.refCode && (
@@ -682,6 +688,23 @@ export function ExamRunner({
                       : accentColor === 'rose'
                         ? 'bg-rose-50 border-rose-500 text-rose-950 font-bold ring-2 ring-rose-200'
                         : 'bg-indigo-50 border-indigo-500 text-indigo-950 font-bold ring-2 ring-indigo-200';
+                }
+
+                if (q.isTrueFalse) {
+                  const oxSymbol = optText === '⭕️' || optText === '❌' ? optText : (optIdx === 0 ? '⭕️' : '❌');
+                  return (
+                    <button
+                      key={optIdx}
+                      type="button"
+                      onClick={() => toggleOption(q, optIdx)}
+                      aria-label={oxSymbol}
+                      className={`w-full py-4 px-3 rounded-2xl border-2 transition flex items-center justify-center gap-2.5 ${optCls}`}
+                    >
+                      <span className="text-3xl sm:text-4xl leading-none select-none">{oxSymbol}</span>
+                      {isChecked && isAns && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                      {isChecked && picked && !isAns && <AlertCircle className="w-5 h-5 text-rose-500 shrink-0" />}
+                    </button>
+                  );
                 }
 
                 return (
@@ -729,9 +752,11 @@ export function ExamRunner({
                 <div className="flex items-center gap-2 font-extrabold text-xs sm:text-sm">
                   <Lightbulb className="w-4 h-4 shrink-0" />
                   <span>
-                    {isRight
-                      ? 'Chính xác!'
-                      : `Đáp án đúng: ${(q.correctIndices || []).map((i) => i + 1).join(', ')}`}
+                    {q.isTrueFalse
+                      ? `Đáp án đúng: ${(q.optionsJa || [])[(q.correctIndices || [])[0]] || ((q.correctIndices || [])[0] === 0 ? '⭕️' : '❌')}`
+                      : isRight
+                        ? 'Chính xác!'
+                        : `Đáp án đúng: ${(q.correctIndices || []).map((i) => i + 1).join(', ')}`}
                   </span>
                 </div>
                 {q.explanationJa && (
@@ -783,6 +808,62 @@ export function ExamRunner({
         );
       })()}
 
+      {/* Hộp thoại Xác nhận lại trước khi chỉnh sửa câu hỏi */}
+      {canEditExamText && pendingConfirmEditQ && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Xác nhận chỉnh sửa câu hỏi"
+          className="fixed inset-0 z-[108] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-amber-200 space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl shrink-0">✍️</span>
+                <div>
+                  <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                    Xác nhận chỉnh sửa văn bản
+                  </h4>
+                  <p className="text-xs text-amber-700 font-semibold">
+                    Câu {activeQuestionIndex + 1} / {localQuestions.length}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingConfirmEditQ(null)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              Bạn có chắc chắn muốn mở trình chỉnh sửa văn bản cho câu hỏi này không?
+            </p>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPendingConfirmEditQ(null)}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = pendingConfirmEditQ;
+                  setPendingConfirmEditQ(null);
+                  openQuestionEditor(target);
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-black transition"
+              >
+                Xác nhận chỉnh sửa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Hộp thoại chỉnh sửa văn bản câu hỏi (chỉ Phó Super Admin & Super Admin) */}
       {canEditExamText && editModalOpen && editDraft && (
         <div
@@ -797,7 +878,7 @@ export function ExamRunner({
           >
             <div className="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <Edit3 className="w-5 h-5 shrink-0" />
+                <span className="text-lg shrink-0">✍️</span>
                 <h4 className="font-black text-sm sm:text-base truncate">
                   Chỉnh sửa văn bản câu hỏi ({activeQuestionIndex + 1}/{localQuestions.length})
                 </h4>

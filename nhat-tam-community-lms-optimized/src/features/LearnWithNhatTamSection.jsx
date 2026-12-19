@@ -24,6 +24,7 @@ import {
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
 import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../components/RubyText';
+import { normalizeJapaneseSpeechText, speakJapaneseWord } from '../lib/japaneseSpeech';
 import {
   getCachedLearnLessonOverrides,
   mergeLearnLessonWithOverride,
@@ -111,6 +112,31 @@ export function LearnWithNhatTamSection({
   const [quickTestSubmitted, setQuickTestSubmitted] = useState(false);
   const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
   const [showViTranslation, setShowViTranslation] = useState(true);
+  const [speechGenderByWord, setSpeechGenderByWord] = useState({});
+
+  const handleSpeakVocabWord = (wordObj) => {
+    if (!wordObj) return;
+    const key = wordObj.id || wordObj.word;
+    const nextGender = speechGenderByWord[key] === 'female' ? 'male' : 'female';
+    setSpeechGenderByWord((prev) => ({ ...prev, [key]: nextGender }));
+    const speakText = normalizeJapaneseSpeechText(wordObj.word, wordObj.reading);
+    const ok = speakJapaneseWord(speakText, nextGender);
+    if (!ok && showToast) {
+      showToast('Trình duyệt hiện tại chưa hỗ trợ phát âm tiếng Nhật.');
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {
+        // Bỏ qua
+      }
+    };
+  }, [selectedLessonId]);
 
   const toggleRubyMode = (nextVal) => {
     setShowRuby(nextVal);
@@ -710,7 +736,7 @@ export function LearnWithNhatTamSection({
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                    <Edit3 className="w-5 h-5" />
+                    <span className="text-xl leading-none">✍️</span>
                   </div>
                   <div>
                     <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
@@ -753,7 +779,7 @@ export function LearnWithNhatTamSection({
                   onClick={confirmOpenEditLesson}
                   className="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 transition"
                 >
-                  <Edit3 className="w-4 h-4" />
+                  <span className="text-base leading-none">✍️</span>
                   <span>Xác nhận chỉnh sửa</span>
                 </button>
               </div>
@@ -776,7 +802,7 @@ export function LearnWithNhatTamSection({
               <div className="px-5 py-4 bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 text-white flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                    <Edit3 className="w-5 h-5" />
+                    <span className="text-xl leading-none">✍️</span>
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-extrabold text-sm sm:text-base truncate">
@@ -1174,8 +1200,7 @@ export function LearnWithNhatTamSection({
                 onClick={() => requestStartEditLesson(activeLesson)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold shadow-2xs transition"
               >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>{t?.common?.edit || 'Chỉnh sửa'}</span>
+                <span className="text-base leading-none" aria-hidden="true">✍️</span>
               </button>
             )}
             <button
@@ -1699,9 +1724,37 @@ export function LearnWithNhatTamSection({
 
               {!cardFlipped ? (
                 <>
-                  <p className="font-black text-2xl sm:text-3xl text-slate-900 tracking-wide">
-                    {currentCard.word}
-                  </p>
+                  <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                    <p className="font-black text-2xl sm:text-3xl text-slate-900 tracking-wide">
+                      {currentCard.word}
+                    </p>
+                    {activeLesson?.category === 'vocab' && (
+                      <span
+                        role="button"
+                        tabIndex={0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSpeakVocabWord(currentCard);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleSpeakVocabWord(currentCard);
+                          }
+                        }}
+                        title={
+                          speechGenderByWord[currentCard.id || currentCard.word] === 'female'
+                            ? 'Phát âm (lần tới: giọng nam)'
+                            : 'Phát âm (lần tới: giọng nữ)'
+                        }
+                        aria-label="Phát âm từ vựng"
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-lg cursor-pointer select-none transition active:scale-95"
+                      >
+                        🔊
+                      </span>
+                    )}
+                  </div>
                   {currentCard.hanViet && (
                     <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                       {currentCard.hanViet}
@@ -1719,7 +1772,9 @@ export function LearnWithNhatTamSection({
                       {isGrammarLesson ? `${lt.connectionLabel || 'Kết nối'}: ${currentCard.reading}` : currentCard.reading}
                     </p>
                     <p className="font-extrabold text-base sm:text-lg text-rose-700">
-                      {getLocalizedLessonField(currentCard.meaning, lang)}
+                      {showViTranslation
+                        ? getLocalizedLessonField(currentCard.meaning, lang)
+                        : '••• (Đang tắt dịch tiếng Việt)'}
                     </p>
                   </div>
                   <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
@@ -1817,24 +1872,41 @@ export function LearnWithNhatTamSection({
                         </p>
                       )}
                       <p className="text-xs sm:text-sm font-bold text-rose-700">
-                        {meaningStr}
+                        {showViTranslation ? meaningStr : '••• (Đang tắt dịch tiếng Việt)'}
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setKnownWordIds((prev) => ({ ...prev, [w.id]: !prev[w.id] }))
-                      }
-                      title={lt.markKnown || 'Đánh dấu đã thuộc'}
-                      className={`p-1.5 rounded-lg border transition shrink-0 ${
-                        isKnown
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
-                          : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-emerald-600'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {activeLesson?.category === 'vocab' && (
+                        <button
+                          type="button"
+                          onClick={() => handleSpeakVocabWord(w)}
+                          title={
+                            speechGenderByWord[w.id || w.word] === 'female'
+                              ? 'Phát âm từ vựng (nhấn tiếp để nghe giọng nam)'
+                              : 'Phát âm từ vựng (nhấn để nghe giọng nữ)'
+                          }
+                          aria-label="Phát âm từ vựng"
+                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-base transition active:scale-95"
+                        >
+                          🔊
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setKnownWordIds((prev) => ({ ...prev, [w.id]: !prev[w.id] }))
+                        }
+                        title={lt.markKnown || 'Đánh dấu đã thuộc'}
+                        className={`p-1.5 rounded-lg border transition shrink-0 ${
+                          isKnown
+                            ? 'bg-emerald-600 border-emerald-600 text-white'
+                            : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-emerald-600'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5 text-xs">
