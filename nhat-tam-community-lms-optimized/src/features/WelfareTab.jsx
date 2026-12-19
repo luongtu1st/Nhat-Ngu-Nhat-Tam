@@ -559,9 +559,9 @@ export function WelfareTab({
       {
         id: 'jlpt',
         title: t.welfare.jlptTitle,
-        badge: '100 Bộ đề (N5 – N1)',
-        desc: '20 bộ đề chất lượng (20 câu random/lượt) cho mỗi cấp độ N5, N4, N3, N2, N1 bám sát định dạng kỳ thi chính thức (文字・語彙・文法・★・読解).',
-        progress: `${jlptDone}/150 bộ đề đã làm`,
+        badge: '75 Bộ đề (N5 – N1)',
+        desc: '15 bộ đề chuẩn (20 câu/đề, theo thứ tự) cho mỗi cấp độ N5, N4, N3, N2, N1 sát định dạng kỳ thi chính thức (文字・語彙・文法・★・読解).',
+        progress: `${jlptDone}/75 bộ đề đã làm`,
         icon: BookOpen,
         gradient: 'from-indigo-600 to-blue-700',
         border: 'border-indigo-200 hover:border-indigo-400',
@@ -693,8 +693,8 @@ export function WelfareTab({
       id: 'exams',
       emoji: '🈴',
       title: t.welfare.folderExamsTitle || 'Trung tâm Luyện đề',
-      badge: '120 Bộ đề',
-      desc: t.welfare.folderExamsDesc || '120 bộ đề luyện thi JLPT (N5–N1), 介護福祉士 và 社会福祉士 chuẩn Quốc gia.',
+      badge: 'JLPT • 介護 • 社会',
+      desc: t.welfare.folderExamsDesc || 'Luyện thi JLPT (N5–N1), 13 lĩnh vực 介護福祉士 và 20 lĩnh vực 社会福祉士 chuẩn Quốc gia.',
       border: 'border-indigo-200 hover:border-indigo-400',
       iconBg: 'from-indigo-50 to-blue-100 border-indigo-200',
       badgeCls: 'bg-indigo-50 text-indigo-700'

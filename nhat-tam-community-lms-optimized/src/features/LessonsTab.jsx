@@ -390,11 +390,8 @@ export function LessonsTab({
                       <span>KAIWA THEO CHỦ ĐỀ • 41 BÀI (N3A • N3B • N3C)</span>
                     </div>
                     <h3 className="font-black text-base sm:text-lg">
-                      Giáo án bài giảng Kaiwa (41 bài gốc cập nhật thực tế 2020–nay)
+                      Giáo án bài giảng Kaiwa
                     </h3>
-                    <p className="text-xs text-teal-100">
-                      Kèm nút Ẩn / Hiện đoạn hội thoại mẫu & icon ✍️ chỉnh sửa trực tiếp khi giảng dạy.
-                    </p>
                   </div>
                   <span className="shrink-0 px-3.5 py-2 rounded-xl bg-white text-teal-900 text-xs font-extrabold group-hover:translate-x-0.5 transition-transform">
                     Mở giáo án →

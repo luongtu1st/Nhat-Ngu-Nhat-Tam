@@ -9,6 +9,7 @@ import {
 } from '../../data/jlptExamBank';
 import { JLPT_KNOWLEDGE } from '../../data/welfareData';
 import { ExamRunner } from './ExamRunner';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../../components/RubyText';
 
 export function JlptPracticeView({
   t,
@@ -21,6 +22,7 @@ export function JlptPracticeView({
   onOpenReport
 }) {
   const [level, setLevel] = useState('N3');
+  const [showRuby, setShowRuby] = useRubyEnabled(true);
   const [viewMode, setViewMode] = useState('sets');
   const [pendingStartSet, setPendingStartSet] = useState(null);
   const [activeExamSet, setActiveExamSet] = useState(null);
@@ -54,6 +56,7 @@ export function JlptPracticeView({
           trackLabel={`JLPT ${level}`}
           accentColor="indigo"
           rubyLevel="N4"
+          disableRandom
           onBackToSets={() => setActiveExamSet(null)}
           onReshuffleAttempt={handleReshuffleCurrentExam}
           onSaveScore={onSaveScore}
@@ -135,9 +138,12 @@ export function JlptPracticeView({
           </button>
         </div>
 
-        <span className="text-xs font-semibold text-slate-500">
+        <div className="flex flex-wrap items-center gap-2">
+          <RubyToggleControl enabled={showRuby} onChange={setShowRuby} />
+          <span className="text-xs font-semibold text-slate-500">
           Đã hoàn thành: <strong className="text-indigo-700">{completedInLevel}/{sets.length}</strong> bộ đề {level}
         </span>
+        </div>
       </div>
 
       {viewMode === 'sets' ? (

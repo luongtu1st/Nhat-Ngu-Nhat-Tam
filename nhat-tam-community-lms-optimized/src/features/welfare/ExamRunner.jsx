@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { recordMistakeQuestion, removeMistakeQuestion } from '../../lib/mistakeReviewStore';
-import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../../components/RubyText';
+import { RubyText, useRubyEnabled } from '../../components/RubyText';
 import { getEffectiveSystemRole, isSuperOrDeputy } from '../../lib/constants';
 import {
   getCachedExamQuestionOverrides,
@@ -86,13 +86,8 @@ export function ExamRunner({
   const [reviewFilter, setReviewFilter] = useState('all'); // 'all' | 'wrong' | 'correct'
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [fontIdx, setFontIdx] = useState(1);
-  const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
+  const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showViTranslation, setShowViTranslation] = useState(true);
-
-  const toggleRubyMode = (nextVal) => {
-    setShowRuby(nextVal);
-    saveRubyEnabled(nextVal);
-  };
   const [showNavGrid, setShowNavGrid] = useState(false);
   const [localQuestions, setLocalQuestions] = useState(() => examSet.questions || []);
   const [questionOverrides, setQuestionOverrides] = useState(() => getCachedExamQuestionOverrides());
@@ -646,11 +641,12 @@ export function ExamRunner({
                   <button
                     type="button"
                     onClick={() => setPendingConfirmEditQ(q)}
-                    title="Chỉnh sửa văn bản"
-                    aria-label="Chỉnh sửa văn bản"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-base shadow-2xs transition"
+                    title="Chỉnh sửa văn bản câu hỏi"
+                    aria-label="Chỉnh sửa văn bản câu hỏi"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 border-2 border-amber-700/35 shadow-md ring-2 ring-amber-200/80 text-xs font-black transition active:scale-95"
                   >
-                    ✍️
+                    <span className="text-base leading-none">✍️</span>
+                    <span>Sửa</span>
                   </button>
                 )}
                 {q.refCode && (

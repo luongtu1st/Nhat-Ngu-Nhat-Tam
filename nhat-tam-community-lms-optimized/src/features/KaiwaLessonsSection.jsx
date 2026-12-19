@@ -16,7 +16,7 @@ import {
   saveKaiwaOverride,
   subscribeKaiwaOverrides
 } from '../lib/contentTextOverridesService';
-import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../components/RubyText';
+import { RubyText, useRubyEnabled } from '../components/RubyText';
 
 const FONT_STEPS = [
   { label: 'Nhỏ', jaCls: 'text-sm leading-8', viCls: 'text-xs leading-6' },
@@ -40,7 +40,7 @@ export function KaiwaLessonsSection({
   const [selectedLessonId, setSelectedLessonId] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [showDialogue, setShowDialogue] = useState(true);
-  const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
+  const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showVi, setShowVi] = useState(true);
   const [fontIdx, setFontIdx] = useState(1);
 
@@ -50,10 +50,7 @@ export function KaiwaLessonsSection({
 
   useEffect(() => subscribeKaiwaOverrides(setKaiwaOverrides), []);
 
-  const toggleRubyMode = (nextVal) => {
-    setShowRuby(nextVal);
-    saveRubyEnabled(nextVal);
-  };
+
 
   const mergedLessons = useMemo(
     () =>
@@ -297,14 +294,26 @@ export function KaiwaLessonsSection({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {activeLesson.roleplays.map((rp, idx) => (
-                <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+                <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs sm:text-sm">
                   <p className="font-extrabold text-indigo-800">{rp.title}</p>
-                  <p className="text-slate-700 leading-relaxed">
-                    <strong className="text-slate-900">Vai A:</strong> {rp.roleA}
-                  </p>
-                  <p className="text-slate-700 leading-relaxed">
-                    <strong className="text-slate-900">Vai B:</strong> {rp.roleB}
-                  </p>
+                  <div className="space-y-0.5">
+                    <p className="text-slate-900 font-semibold leading-[2.05]">
+                      <strong className="text-indigo-700 mr-1">A：</strong>
+                      <RubyText text={rp.roleAJa || rp.roleA} level="N4" enabled={showRuby} />
+                    </p>
+                    {showVi && rp.roleAVi && (
+                      <p className="text-[11px] sm:text-xs text-slate-500">🇻🇳 {rp.roleAVi}</p>
+                    )}
+                  </div>
+                  <div className="space-y-0.5 pt-1 border-t border-slate-200/70">
+                    <p className="text-slate-900 font-semibold leading-[2.05]">
+                      <strong className="text-teal-700 mr-1">B：</strong>
+                      <RubyText text={rp.roleBJa || rp.roleB} level="N4" enabled={showRuby} />
+                    </p>
+                    {showVi && rp.roleBVi && (
+                      <p className="text-[11px] sm:text-xs text-slate-500">🇻🇳 {rp.roleBVi}</p>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -317,7 +326,7 @@ export function KaiwaLessonsSection({
             <div className="flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-teal-600 shrink-0" />
               <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
-                Đoạn hội thoại mẫu (Thực tế Nhật Bản 2020–nay)
+                Đoạn hội thoại mẫu
               </h3>
             </div>
 
@@ -341,9 +350,10 @@ export function KaiwaLessonsSection({
                   onClick={() => setPendingConfirmEdit(activeLesson)}
                   title="Chỉnh sửa đoạn hội thoại mẫu"
                   aria-label="Chỉnh sửa đoạn hội thoại mẫu"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-base shadow-2xs transition"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 border-2 border-amber-700/35 shadow-md ring-2 ring-amber-200/80 text-xs font-black transition active:scale-95"
                 >
-                  ✍️
+                  <span className="text-base leading-none">✍️</span>
+                  <span>Sửa</span>
                 </button>
               )}
             </div>
@@ -654,9 +664,9 @@ export function KaiwaLessonsSection({
         <div className="flex items-center gap-2">
           <span className="text-2xl">💬</span>
           <div>
-            <h2 className="font-black text-lg sm:text-xl">Giáo án Kaiwa theo chủ đề (41 bài • Thực tế Nhật Bản 2020–nay)</h2>
+            <h2 className="font-black text-lg sm:text-xl">Giáo án Kaiwa theo chủ đề</h2>
             <p className="text-xs sm:text-sm text-teal-100">
-              Trọn bộ 6 tuần (N3A • N3B • N3C) từ giáo trình gốc kaiwa (bản mới) — gồm Ngữ pháp, Từ vựng, Tình huống đóng vai & Hội thoại mẫu có nút Ẩn/Hiện và ✍️ chỉnh sửa.
+              Trọn bộ 6 tuần: N3A • N3B • N3C
             </p>
           </div>
         </div>

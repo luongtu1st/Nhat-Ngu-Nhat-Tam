@@ -23,7 +23,7 @@ import {
 } from '../lib/constants';
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
-import { RubyText, loadRubyEnabled, saveRubyEnabled } from '../components/RubyText';
+import { RubyText, useRubyEnabled } from '../components/RubyText';
 import { normalizeJapaneseSpeechText, speakJapaneseWord } from '../lib/japaneseSpeech';
 import {
   getCachedLearnLessonOverrides,
@@ -110,7 +110,7 @@ export function LearnWithNhatTamSection({
   const [quickTestQuestions, setQuickTestQuestions] = useState([]);
   const [quickTestAnswers, setQuickTestAnswers] = useState({});
   const [quickTestSubmitted, setQuickTestSubmitted] = useState(false);
-  const [showRuby, setShowRuby] = useState(() => loadRubyEnabled(true));
+  const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showViTranslation, setShowViTranslation] = useState(true);
   const [speechGenderByWord, setSpeechGenderByWord] = useState({});
 
@@ -138,10 +138,7 @@ export function LearnWithNhatTamSection({
     };
   }, [selectedLessonId]);
 
-  const toggleRubyMode = (nextVal) => {
-    setShowRuby(nextVal);
-    saveRubyEnabled(nextVal);
-  };
+
   const [kanjiN3Results, setKanjiN3Results] = useState(() => getCachedKanjiN3QuickTestResults());
   const [resultsScope, setResultsScope] = useState('current'); // 'current' | 'all'
   const [resultsSearch, setResultsSearch] = useState('');
@@ -1200,7 +1197,7 @@ export function LearnWithNhatTamSection({
                 onClick={() => requestStartEditLesson(activeLesson)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold shadow-2xs transition"
               >
-                <span className="text-base leading-none" aria-hidden="true">✍️</span>
+                <span className="text-base leading-none" aria-hidden="true">✍️</span><span className="font-black">Sửa</span>
               </button>
             )}
             <button
@@ -1326,27 +1323,29 @@ export function LearnWithNhatTamSection({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
-                <span className="font-bold text-white/95">ふりがな:</span>
-                <button
-                  type="button"
-                  onClick={() => toggleRubyMode(true)}
-                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
-                    showRuby ? 'bg-amber-300 text-slate-950' : 'text-white/80 hover:text-white'
-                  }`}
-                >
-                  Bật
-                </button>
-                <button
-                  type="button"
-                  onClick={() => toggleRubyMode(false)}
-                  className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
-                    !showRuby ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
-                  }`}
-                >
-                  Tắt
-                </button>
-              </div>
+              {activeLesson?.category !== 'kanji' && (
+                <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
+                  <span className="font-bold text-white/95">ふりがな:</span>
+                  <button
+                    type="button"
+                    onClick={() => toggleRubyMode(true)}
+                    className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                      showRuby ? 'bg-amber-300 text-slate-950' : 'text-white/80 hover:text-white'
+                    }`}
+                  >
+                    Bật
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleRubyMode(false)}
+                    className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                      !showRuby ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
+                    }`}
+                  >
+                    Tắt
+                  </button>
+                </div>
+              )}
 
               <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
                 <span className="font-bold text-white/95">Dịch VI:</span>
@@ -1778,7 +1777,7 @@ export function LearnWithNhatTamSection({
                     </p>
                   </div>
                   <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]"><RubyText text={currentCard.exampleJa} level="N4" enabled={showRuby} /></p>
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]"><RubyText text={currentCard.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></p>
                     {showViTranslation && currentCard.exampleVi && <p className="text-xs text-slate-600">🇻🇳 {currentCard.exampleVi}</p>}
                   </div>
                   {currentCard.note && (
@@ -1910,7 +1909,7 @@ export function LearnWithNhatTamSection({
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5 text-xs">
-                    <p className="font-semibold text-slate-800 leading-[2.0]"><RubyText text={w.exampleJa} level="N4" enabled={showRuby} /></p>
+                    <p className="font-semibold text-slate-800 leading-[2.0]"><RubyText text={w.exampleJa} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></p>
                     {showViTranslation && w.exampleVi && <p className="text-slate-500">🇻🇳 {w.exampleVi}</p>}
                   </div>
 

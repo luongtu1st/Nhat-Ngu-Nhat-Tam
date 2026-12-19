@@ -7,6 +7,7 @@ import { getShakaiExamSets } from '../../data/shakaiExamBank';
 import { SHAKAI_KNOWLEDGE } from '../../data/welfareData';
 import { TranslatableText } from '../../components/TranslatableText';
 import { ExamRunner } from './ExamRunner';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../../components/RubyText';
 
 export function ShakaiPracticeView({
   t,
@@ -64,7 +65,7 @@ export function ShakaiPracticeView({
             <span>Chọn kỳ thi khác</span>
           </button>
           <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-rose-100">
-            20 lĩnh vực (科目別 1〜20) • ⭕️ & ❌
+            20 lĩnh vực (科目別 1〜20)
           </span>
         </div>
 
@@ -98,9 +99,12 @@ export function ShakaiPracticeView({
           </button>
         </div>
 
-        <span className="text-xs font-semibold text-slate-500">
+        <div className="flex flex-wrap items-center gap-2">
+          <RubyToggleControl enabled={showRuby} onChange={setShowRuby} />
+          <span className="text-xs font-semibold text-slate-500">
           Hoàn thành: <strong className="text-rose-700">{completedCount}/{sets.length}</strong> bộ đề
         </span>
+        </div>
       </div>
 
       {viewMode === 'sets' ? (
@@ -117,7 +121,7 @@ export function ShakaiPracticeView({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700">
-                      {s.questions.length} câu ⭕️/❌
+                      {s.questions.length} câu
                     </span>
                     {record && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -127,7 +131,7 @@ export function ShakaiPracticeView({
                     )}
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-rose-700 transition">
-                    {s.title}
+                    <RubyText text={s.title} level="N2" enabled={showRuby} />
                   </h3>
                   {s.subtitleVi && <p className="text-[11px] font-medium text-slate-500">{s.subtitleVi}</p>}
                 </div>
