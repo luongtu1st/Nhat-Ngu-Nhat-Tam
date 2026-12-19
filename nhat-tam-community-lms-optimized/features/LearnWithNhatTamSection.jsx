@@ -126,6 +126,18 @@ export function LearnWithNhatTamSection({
     }
   };
 
+  useEffect(() => {
+    return () => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {
+        // Bỏ qua
+      }
+    };
+  }, [selectedLessonId]);
+
   const toggleRubyMode = (nextVal) => {
     setShowRuby(nextVal);
     saveRubyEnabled(nextVal);
@@ -1760,7 +1772,9 @@ export function LearnWithNhatTamSection({
                       {isGrammarLesson ? `${lt.connectionLabel || 'Kết nối'}: ${currentCard.reading}` : currentCard.reading}
                     </p>
                     <p className="font-extrabold text-base sm:text-lg text-rose-700">
-                      {getLocalizedLessonField(currentCard.meaning, lang)}
+                      {showViTranslation
+                        ? getLocalizedLessonField(currentCard.meaning, lang)
+                        : '••• (Đang tắt dịch tiếng Việt)'}
                     </p>
                   </div>
                   <div className="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1">
@@ -1858,7 +1872,7 @@ export function LearnWithNhatTamSection({
                         </p>
                       )}
                       <p className="text-xs sm:text-sm font-bold text-rose-700">
-                        {meaningStr}
+                        {showViTranslation ? meaningStr : '••• (Đang tắt dịch tiếng Việt)'}
                       </p>
                     </div>
 

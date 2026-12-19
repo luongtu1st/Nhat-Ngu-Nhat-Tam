@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  ArrowLeft, BookOpen, CheckCircle2, Copy, Check, Edit3, Eye, EyeOff, RotateCcw, Save,
+  ArrowLeft, BookOpen, CheckCircle2, Copy, Check, Eye, EyeOff, RotateCcw, Save,
   FileText, GraduationCap, HelpCircle, Languages, Link2, Lock,
   Search, Share2, Sparkles, X, ZoomIn, ZoomOut
 } from 'lucide-react';

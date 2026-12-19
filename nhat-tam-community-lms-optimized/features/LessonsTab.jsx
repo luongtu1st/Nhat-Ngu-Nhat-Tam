@@ -266,6 +266,8 @@ export function LessonsTab({
                 onClick={() => {
                   setLessonsSubTab('plans');
                   setSelectedLesson(null);
+                  setOpenDokkaiN3(false);
+                  setOpenKaiwa(false);
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition ${
                   lessonsSubTab === 'plans'
@@ -282,6 +284,8 @@ export function LessonsTab({
                 onClick={() => {
                   setLessonsSubTab('vault');
                   setSelectedLesson(null);
+                  setOpenDokkaiN3(false);
+                  setOpenKaiwa(false);
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition ${
                   lessonsSubTab === 'vault'
@@ -343,7 +347,7 @@ export function LessonsTab({
                         <button
                           key={lv}
                           type="button"
-                          onClick={() => { setLessonLevel(lv); setOpenDokkaiN3(false); }}
+                          onClick={() => { setLessonLevel(lv); setOpenDokkaiN3(false); setOpenKaiwa(false); }}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                             lessonLevel === lv
                               ? 'bg-white text-slate-900 shadow-xs'

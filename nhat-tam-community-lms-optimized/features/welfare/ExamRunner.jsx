@@ -12,7 +12,7 @@ import {
 import {
   CheckCircle2, X, RotateCcw, Clock,
   AlertCircle, ChevronLeft, ChevronRight, ArrowLeft, Award, Lightbulb,
-  ZoomIn, ZoomOut, LayoutGrid, Flame, Edit3, Save
+  ZoomIn, ZoomOut, LayoutGrid, Flame, Save
 } from 'lucide-react';
 
 const FONT_LEVELS = [
@@ -33,6 +33,10 @@ function shuffleLocalArray(arr) {
 
 function randomizeQuestionsLocal(rawQuestions) {
   return shuffleLocalArray(rawQuestions).map((q) => {
+    // Không bao giờ đảo vị trí 2 nút ⭕️ / ❌ ở câu Đúng/Sai để tránh lệch đáp án
+    if (q.isTrueFalse) {
+      return { ...q };
+    }
     const opts = Array.isArray(q.optionsJa) ? q.optionsJa : [];
     const correctSet = new Set(Array.isArray(q.correctIndices) ? q.correctIndices : [0]);
     const mixed = shuffleLocalArray(opts.map((text, idx) => ({ text, isCorrect: correctSet.has(idx) })));
@@ -687,7 +691,7 @@ export function ExamRunner({
                 }
 
                 if (q.isTrueFalse) {
-                  const oxSymbol = optIdx === 0 ? '⭕️' : '❌';
+                  const oxSymbol = optText === '⭕️' || optText === '❌' ? optText : (optIdx === 0 ? '⭕️' : '❌');
                   return (
                     <button
                       key={optIdx}
@@ -749,7 +753,7 @@ export function ExamRunner({
                   <Lightbulb className="w-4 h-4 shrink-0" />
                   <span>
                     {q.isTrueFalse
-                      ? `Đáp án đúng: ${(q.correctIndices || [])[0] === 0 ? '⭕️' : '❌'}`
+                      ? `Đáp án đúng: ${(q.optionsJa || [])[(q.correctIndices || [])[0]] || ((q.correctIndices || [])[0] === 0 ? '⭕️' : '❌')}`
                       : isRight
                         ? 'Chính xác!'
                         : `Đáp án đúng: ${(q.correctIndices || []).map((i) => i + 1).join(', ')}`}
