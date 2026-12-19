@@ -387,10 +387,10 @@ export function LessonsTab({
                   <div className="space-y-1">
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20">
                       <span>💬</span>
-                      <span>KAIWA THỰC TẾ 2026 & 2027</span>
+                      <span>KAIWA THEO CHỦ ĐỀ • 41 BÀI (N3A • N3B • N3C)</span>
                     </div>
                     <h3 className="font-black text-base sm:text-lg">
-                      Giáo án bài giảng Kaiwa (10 chủ đề + Hội thoại mẫu)
+                      Giáo án bài giảng Kaiwa (41 bài gốc cập nhật thực tế 2020–nay)
                     </h3>
                     <p className="text-xs text-teal-100">
                       Kèm nút Ẩn / Hiện đoạn hội thoại mẫu & icon ✍️ chỉnh sửa trực tiếp khi giảng dạy.

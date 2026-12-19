@@ -1,9 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  ArrowLeft, Eye, EyeOff, Languages, MessageSquare, Plus, RotateCcw,
-  Save, Search, Sparkles, Trash2, X, ZoomIn, ZoomOut
+  ArrowLeft, BookOpen, Eye, EyeOff, Languages, MessageSquare, Plus, RotateCcw,
+  Save, Search, Sparkles, Trash2, Users, X, ZoomIn, ZoomOut
 } from 'lucide-react';
-import { KAIWA_LESSONS_2026 } from '../data/kaiwaLessonsData';
+import { KAIWA_LESSONS_2026, KAIWA_TIERS } from '../data/kaiwaLessonsData';
 import {
   MEMBER_TYPES,
   getEffectiveSystemRole,
@@ -29,7 +29,6 @@ export function KaiwaLessonsSection({
   onBack = null,
   showToast
 }) {
-  // Giáo viên thiện nguyện trở lên (GV thiện nguyện, Phó Admin, Admin, Phó Super Admin, Super Admin) có thể chỉnh sửa hội thoại mẫu khi giảng dạy
   const canEditKaiwa = Boolean(
     currentUser &&
       (currentUser.memberType === MEMBER_TYPES.TEACHER ||
@@ -37,6 +36,7 @@ export function KaiwaLessonsSection({
   );
 
   const [kaiwaOverrides, setKaiwaOverrides] = useState(() => getCachedKaiwaOverrides());
+  const [selectedTier, setSelectedTier] = useState('ALL');
   const [selectedLessonId, setSelectedLessonId] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [showDialogue, setShowDialogue] = useState(true);
@@ -65,15 +65,19 @@ export function KaiwaLessonsSection({
 
   const filteredLessons = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return mergedLessons;
-    return mergedLessons.filter(
-      (l) =>
+    return mergedLessons.filter((l) => {
+      if (selectedTier !== 'ALL' && l.tier !== selectedTier) return false;
+      if (!q) return true;
+      return (
         (l.titleJa || '').toLowerCase().includes(q) ||
         (l.titleVi || '').toLowerCase().includes(q) ||
         (l.topic || '').toLowerCase().includes(q) ||
+        (l.grammar || '').toLowerCase().includes(q) ||
+        (l.vocab || '').toLowerCase().includes(q) ||
         (l.code || '').toLowerCase().includes(q)
-    );
-  }, [mergedLessons, searchQuery]);
+      );
+    });
+  }, [mergedLessons, selectedTier, searchQuery]);
 
   const activeLesson = useMemo(
     () => mergedLessons.find((l) => l.id === selectedLessonId) || null,
@@ -192,7 +196,7 @@ export function KaiwaLessonsSection({
                 {activeLesson.code}
               </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-950/35">
-                {activeLesson.level} • {activeLesson.topic}
+                {activeLesson.topic}
               </span>
             </div>
             <h2 className="font-black text-lg sm:text-xl leading-snug">
@@ -251,7 +255,7 @@ export function KaiwaLessonsSection({
           </div>
         </div>
 
-        {/* Mục tiêu & Mẫu câu trọng tâm */}
+        {/* Mục tiêu, Ngữ pháp & Từ vựng trọng tâm */}
         <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
           <div className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
             <Sparkles className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
@@ -259,27 +263,61 @@ export function KaiwaLessonsSection({
               <strong className="text-slate-900">Mục tiêu bài giảng:</strong> {activeLesson.goalVi}
             </p>
           </div>
-          {Array.isArray(activeLesson.keyPhrases) && activeLesson.keyPhrases.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {activeLesson.keyPhrases.map((kp, i) => (
-                <div key={i} className="p-2.5 rounded-xl bg-teal-50/70 border border-teal-100">
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 leading-[2.0]">
-                    <RubyText text={kp.ja} level="N4" enabled={showRuby} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {activeLesson.grammar && (
+              <div className="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Ngữ pháp trọng tâm (文法)</span>
+                </p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
+                  <RubyText text={activeLesson.grammar} level="N4" enabled={showRuby} />
+                </p>
+              </div>
+            )}
+            {activeLesson.vocab && (
+              <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-100 space-y-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                  Từ vựng gợi ý (言葉)
+                </p>
+                <p className="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
+                  <RubyText text={activeLesson.vocab} level="N4" enabled={showRuby} />
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Tình huống đóng vai (ロールプレイ 1 & 2) */}
+        {Array.isArray(activeLesson.roleplays) && activeLesson.roleplays.length > 0 && (
+          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+            <h3 className="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <Users className="w-4 h-4 text-indigo-600" />
+              <span>Tình huống thực hành trên lớp (ロールプレイ)</span>
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {activeLesson.roleplays.map((rp, idx) => (
+                <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+                  <p className="font-extrabold text-indigo-800">{rp.title}</p>
+                  <p className="text-slate-700 leading-relaxed">
+                    <strong className="text-slate-900">Vai A:</strong> {rp.roleA}
                   </p>
-                  {showVi && <p className="text-[11px] sm:text-xs text-teal-800">{kp.vi}</p>}
+                  <p className="text-slate-700 leading-relaxed">
+                    <strong className="text-slate-900">Vai B:</strong> {rp.roleB}
+                  </p>
                 </div>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Đoạn hội thoại mẫu thực tế 2026–2027 (kèm nút Ẩn / Hiện & nút ✍️ chỉnh sửa có xác nhận lại) */}
+        {/* Đoạn hội thoại mẫu thực tế 2020–2026+ (kèm nút Ẩn / Hiện & nút ✍️ chỉnh sửa có xác nhận lại) */}
         <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-teal-600 shrink-0" />
               <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
-                Đoạn hội thoại mẫu (Thực tế 2026–2027)
+                Đoạn hội thoại mẫu (Thực tế Nhật Bản 2020–nay)
               </h3>
             </div>
 
@@ -616,12 +654,36 @@ export function KaiwaLessonsSection({
         <div className="flex items-center gap-2">
           <span className="text-2xl">💬</span>
           <div>
-            <h2 className="font-black text-lg sm:text-xl">Giáo án Kaiwa — Hội thoại thực tế 2026 & 2027</h2>
+            <h2 className="font-black text-lg sm:text-xl">Giáo án Kaiwa theo chủ đề (41 bài • Thực tế Nhật Bản 2020–nay)</h2>
             <p className="text-xs sm:text-sm text-teal-100">
-              {KAIWA_LESSONS_2026.length} bài giảng hội thoại sát đời sống & công sở Nhật Bản 2026–2027 • Có nút Ẩn/Hiện hội thoại mẫu & ✍️ chỉnh sửa giảng dạy.
+              Trọn bộ 6 tuần (N3A • N3B • N3C) từ giáo trình gốc kaiwa (bản mới) — gồm Ngữ pháp, Từ vựng, Tình huống đóng vai & Hội thoại mẫu có nút Ẩn/Hiện và ✍️ chỉnh sửa.
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Bộ lọc N3A / N3B / N3C */}
+      <div className="flex flex-wrap gap-1.5">
+        {KAIWA_TIERS.map((tier) => {
+          const count =
+            tier.id === 'ALL'
+              ? mergedLessons.length
+              : mergedLessons.filter((l) => l.tier === tier.id).length;
+          return (
+            <button
+              key={tier.id}
+              type="button"
+              onClick={() => setSelectedTier(tier.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                selectedTier === tier.id
+                  ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50'
+              }`}
+            >
+              {tier.label} ({count})
+            </button>
+          );
+        })}
       </div>
 
       <div className="relative">
@@ -630,7 +692,7 @@ export function KaiwaLessonsSection({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Tìm bài giảng Kaiwa theo chủ đề (AI, phỏng vấn, My Number, phòng chống thiên tai...)"
+          placeholder="Tìm bài giảng Kaiwa theo chủ đề, ngữ pháp hoặc từ vựng..."
           className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
         />
       </div>
@@ -651,7 +713,7 @@ export function KaiwaLessonsSection({
                 <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/70">
                   {lesson.code}
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500">{lesson.level}</span>
+                <span className="text-[11px] font-semibold text-slate-500">{lesson.topic}</span>
               </div>
               <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-teal-700 transition">
                 {lesson.titleJa}
@@ -659,8 +721,10 @@ export function KaiwaLessonsSection({
               <p className="text-xs text-slate-600 line-clamp-2">{lesson.titleVi}</p>
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
-              <span>{lesson.topic}</span>
-              <span>Mở bài giảng →</span>
+              <span className="truncate max-w-[68%] text-[11px] text-slate-500 font-semibold">
+                {lesson.grammar}
+              </span>
+              <span className="shrink-0">Mở bài →</span>
             </div>
           </button>
         ))}
