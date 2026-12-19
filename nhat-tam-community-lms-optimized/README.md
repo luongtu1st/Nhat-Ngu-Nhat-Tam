@@ -1,19 +1,15 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.71`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.72`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Tổng hợp sửa lỗi & hoàn thiện toàn bộ yêu cầu trong `Ver.sw01.71`
-1. **Fix lỗi sập màn hình `介護福祉士` & `社会福祉士` (`KaigoPracticeView.jsx`, `ShakaiPracticeView.jsx`):**
-   - Khai báo đầy đủ `const [showRuby, setShowRuby] = useRubyEnabled(true);` (sửa lỗi `ReferenceError: showRuby is not defined` của `Ver.sw01.70`).
-   - Áp dụng `<RubyText>` cho tiêu đề, hộp thoại xác nhận và mục **Ôn kiến thức cốt lõi / Kiến thức trọng tâm**.
-2. **Fix lỗi trống tab “Điểm ngữ pháp trọng tâm” & bỏ random hoàn toàn ở JLPT (`welfareData.js`, `JlptPracticeView.jsx`, `jlptExamBank.js`):**
-   - Đồng bộ đúng khóa `titleJa`, `titleVi`, `summaryJa`, `summaryVi`, `examTip` và lọc chặt theo cấp độ `N5–N1`.
-   - Gỡ bỏ `createRandomizedExamSet` và icon `Shuffle` trong `JlptPracticeView.jsx`.
-   - Xóa 460 chú thích tiếng Việt trong đề `問題2 表記`, phân biệt 2 cặp từ đồng âm N2 (`減少/現象`, `要請/養成`), sắp xếp đề theo `問題1 → 問題9` và xoay cố định (không random) để đáp án phân bố đều `75/75/75/75` trên 4 lựa chọn `1–4`.
-   - Ẩn Ruby cho đáp án `問題2 表記` trong `ExamRunner.jsx`.
-3. **Hoàn tất nhãn giao diện & đa ngôn ngữ (`WelfareTab.jsx`, `LessonsTab.jsx`, `GuestLearnEntryGate.jsx`, `UserGuideModal.jsx`, `i18n.js`, `uiTranslator.js`):**
-   - Hiển thị chuẩn **`13 lĩnh vực 介護`** (`0/13 lĩnh vực đã làm`) và **`20 lĩnh vực 社会 theo 新カリキュラム 19 môn`** (`0/20 lĩnh vực đã làm`).
-   - Cập nhật đồng bộ 4 ngôn ngữ (`vi`, `jp`, `en`, `zh`) và dọn sạch 2 khóa trùng trong `uiTranslator.js`.
-4. **Đồng bộ Ruby & nút `✍️ Sửa` nổi bật trên toàn hệ thống (`WelfareLeaderboardView.jsx`, `LearnWithNhatTamSection.jsx`, `DokkaiN3Section.jsx`, `KaiwaLessonsSection.jsx`):**
-   - Bổ sung `<RubyToggleControl>` & `<RubyText>` cho Quiz xếp hạng, Đọc hiểu N3, Kaiwa và Từ vựng/Ngữ pháp (tắt và ẩn hẳn ở mục **Hán tự** trong *Học cùng Nhất Tâm*).
-   - Đồng bộ nút **`✍️ Sửa`** dạng pill gradient hổ phách–cam viền nổi bật ở cả 4 khu vực.
+## Cập nhật phiên bản `Ver.sw01.72`
+1. **Fix phát âm mượt mà & chỉ giữ lại giọng nữ (`src/lib/japaneseSpeech.js`, `src/features/LearnWithNhatTamSection.jsx`):**
+   - Xóa hoàn toàn giọng nam (`MALE_VOICE_HINTS`, `speechGenderByWord`, hạ pitch nam).
+   - Ưu tiên các giọng nữ tiếng Nhật mượt nhất (`Nanami`, `Kyoko`, `O-Ren`, `Haruka`, `Google 日本語`), giữ tham chiếu `activeUtterance` tránh GC cắt chữ, tự `resume()` khi bị paused, đệm `60ms` khi hủy lượt cũ để không bị khựng/nuốt âm đầu, ưu tiên đọc theo Kana sạch và thêm hiệu ứng nhịp trên nút `🔊` khi đang đọc.
+2. **Đồng bộ & mở rộng gấp đôi từ điển ふりがな (Ruby) toàn hệ thống — ngoại trừ mục Hán tự (`src/components/RubyText.jsx`, `src/index.css`, `LearnWithNhatTamSection.jsx`, `DokkaiN3Section.jsx`, `KaiwaLessonsSection.jsx`, `WelfareTab.jsx`, `ExamRunner.jsx`, `AiTutorTab.jsx`):**
+   - Mở rộng từ **1.400 → 2.858 từ** N5–N1 (kèm 15 chữ Hán đơn lẻ an toàn khi đứng độc lập, không dùng regex lookbehind để tương thích Safari/WebView cũ).
+   - Bổ sung CSS `ruby-align: center` + `<rt>` `0.52em` giúp chữ Kanji gọn gàng, không bị giãn rộng bất thường.
+   - Bọc `<RubyText>` + `<RubyToggleControl>` đồng bộ trên toàn hệ thống (tiêu đề bài học, từ vựng, ví dụ, ghi chú, Test nhanh, Đọc hiểu, Kaiwa, Trung tâm Luyện đề, Sổ tay câu sai, Từ điển AI); giữ **tắt và ẩn nút Ruby hoàn toàn** ở mục **Hán tự** trong *Học cùng Nhất Tâm*.
+3. **Đủ 2 Tình huống & 2 Đoạn hội thoại mẫu cho tất cả 41 bài Kaiwa (`src/data/kaiwaLessonsData.js`, `src/features/KaiwaLessonsSection.jsx`, `src/lib/contentTextOverridesService.js`):**
+   - 41/41 bài đều có đủ **2 Tình huống (`ロールプレイ１・２`)** và **2 Đoạn hội thoại mẫu (`Đoạn hội thoại mẫu 1` & `Đoạn hội thoại mẫu 2`)**.
+   - Mỗi đoạn có nút **Ẩn / Hiện hội thoại** và **`✍️ Sửa`** độc lập (có hộp thoại xác nhận lại).
