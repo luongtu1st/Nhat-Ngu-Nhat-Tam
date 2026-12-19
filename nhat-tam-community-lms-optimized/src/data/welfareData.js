@@ -278,151 +278,151 @@ export const JLPT_KNOWLEDGE = [
     "id": "j_n5_1",
     "level": "N5",
     "subject": "JLPT N5 — Trợ từ cơ bản",
-    "title": "は vs が • で vs に",
-    "subtitle": "Phân biệt chủ đề, chủ ngữ và nơi diễn ra hành động",
-    "ja": "「は」は話題を示し、「が」は新情報や対象を示す。動作の場所は「で」、存在の場所は「に」を使う。",
-    "viSummary": "「は」 nêu chủ đề; 「が」 nhấn mạnh chủ thể/tân ngữ. Dùng 「で」 cho nơi xảy ra hành động, 「に」 cho nơi tồn tại.",
-    "keyTip": "Với います／あります luôn đi với 「に」; còn 食べます／勉強します đi với 「で」."
+    "titleJa": "は vs が • で vs に",
+    "titleVi": "Phân biệt chủ đề, chủ ngữ và nơi diễn ra hành động",
+    "summaryJa": "「は」は話題を示し、「が」は新情報や対象を示す。動作の場所は「で」、存在の場所は「に」を使う。",
+    "summaryVi": "「は」 nêu chủ đề; 「が」 nhấn mạnh chủ thể/tân ngữ. Dùng 「で」 cho nơi xảy ra hành động, 「に」 cho nơi tồn tại.",
+    "examTip": "Với います／あります luôn đi với 「に」; còn 食べます／勉強します đi với 「で」."
   },
   {
     "id": "j_n5_2",
     "level": "N5",
     "subject": "JLPT N5 — Chia thể động từ",
-    "title": "〜てください • 〜てもいいです • 〜てはいけません",
-    "subtitle": "Nhờ vả, xin phép và cấm đoán cơ bản",
-    "ja": "「〜てください」は依頼、「〜てもいいですか」は許可、「〜てはいけません」は禁止を表す。",
-    "viSummary": "Ba mẫu câu thể て xuất hiện nhiều nhất trong đề N5 để nhờ vả, xin phép và nói điều bị cấm.",
-    "keyTip": "Lưu ý nhóm động từ thể て (い・ち・り → って; み・び・に → んで)."
+    "titleJa": "〜てください • 〜てもいいです • 〜てはいけません",
+    "titleVi": "Nhờ vả, xin phép và cấm đoán cơ bản",
+    "summaryJa": "「〜てください」は依頼、「〜てもいいですか」は許可、「〜てはいけません」は禁止を表す。",
+    "summaryVi": "Ba mẫu câu thể て xuất hiện nhiều nhất trong đề N5 để nhờ vả, xin phép và nói điều bị cấm.",
+    "examTip": "Lưu ý nhóm động từ thể て (い・ち・り → って; み・び・に → んで)."
   },
   {
     "id": "j_n5_3",
     "level": "N5",
     "subject": "JLPT N5 — Mong muốn & Lý do",
-    "title": "〜たいです • 〜から",
-    "subtitle": "Diễn đạt mong muốn cá nhân và nguyên nhân",
-    "ja": "「Vます＋たいです」は話し手の希望を表す。「〜から」は理由を述べる。",
-    "viSummary": "「Vたい」 diễn tả mong muốn của bản thân (ngôi thứ 1); 「〜から」 nối mệnh đề nguyên nhân – kết quả.",
-    "keyTip": "Trước 「たい」 có thể dùng trợ từ 「が」 hoặc 「を」."
+    "titleJa": "〜たいです • 〜から",
+    "titleVi": "Diễn đạt mong muốn cá nhân và nguyên nhân",
+    "summaryJa": "「Vます＋たいです」は話し手の希望を表す。「〜から」は理由を述べる。",
+    "summaryVi": "「Vたい」 diễn tả mong muốn của bản thân (ngôi thứ 1); 「〜から」 nối mệnh đề nguyên nhân – kết quả.",
+    "examTip": "Trước 「たい」 có thể dùng trợ từ 「が」 hoặc 「を」."
   },
   {
     "id": "j_n4_1",
     "level": "N4",
     "subject": "JLPT N4 — Thay đổi & Thói quen",
-    "title": "〜ようになる vs 〜ようにする",
-    "subtitle": "Trở nên có thể vs Cố gắng tạo thói quen",
-    "ja": "「〜ようになる」は能力や状態の自然な変化、「〜ようにする」は意識的な努力・習慣化を表す。",
-    "viSummary": "「〜ようになる」 chỉ sự thay đổi tự nhiên (đã nói được tiếng Nhật); 「〜ようにする」 chỉ nỗ lực chủ động duy trì thói quen.",
-    "keyTip": "Nếu trong câu có 毎日・健康のために thường chọn 「〜ようにする」."
+    "titleJa": "〜ようになる vs 〜ようにする",
+    "titleVi": "Trở nên có thể vs Cố gắng tạo thói quen",
+    "summaryJa": "「〜ようになる」は能力や状態の自然な変化、「〜ようにする」は意識的な努力・習慣化を表す。",
+    "summaryVi": "「〜ようになる」 chỉ sự thay đổi tự nhiên (đã nói được tiếng Nhật); 「〜ようにする」 chỉ nỗ lực chủ động duy trì thói quen.",
+    "examTip": "Nếu trong câu có 毎日・健康のために thường chọn 「〜ようにする」."
   },
   {
     "id": "j_n4_2",
     "level": "N4",
     "subject": "JLPT N4 — Chuẩn bị & Tiếc nuối",
-    "title": "〜ておく vs 〜てしまう",
-    "subtitle": "Làm sẵn trước vs Lỡ làm / Hoàn tất",
-    "ja": "「〜ておく」は事前準備、「〜てしまう」は完了または後悔・失敗の気持ちを表す。",
-    "viSummary": "「〜ておく」 dùng khi chuẩn bị trước (đặt vé trước); 「〜てしまう」 dùng khi lỡ làm hỏng/quên hoặc làm xong hết.",
-    "keyTip": "Trong văn nói rút gọn thành 「〜とく」 và 「〜ちゃう／じゃう」."
+    "titleJa": "〜ておく vs 〜てしまう",
+    "titleVi": "Làm sẵn trước vs Lỡ làm / Hoàn tất",
+    "summaryJa": "「〜ておく」は事前準備、「〜てしまう」は完了または後悔・失敗の気持ちを表す。",
+    "summaryVi": "「〜ておく」 dùng khi chuẩn bị trước (đặt vé trước); 「〜てしまう」 dùng khi lỡ làm hỏng/quên hoặc làm xong hết.",
+    "examTip": "Trong văn nói rút gọn thành 「〜とく」 và 「〜ちゃう／じゃう」."
   },
   {
     "id": "j_n4_3",
     "level": "N4",
     "subject": "JLPT N4 — Bị động & Sai khiến",
-    "title": "受身形（〜られる）vs 使役形（〜させる）",
-    "subtitle": "Thể bị động và thể sai khiến",
-    "ja": "受身は動作を受ける立場、使役は相手に動作をさせる・許可する立場を表す。",
-    "viSummary": "Bị động nhấn mạnh đối tượng chịu tác động (thường mang sắc thái bị làm phiền); Sai khiến là bảo/cho phép ai làm gì.",
-    "keyTip": "Chú ý trợ từ 「に」 chỉ người thực hiện hành động trong câu bị động."
+    "titleJa": "受身形（〜られる）vs 使役形（〜させる）",
+    "titleVi": "Thể bị động và thể sai khiến",
+    "summaryJa": "受身は動作を受ける立場、使役は相手に動作をさせる・許可する立場を表す。",
+    "summaryVi": "Bị động nhấn mạnh đối tượng chịu tác động (thường mang sắc thái bị làm phiền); Sai khiến là bảo/cho phép ai làm gì.",
+    "examTip": "Chú ý trợ từ 「に」 chỉ người thực hiện hành động trong câu bị động."
   },
   {
     "id": "j_n3_1",
     "level": "N3",
     "subject": "JLPT N3 — Ngữ pháp cốt lõi",
-    "title": "〜おかげで vs 〜せいで",
-    "subtitle": "Phân biệt “Nhờ có...” và “Tại vì...”",
-    "ja": "「〜おかげで」は良い結果の原因・理由を表し、感謝の気持ちが含まれる。「〜せいで」は悪い結果の原因・理由を表し、不満や後悔の気持ちが含まれる。",
-    "viSummary": "「〜おかげで」 dùng cho kết quả TÍCH CỰC kèm lòng biết ơn. 「〜せいで」 dùng cho kết quả TIÊU CỰC kèm sự đổ lỗi hoặc tiếc nuối.",
-    "keyTip": "Đọc kỹ sắc thái vế sau (tốt hay xấu) để chọn ngay おかげで hay せいで."
+    "titleJa": "〜おかげで vs 〜せいで",
+    "titleVi": "Phân biệt “Nhờ có...” và “Tại vì...”",
+    "summaryJa": "「〜おかげで」は良い結果の原因・理由を表し、感謝の気持ちが含まれる。「〜せいで」は悪い結果の原因・理由を表し、不満や後悔の気持ちが含まれる。",
+    "summaryVi": "「〜おかげで」 dùng cho kết quả TÍCH CỰC kèm lòng biết ơn. 「〜せいで」 dùng cho kết quả TIÊU CỰC kèm sự đổ lỗi hoặc tiếc nuối.",
+    "examTip": "Đọc kỹ sắc thái vế sau (tốt hay xấu) để chọn ngay おかげで hay せいで."
   },
   {
     "id": "j_n3_2",
     "level": "N3",
     "subject": "JLPT N3 — Tương phản & Nhượng bộ",
-    "title": "〜わりに vs 〜くせに",
-    "subtitle": "Tuy... nhưng (so với tiêu chuẩn) vs Đã... mà còn",
-    "ja": "「〜わりに」は基準から予想される程度と違う結果を表す。「〜くせに」は非難・不満の気持ちを込めて使う。",
-    "viSummary": "「〜わりに」 mang tính khách quan (rẻ so với độ rộng); 「〜くせに」 mang sắc thái chê trách, không dùng với người trên.",
-    "keyTip": "Câu có sắc thái chê trách nhẹ thường dùng 「〜くせに」."
+    "titleJa": "〜わりに vs 〜くせに",
+    "titleVi": "Tuy... nhưng (so với tiêu chuẩn) vs Đã... mà còn",
+    "summaryJa": "「〜わりに」は基準から予想される程度と違う結果を表す。「〜くせに」は非難・不満の気持ちを込めて使う。",
+    "summaryVi": "「〜わりに」 mang tính khách quan (rẻ so với độ rộng); 「〜くせに」 mang sắc thái chê trách, không dùng với người trên.",
+    "examTip": "Câu có sắc thái chê trách nhẹ thường dùng 「〜くせに」."
   },
   {
     "id": "j_n3_3",
     "level": "N3",
     "subject": "JLPT N3 — Kính ngữ & Ứng xử",
-    "title": "尊敬語（お〜になる）vs 謙譲語（お〜する）",
-    "subtitle": "Phân biệt Tôn kính ngữ và Khiêm nhường ngữ",
-    "ja": "相手の動作を高めるのが尊敬語（いらっしゃる・召し上がる）、自分の動作をへりくだるのが謙譲語（参る・いただく）である。",
-    "viSummary": "Tôn kính ngữ dùng cho hành động của ĐỐI PHƯƠNG; Khiêm nhường ngữ dùng cho hành động của BẢN THÂN.",
-    "keyTip": "Xác định ai là chủ ngữ của hành động trước khi chọn dạng kính ngữ."
+    "titleJa": "尊敬語（お〜になる）vs 謙譲語（お〜する）",
+    "titleVi": "Phân biệt Tôn kính ngữ và Khiêm nhường ngữ",
+    "summaryJa": "相手の動作を高めるのが尊敬語（いらっしゃる・召し上がる）、自分の動作をへりくだるのが謙譲語（参る・いただく）である。",
+    "summaryVi": "Tôn kính ngữ dùng cho hành động của ĐỐI PHƯƠNG; Khiêm nhường ngữ dùng cho hành động của BẢN THÂN.",
+    "examTip": "Xác định ai là chủ ngữ của hành động trước khi chọn dạng kính ngữ."
   },
   {
     "id": "j_n2_1",
     "level": "N2",
     "subject": "JLPT N2 — Ngữ pháp trang trọng",
-    "title": "〜に際して（にさいして）vs 〜にあたって",
-    "subtitle": "Nhân dịp / Khi thực hiện một sự kiện quan trọng",
-    "ja": "どちらも改まった場面で使う。「〜に際して」は特別な機会・時点、「〜にあたって」はこれから新しいことを始める前の準備・決意を述べるときに好まれる。",
-    "viSummary": "Đều dùng trong văn phong trang trọng (phát biểu, thông báo). 「〜にあたって」 mang sắc thái tích cực trước bước ngoặt mới.",
-    "keyTip": "Hay đi với cụm từ: 開会にあたって (nhân dịp khai mạc), 帰国に際して (nhân dịp về nước)."
+    "titleJa": "〜に際して（にさいして）vs 〜にあたって",
+    "titleVi": "Nhân dịp / Khi thực hiện một sự kiện quan trọng",
+    "summaryJa": "どちらも改まった場面で使う。「〜に際して」は特別な機会・時点、「〜にあたって」はこれから新しいことを始める前の準備・決意を述べるときに好まれる。",
+    "summaryVi": "Đều dùng trong văn phong trang trọng (phát biểu, thông báo). 「〜にあたって」 mang sắc thái tích cực trước bước ngoặt mới.",
+    "examTip": "Hay đi với cụm từ: 開会にあたって (nhân dịp khai mạc), 帰国に際して (nhân dịp về nước)."
   },
   {
     "id": "j_n2_2",
     "level": "N2",
     "subject": "JLPT N2 — Quan hệ điều kiện",
-    "title": "〜にもかかわらず vs 〜ものなら",
-    "subtitle": "Bất chấp / Mặc dù vs Nếu có thể",
-    "ja": "「〜にもかかわらず」は予想に反する結果を表す硬い逆接。「〜ものなら」は実現が難しい仮定を表す。",
-    "viSummary": "「〜にもかかわらず」 dùng trong văn viết/tin tức khi kết quả trái ngược hoàn toàn với điều kiện vế trước.",
-    "keyTip": "Chú ý kết nối danh từ/tính từ な đi thẳng với 「にもかかわらず」 (không có の)."
+    "titleJa": "〜にもかかわらず vs 〜ものなら",
+    "titleVi": "Bất chấp / Mặc dù vs Nếu có thể",
+    "summaryJa": "「〜にもかかわらず」は予想に反する結果を表す硬い逆接。「〜ものなら」は実現が難しい仮定を表す。",
+    "summaryVi": "「〜にもかかわらず」 dùng trong văn viết/tin tức khi kết quả trái ngược hoàn toàn với điều kiện vế trước.",
+    "examTip": "Chú ý kết nối danh từ/tính từ な đi thẳng với 「にもかかわらず」 (không có の)."
   },
   {
     "id": "j_n2_3",
     "level": "N2",
     "subject": "JLPT N2 — Đánh giá & Khả năng",
-    "title": "〜かねない vs 〜かねる",
-    "subtitle": "Có nguy cơ xảy ra vs Khó lòng làm được",
-    "ja": "「Vます＋かねない」は悪い結果が起こる危険性、「Vます＋かねる」は丁寧な断り（難しい）を表す。",
-    "viSummary": "「〜かねない」 cảnh báo nguy cơ xấu (có thể gây tai nạn); 「〜かねる」 dùng để từ chối lịch sự trong công việc.",
-    "keyTip": "Hai mẫu rất dễ nhầm: かねない = có thể (xấu); かねる = không thể (từ chối khéo)."
+    "titleJa": "〜かねない vs 〜かねる",
+    "titleVi": "Có nguy cơ xảy ra vs Khó lòng làm được",
+    "summaryJa": "「Vます＋かねない」は悪い結果が起こる危険性、「Vます＋かねる」は丁寧な断り（難しい）を表す。",
+    "summaryVi": "「〜かねない」 cảnh báo nguy cơ xấu (có thể gây tai nạn); 「〜かねる」 dùng để từ chối lịch sự trong công việc.",
+    "examTip": "Hai mẫu rất dễ nhầm: かねない = có thể (xấu); かねる = không thể (từ chối khéo)."
   },
   {
     "id": "j_n1_1",
     "level": "N1",
     "subject": "JLPT N1 — Văn viết & Nghị luận",
-    "title": "〜を余儀なくされる • 〜いかんだ",
-    "subtitle": "Bị buộc phải... • Tùy thuộc vào...",
-    "ja": "「〜を余儀なくされる」はやむを得ずそうするしかない状況。「〜いかんだ／いかんによる」は条件次第で結果が決まることを表す。",
-    "viSummary": "Hai cấu trúc tần suất cao trong báo chí, bài nghị luận và đề đọc hiểu N1.",
-    "keyTip": "「〜を余儀なくされる」 luôn đi với danh từ chỉ hành động (中止・変更・避難)."
+    "titleJa": "〜を余儀なくされる • 〜いかんだ",
+    "titleVi": "Bị buộc phải... • Tùy thuộc vào...",
+    "summaryJa": "「〜を余儀なくされる」はやむを得ずそうするしかない状況。「〜いかんだ／いかんによる」は条件次第で結果が決まることを表す。",
+    "summaryVi": "Hai cấu trúc tần suất cao trong báo chí, bài nghị luận và đề đọc hiểu N1.",
+    "examTip": "「〜を余儀なくされる」 luôn đi với danh từ chỉ hành động (中止・変更・避難)."
   },
   {
     "id": "j_n1_2",
     "level": "N1",
     "subject": "JLPT N1 — Nhấn mạnh & Phủ định",
-    "title": "〜にたえない vs 〜にたえる",
-    "subtitle": "Không chịu nổi / Vô cùng vs Đủ sức chịu đựng",
-    "ja": "「感謝にたえない」は強い感情、「聞くにたえない」は不快で耐えられない意味。「鑑賞にたえる」は十分な価値がある意味。",
-    "viSummary": "Phân biệt theo từ đi trước: đi với 感謝/遺憾 là “vô cùng”; đi với 見る/聞く là “không nỡ nhìn/nghe”.",
-    "keyTip": "Rất hay ra trong 問題5 文法形式 của đề thi N1."
+    "titleJa": "〜にたえない vs 〜にたえる",
+    "titleVi": "Không chịu nổi / Vô cùng vs Đủ sức chịu đựng",
+    "summaryJa": "「感謝にたえない」は強い感情、「聞くにたえない」は不快で耐えられない意味。「鑑賞にたえる」は十分な価値がある意味。",
+    "summaryVi": "Phân biệt theo từ đi trước: đi với 感謝/遺憾 là “vô cùng”; đi với 見る/聞く là “không nỡ nhìn/nghe”.",
+    "examTip": "Rất hay ra trong 問題5 文法形式 của đề thi N1."
   },
   {
     "id": "j_n1_3",
     "level": "N1",
     "subject": "JLPT N1 — Giả định & Kết quả",
-    "title": "〜であれ〜であれ • 〜の極み",
-    "subtitle": "Dù là... hay... • Đỉnh điểm của...",
-    "ja": "「AであれBであれ」は条件を問わず同じ結果になること。「〜の極み」は感情や状態が極限に達していることを表す。",
-    "viSummary": "「〜であれ」 dùng trong văn phong trang trọng để nhấn mạnh không ngoại lệ; 「〜の極み」 đi với danh từ trừu tượng (光栄の極み, 痛恨の極み).",
-    "keyTip": "Thường xuất hiện trong bài phát biểu chính thức và xã luận N1."
+    "titleJa": "〜であれ〜であれ • 〜の極み",
+    "titleVi": "Dù là... hay... • Đỉnh điểm của...",
+    "summaryJa": "「AであれBであれ」は条件を問わず同じ結果になること。「〜の極み」は感情や状態が極限に達していることを表す。",
+    "summaryVi": "「〜であれ」 dùng trong văn phong trang trọng để nhấn mạnh không ngoại lệ; 「〜の極み」 đi với danh từ trừu tượng (光栄の極み, 痛恨の極み).",
+    "examTip": "Thường xuất hiện trong bài phát biểu chính thức và xã luận N1."
   }
 ];
 
