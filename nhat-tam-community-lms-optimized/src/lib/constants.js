@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.71';
+export const APP_VERSION = 'Ver.sw01.72';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Khắc phục toàn bộ lỗi Ver.sw01.70 & áp dụng đầy đủ các thay đổi giao diện, JLPT, Kaiwa, Ruby và đa ngôn ngữ!',
+  headline: 'Âm thanh giọng nữ mượt mà, mở rộng Ruby toàn hệ thống (2.858 từ, trừ mục Hán tự) & đủ 2 Đoạn hội thoại mẫu cho cả 41 bài Kaiwa!',
   highlights: [
     {
-      icon: '🛠️',
-      title: 'Fix lỗi sập màn hình 介護福祉士 / 社会福祉士 & lỗi trống tab Ngữ pháp JLPT',
-      desc: 'Khai báo đầy đủ trạng thái useRubyEnabled cho 2 trang 介護・社会, đồng bộ cấu trúc dữ liệu Điểm ngữ pháp trọng tâm lọc riêng đúng cấp độ N5–N1 và dọn sạch khóa trùng trong uiTranslator.js.'
+      icon: '🔊',
+      title: 'Fix phát âm mượt mà & chỉ giữ giọng nữ tiếng Nhật',
+      desc: 'Loại bỏ hoàn toàn giọng nam, ưu tiên đọc đúng Kana, giữ tham chiếu bộ nhớ tránh cắt chữ giữa chừng và đệm 60ms khi chuyển từ để âm thanh trôi chảy trên mọi thiết bị.'
     },
     {
-      icon: '📝',
-      title: 'Chuẩn hóa Luyện đề JLPT (20 câu/đề, không random, 100% tiếng Nhật, cân bằng đáp án)',
-      desc: 'Xóa gợi ý tiếng Việt trong đề bài 問題2 表記, bổ sung ngữ cảnh tiếng Nhật phân biệt từ đồng âm, phân bố đều đáp án đúng 1–4 cố định theo thứ tự và ẩn Ruby trên đáp án 問題2.'
+      icon: '🔤',
+      title: 'Đồng bộ & mở rộng gấp đôi từ điển ふりがな (Ruby) toàn hệ thống (trừ mục Hán tự)',
+      desc: 'Mở rộng từ 1.400 lên 2.858 từ vựng N5–N1 (phủ sạch 電子レンジ, 残り物, 温める, 保険証, 早退, 体調, 引っ越し...), tinh chỉnh CSS gọn đẹp và đồng bộ nút Bật/Tắt Ruby trên Học cùng Nhất Tâm, Đọc hiểu, Kaiwa, Luyện đề, Sổ tay câu sai & Từ điển.'
     },
     {
-      icon: '✨',
-      title: 'Hoàn tất mọi nhãn giao diện, nút ✍️ Sửa nổi bật & đồng bộ Ruby toàn hệ thống',
-      desc: 'Cập nhật đúng mô tả “13 lĩnh vực 介護”, “20 lĩnh vực 社会 theo 新カリキュラム 19 môn”, đồng bộ Ruby trên cả Quiz xếp hạng, Đọc hiểu, Kaiwa (ngoại trừ mục Hán tự) và đa ngôn ngữ VI/JP/EN/ZH.'
+      icon: '💬',
+      title: 'Đủ 2 Tình huống & 2 Đoạn hội thoại mẫu cho tất cả 41 bài Kaiwa',
+      desc: 'Mỗi bài Kaiwa đều có Đoạn hội thoại mẫu 1 (ロールプレイ１) và Đoạn hội thoại mẫu 2 (ロールプレイ２) kèm nút Ẩn/Hiện và nút ✍️ Sửa riêng từng đoạn.'
     }
   ]
 };

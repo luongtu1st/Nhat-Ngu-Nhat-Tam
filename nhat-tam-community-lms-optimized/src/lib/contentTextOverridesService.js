@@ -391,13 +391,28 @@ export function subscribeKaiwaOverrides(callback) {
 
 export function mergeKaiwaLessonWithOverride(baseLesson, override) {
   if (!baseLesson) return null;
-  if (!override || typeof override !== 'object') return baseLesson;
+  const baseDialogues = Array.isArray(baseLesson.dialogues) && baseLesson.dialogues.length >= 2
+    ? baseLesson.dialogues
+    : [baseLesson.dialogue || [], baseLesson.dialogue2 || []];
+  if (!override || typeof override !== 'object') {
+    return { ...baseLesson, dialogues: baseDialogues, dialogue: baseDialogues[0] || [] };
+  }
+  const mergedDialogues = [0, 1].map((idx) => {
+    if (Array.isArray(override.dialogues) && Array.isArray(override.dialogues[idx])) {
+      return override.dialogues[idx];
+    }
+    if (idx === 0 && Array.isArray(override.dialogue)) {
+      return override.dialogue;
+    }
+    return baseDialogues[idx] || [];
+  });
   return {
     ...baseLesson,
     titleJa: typeof override.titleJa === 'string' ? override.titleJa : baseLesson.titleJa,
     titleVi: typeof override.titleVi === 'string' ? override.titleVi : baseLesson.titleVi,
     goalVi: typeof override.goalVi === 'string' ? override.goalVi : baseLesson.goalVi,
-    dialogue: Array.isArray(override.dialogue) ? override.dialogue : baseLesson.dialogue,
+    dialogues: mergedDialogues,
+    dialogue: mergedDialogues[0] || [],
     editedAt: override.editedAt || null,
     editedBy: override.editedBy || ''
   };

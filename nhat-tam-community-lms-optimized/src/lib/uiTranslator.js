@@ -6,6 +6,10 @@ import { useEffect } from 'react';
 // =============================================================================
 
 const EXACT_TRANSLATIONS = {
+  'Đoạn hội thoại mẫu 1': { jp: 'モデル会話 1', en: 'Sample Dialogue 1', zh: '示范对话 1' },
+  'Đoạn hội thoại mẫu 2': { jp: 'モデル会話 2', en: 'Sample Dialogue 2', zh: '示范对话 2' },
+  'Phát âm từ vựng (giọng nữ)': { jp: '発音を聞く（女性音声）', en: 'Pronounce (Female Voice)', zh: '朗读发音（女声）' },
+
   '75 Bộ đề (N5 – N1)': { jp: '全75セット（N5〜N1）', en: '75 Sets (N5 – N1)', zh: '75 套试题（N5–N1）' },
   '13 Lĩnh vực (科目別 1〜13)': { jp: '13科目別（1〜13）', en: '13 Subjects (1–13)', zh: '13个科目（1〜13）' },
   '20 Lĩnh vực (科目別 1〜20)': { jp: '20科目別（1〜20）', en: '20 Subjects (1–20)', zh: '20个科目（1〜20）' },
