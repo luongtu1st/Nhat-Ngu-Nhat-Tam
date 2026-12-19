@@ -537,7 +537,7 @@ export function DokkaiN3Section({
                       className="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80 flex items-baseline justify-between gap-2 flex-wrap"
                     >
                       <div>
-                        <span className="font-extrabold text-slate-900 text-sm">{v.word}</span>
+                        <span className="font-extrabold text-slate-900 text-sm leading-[1.9]"><RubyText text={v.word} level="N3" enabled={showRuby} /></span>
                         {v.reading && (
                           <span className="text-xs text-indigo-700 font-semibold ml-1.5">
                             ({v.reading})
@@ -670,10 +670,10 @@ export function DokkaiN3Section({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-black text-indigo-800 text-sm sm:text-base">
-                      {idx + 1}. {g.pattern}
+                      {idx + 1}. <RubyText text={g.pattern} level="N3" enabled={showRuby} />
                     </span>
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-600">
-                      {g.connection}
+                      <RubyText text={g.connection} level="N3" enabled={showRuby} />
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm font-bold text-rose-700">

@@ -23,8 +23,8 @@ import {
 } from '../lib/constants';
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
-import { RubyText, useRubyEnabled } from '../components/RubyText';
-import { normalizeJapaneseSpeechText, speakJapaneseWord } from '../lib/japaneseSpeech';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
+import { normalizeJapaneseSpeechText, speakJapaneseWord, stopJapaneseSpeech } from '../lib/japaneseSpeech';
 import {
   getCachedLearnLessonOverrides,
   mergeLearnLessonWithOverride,
@@ -112,15 +112,16 @@ export function LearnWithNhatTamSection({
   const [quickTestSubmitted, setQuickTestSubmitted] = useState(false);
   const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showViTranslation, setShowViTranslation] = useState(true);
-  const [speechGenderByWord, setSpeechGenderByWord] = useState({});
+  const [speakingWordKey, setSpeakingWordKey] = useState('');
 
   const handleSpeakVocabWord = (wordObj) => {
     if (!wordObj) return;
-    const key = wordObj.id || wordObj.word;
-    const nextGender = speechGenderByWord[key] === 'female' ? 'male' : 'female';
-    setSpeechGenderByWord((prev) => ({ ...prev, [key]: nextGender }));
+    const key = String(wordObj.id || wordObj.word || '');
     const speakText = normalizeJapaneseSpeechText(wordObj.word, wordObj.reading);
-    const ok = speakJapaneseWord(speakText, nextGender);
+    const ok = speakJapaneseWord(speakText, {
+      onStart: () => setSpeakingWordKey(key),
+      onEnd: () => setSpeakingWordKey((prev) => (prev === key ? '' : prev))
+    });
     if (!ok && showToast) {
       showToast('Trình duyệt hiện tại chưa hỗ trợ phát âm tiếng Nhật.');
     }
@@ -128,13 +129,8 @@ export function LearnWithNhatTamSection({
 
   useEffect(() => {
     return () => {
-      try {
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-      } catch {
-        // Bỏ qua
-      }
+      setSpeakingWordKey('');
+      stopJapaneseSpeech();
     };
   }, [selectedLessonId]);
 
@@ -1228,9 +1224,9 @@ export function LearnWithNhatTamSection({
                   {activeLesson.level}
                 </span>
               </div>
-              <h2 className="font-extrabold text-base sm:text-lg leading-snug">{lessonTitle}</h2>
+              <h2 className="font-extrabold text-base sm:text-lg leading-[1.9]"><RubyText text={lessonTitle} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></h2>
               {lessonSummary && (
-                <p className="text-xs text-white/90 mt-1 leading-relaxed">{lessonSummary}</p>
+                <p className="text-xs text-white/90 mt-1 leading-[1.9]"><RubyText text={lessonSummary} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></p>
               )}
             </div>
           </div>
@@ -1597,8 +1593,8 @@ export function LearnWithNhatTamSection({
                         <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800">
                           Câu {qIdx + 1}
                         </span>
-                        <span className="font-black text-base sm:text-lg text-slate-900">
-                          {q.word}
+                        <span className="font-black text-base sm:text-lg text-slate-900 leading-[1.9]">
+                          <RubyText text={q.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
                         </span>
                         {q.reading && (
                           <span className="text-xs font-semibold text-indigo-700">
@@ -1745,13 +1741,13 @@ export function LearnWithNhatTamSection({
                             handleSpeakVocabWord(currentCard);
                           }
                         }}
-                        title={
-                          speechGenderByWord[currentCard.id || currentCard.word] === 'female'
-                            ? 'Phát âm (lần tới: giọng nam)'
-                            : 'Phát âm (lần tới: giọng nữ)'
-                        }
-                        aria-label="Phát âm từ vựng"
-                        className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-lg cursor-pointer select-none transition active:scale-95"
+                        title="Phát âm từ vựng (giọng nữ)"
+                        aria-label="Phát âm từ vựng (giọng nữ)"
+                        className={`inline-flex items-center justify-center w-9 h-9 rounded-full border text-lg cursor-pointer select-none transition active:scale-95 ${
+                          speakingWordKey === String(currentCard.id || currentCard.word || '')
+                            ? 'bg-rose-100 border-rose-400 ring-2 ring-rose-300 animate-pulse'
+                            : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200'
+                        }`}
                       >
                         🔊
                       </span>
@@ -1786,7 +1782,7 @@ export function LearnWithNhatTamSection({
                   {currentCard.note && (
                     <div className="w-full p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-left text-xs text-amber-950 flex items-start gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{currentCard.note}</span>
+                      <span className="leading-[1.95]"><RubyText text={currentCard.note} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></span>
                     </div>
                   )}
                 </>
@@ -1883,13 +1879,13 @@ export function LearnWithNhatTamSection({
                         <button
                           type="button"
                           onClick={() => handleSpeakVocabWord(w)}
-                          title={
-                            speechGenderByWord[w.id || w.word] === 'female'
-                              ? 'Phát âm từ vựng (nhấn tiếp để nghe giọng nam)'
-                              : 'Phát âm từ vựng (nhấn để nghe giọng nữ)'
-                          }
-                          aria-label="Phát âm từ vựng"
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-base transition active:scale-95"
+                          title="Phát âm từ vựng (giọng nữ)"
+                          aria-label="Phát âm từ vựng (giọng nữ)"
+                          className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border text-base transition active:scale-95 ${
+                            speakingWordKey === String(w.id || w.word || '')
+                              ? 'bg-rose-100 border-rose-400 ring-2 ring-rose-300 animate-pulse'
+                              : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200'
+                          }`}
                         >
                           🔊
                         </button>
@@ -1919,7 +1915,7 @@ export function LearnWithNhatTamSection({
                   {w.note && (
                     <div className="p-2 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-950 flex items-start gap-1.5 leading-relaxed">
                       <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
-                      <span>{w.note}</span>
+                      <span className="leading-[1.9]"><RubyText text={w.note} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></span>
                     </div>
                   )}
 
@@ -2099,6 +2095,9 @@ export function LearnWithNhatTamSection({
                     className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
                   />
                 </div>
+                {activeFolder.kind !== 'kanji' && (
+                  <RubyToggleControl enabled={showRuby} onChange={toggleRubyMode} />
+                )}
                 <ReorderToolbar controller={reorderCtrl} t={t} />
               </div>
             </div>
@@ -2146,12 +2145,12 @@ export function LearnWithNhatTamSection({
                           )}
                         </div>
 
-                        <h3 className="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">
-                          {titleStr}
+                        <h3 className="font-extrabold text-sm sm:text-base text-slate-900 leading-[1.9]">
+                          <RubyText text={titleStr} level="N4" enabled={showRuby && lesson.category !== 'kanji'} />
                         </h3>
                         {summaryStr && (
-                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                            {summaryStr}
+                          <p className="text-xs text-slate-600 line-clamp-2 leading-[1.9]">
+                            <RubyText text={summaryStr} level="N4" enabled={showRuby && lesson.category !== 'kanji'} />
                           </p>
                         )}
                       </div>

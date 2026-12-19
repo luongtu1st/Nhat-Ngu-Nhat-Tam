@@ -626,8 +626,8 @@ export function ExamRunner({
                   Câu {activeQuestionIndex + 1} / {localQuestions.length}
                 </span>
                 {q.subject && (
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700">
-                    {q.subject}
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 leading-[1.8]">
+                    <RubyText text={q.subject} level={rubyLevel || 'N4'} enabled={showRuby && !/漢字読み|表記/.test(q.subject || '')} />
                   </span>
                 )}
                 {q.selectCount > 1 && (

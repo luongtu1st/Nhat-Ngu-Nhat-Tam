@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { detectFileCategory, formatFileSize, triggerVaultFileDownload } from '../lib/documentVaultService';
 import { WelfareLeaderboardView } from './welfare/WelfareLeaderboardView';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
 import { ExamRunner } from './welfare/ExamRunner';
 import { clearMistakeQuestions, subscribeMistakeQuestions } from '../lib/mistakeReviewStore';
 import { parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
@@ -67,7 +68,8 @@ export function WelfareTab({
   });
   const [materialQuery, setMaterialQuery] = useState('');
   const [mistakeList, setMistakeList] = useState([]);
-  const [mistakeFilterTrack, setMistakeFilterTrack] = useState('all'); // 'all' | 'jlpt' | 'kaigo_fukushishi' | 'shakai_fukushishi'
+  const [mistakeFilterTrack, setMistakeFilterTrack] = useState('all');
+  const [showRuby, setShowRuby] = useRubyEnabled(true); // 'all' | 'jlpt' | 'kaigo_fukushishi' | 'shakai_fukushishi'
   const [activeMistakeExamSet, setActiveMistakeExamSet] = useState(null);
   const [confirmClearMistakes, setConfirmClearMistakes] = useState(false);
 
@@ -333,8 +335,8 @@ export function WelfareTab({
                       {m.examCode || m.trackLabel || m.track}
                     </span>
                     {m.subject && (
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">
-                        {m.subject}
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 leading-[1.8]">
+                        <RubyText text={m.subject} level="N3" enabled={showRuby && !/漢字読み|表記/.test(m.subject || '')} />
                       </span>
                     )}
                   </div>
@@ -342,8 +344,8 @@ export function WelfareTab({
                     Sai {m.wrongCount || 1} lần
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-semibold text-slate-900 line-clamp-3 whitespace-pre-line leading-relaxed">
-                  {m.questionJa}
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 line-clamp-3 whitespace-pre-line leading-[2.05]">
+                  <RubyText text={m.questionJa} level="N3" enabled={showRuby} skipBracketed={/漢字読み|表記/.test(m.subject || '')} />
                 </p>
               </div>
             ))}
@@ -594,14 +596,17 @@ export function WelfareTab({
     return (
       <div className="max-w-4xl mx-auto space-y-5">
         <div className="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md space-y-3">
-          <button
-            type="button"
-            onClick={() => setActiveFolder(null)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl transition"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{t.welfare.backToWelfareFolders || 'Quay lại'}</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveFolder(null)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{t.welfare.backToWelfareFolders || 'Quay lại'}</span>
+            </button>
+            <RubyToggleControl enabled={showRuby} onChange={setShowRuby} variant="dark" />
+          </div>
 
           <div className="flex items-start gap-3">
             <span className="text-3xl leading-none shrink-0" aria-hidden="true">🈴</span>
@@ -629,16 +634,16 @@ export function WelfareTab({
                     <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tr.gradient} text-white flex items-center justify-center shadow-sm`}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full ${tr.badgeCls}`}>
-                      {tr.badge}
+                    <span className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full leading-[1.8] ${tr.badgeCls}`}>
+                      <RubyText text={tr.badge} level="N3" enabled={showRuby} />
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-extrabold text-slate-900 text-base group-hover:text-rose-700 transition">
-                      {tr.title}
+                    <h3 className="font-extrabold text-slate-900 text-base leading-[1.9] group-hover:text-rose-700 transition">
+                      <RubyText text={tr.title} level="N3" enabled={showRuby} />
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{tr.desc}</p>
+                    <p className="text-xs text-slate-600 mt-1.5 leading-[1.95]"><RubyText text={tr.desc} level="N3" enabled={showRuby} /></p>
                   </div>
                 </div>
 

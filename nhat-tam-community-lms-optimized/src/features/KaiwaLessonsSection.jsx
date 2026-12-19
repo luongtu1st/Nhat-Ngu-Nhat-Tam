@@ -39,7 +39,7 @@ export function KaiwaLessonsSection({
   const [selectedTier, setSelectedTier] = useState('ALL');
   const [selectedLessonId, setSelectedLessonId] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showDialogue, setShowDialogue] = useState(true);
+  const [showDialogues, setShowDialogues] = useState([true, true]);
   const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showVi, setShowVi] = useState(true);
   const [fontIdx, setFontIdx] = useState(1);
@@ -81,15 +81,23 @@ export function KaiwaLessonsSection({
     [mergedLessons, selectedLessonId]
   );
 
-  const openEditorAfterConfirm = (lesson) => {
+  const openEditorAfterConfirm = (payload) => {
+    const lesson = payload?.lesson || payload;
+    const dlgIdx = typeof payload?.dlgIdx === 'number' ? payload.dlgIdx : 0;
     if (!canEditKaiwa || !lesson) return;
+    const list = Array.isArray(lesson.dialogues) && lesson.dialogues.length >= 2
+      ? lesson.dialogues
+      : [lesson.dialogue || [], []];
+    const targetLines = Array.isArray(list[dlgIdx]) ? list[dlgIdx] : [];
     setEditDraft({
       id: lesson.id,
+      dlgIdx,
+      allDialogues: list.map((d) => (Array.isArray(d) ? d.map((l) => ({ ...l })) : [])),
       code: lesson.code,
       titleJa: lesson.titleJa || '',
       titleVi: lesson.titleVi || '',
       goalVi: lesson.goalVi || '',
-      dialogue: (lesson.dialogue || []).map((line) => ({
+      dialogue: targetLines.map((line) => ({
         speaker: line.speaker || '',
         ja: line.ja || '',
         vi: line.vi || ''
@@ -111,13 +119,19 @@ export function KaiwaLessonsSection({
         }))
         .filter((line) => line.ja);
 
+      const nextDialogues = [0, 1].map((idx) =>
+        idx === (editDraft.dlgIdx || 0)
+          ? cleanedDialogue
+          : (editDraft.allDialogues?.[idx] || [])
+      );
       const ok = await saveKaiwaOverride(
         editDraft.id,
         {
           titleJa: editDraft.titleJa.trim(),
           titleVi: editDraft.titleVi.trim(),
           goalVi: editDraft.goalVi.trim(),
-          dialogue: cleanedDialogue
+          dialogue: nextDialogues[0],
+          dialogues: nextDialogues
         },
         currentUser?.name || currentUser?.username || 'Giáo viên'
       );
@@ -152,7 +166,7 @@ export function KaiwaLessonsSection({
             type="button"
             onClick={() => {
               setSelectedLessonId('');
-              setShowDialogue(true);
+              setShowDialogues([true, true]);
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs transition"
           >
@@ -320,95 +334,111 @@ export function KaiwaLessonsSection({
           </div>
         )}
 
-        {/* Đoạn hội thoại mẫu thực tế 2020–2026+ (kèm nút Ẩn / Hiện & nút ✍️ chỉnh sửa có xác nhận lại) */}
-        <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div className="flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-teal-600 shrink-0" />
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
-                Đoạn hội thoại mẫu
-              </h3>
-            </div>
+        {/* 2 Đoạn hội thoại mẫu ứng với 2 tình huống ロールプレイ１ & ロールプレイ２ */}
+        {[0, 1].map((dlgIdx) => {
+          const lessonDialogues = Array.isArray(activeLesson.dialogues) && activeLesson.dialogues.length >= 2
+            ? activeLesson.dialogues
+            : [activeLesson.dialogue || [], []];
+          const lines = Array.isArray(lessonDialogues[dlgIdx]) ? lessonDialogues[dlgIdx] : [];
+          const isShown = Boolean(showDialogues[dlgIdx]);
+          const rpMeta = activeLesson.roleplays?.[dlgIdx];
+          const rpTitle = rpMeta?.title || `ロールプレイ${dlgIdx === 0 ? '１' : '２'}`;
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowDialogue((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                  showDialogue
-                    ? 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
-                    : 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'
-                }`}
-              >
-                {showDialogue ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                <span>{showDialogue ? 'Ẩn hội thoại' : 'Hiện hội thoại'}</span>
-              </button>
+          return (
+            <div key={dlgIdx} className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2 flex-wrap min-w-0">
+                  <MessageSquare className={`w-5 h-5 shrink-0 ${dlgIdx === 0 ? 'text-teal-600' : 'text-indigo-600'}`} />
+                  <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                    Đoạn hội thoại mẫu {dlgIdx + 1}
+                  </h3>
+                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${dlgIdx === 0 ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-indigo-50 text-indigo-800 border border-indigo-200'}`}>
+                    <RubyText text={rpTitle} level="N4" enabled={showRuby} />
+                  </span>
+                </div>
 
-              {canEditKaiwa && (
-                <button
-                  type="button"
-                  onClick={() => setPendingConfirmEdit(activeLesson)}
-                  title="Chỉnh sửa đoạn hội thoại mẫu"
-                  aria-label="Chỉnh sửa đoạn hội thoại mẫu"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 border-2 border-amber-700/35 shadow-md ring-2 ring-amber-200/80 text-xs font-black transition active:scale-95"
-                >
-                  <span className="text-base leading-none">✍️</span>
-                  <span>Sửa</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {!showDialogue ? (
-            <div className="py-10 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
-              <p className="text-sm font-bold text-slate-700">
-                Đoạn hội thoại mẫu đang được ẩn để học viên luyện nói tự nhiên
-              </p>
-              <button
-                type="button"
-                onClick={() => setShowDialogue(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition"
-              >
-                <Eye className="w-3.5 h-3.5" />
-                <span>Hiện hội thoại mẫu</span>
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {(activeLesson.dialogue || []).map((line, idx) => {
-                const isFirstSpeaker = idx % 2 === 0;
-                return (
-                  <div
-                    key={idx}
-                    className={`p-3.5 sm:p-4 rounded-2xl border space-y-1 ${
-                      isFirstSpeaker
-                        ? 'bg-teal-50/50 border-teal-200/80'
-                        : 'bg-slate-50 border-slate-200/80'
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowDialogues((prev) =>
+                        prev.map((val, i) => (i === dlgIdx ? !val : val))
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                      isShown
+                        ? 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
+                        : 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'
                     }`}
                   >
-                    <span
-                      className={`inline-block text-[11px] font-black px-2.5 py-0.5 rounded-lg ${
-                        isFirstSpeaker
-                          ? 'bg-teal-600 text-white'
-                          : 'bg-slate-800 text-white'
-                      }`}
+                    {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{isShown ? 'Ẩn hội thoại' : 'Hiện hội thoại'}</span>
+                  </button>
+
+                  {canEditKaiwa && (
+                    <button
+                      type="button"
+                      onClick={() => setPendingConfirmEdit({ lesson: activeLesson, dlgIdx })}
+                      title={`Chỉnh sửa đoạn hội thoại mẫu ${dlgIdx + 1}`}
+                      aria-label={`Chỉnh sửa đoạn hội thoại mẫu ${dlgIdx + 1}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 border-2 border-amber-700/35 shadow-md ring-2 ring-amber-200/80 text-xs font-black transition active:scale-95"
                     >
-                      {line.speaker}
-                    </span>
-                    <p className={`font-bold text-slate-900 ${fontCfg.jaCls}`}>
-                      <RubyText text={line.ja} level="N4" enabled={showRuby} />
-                    </p>
-                    {showVi && line.vi && (
-                      <p className={`text-slate-600 font-medium ${fontCfg.viCls}`}>
-                        🇻🇳 {line.vi}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+                      <span className="text-base leading-none">✍️</span>
+                      <span>Sửa</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {!isShown ? (
+                <div className="py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+                  <p className="text-sm font-bold text-slate-700">
+                    Đoạn hội thoại mẫu đang được ẩn để học viên luyện nói tự nhiên
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowDialogues((prev) =>
+                        prev.map((val, i) => (i === dlgIdx ? true : val))
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Hiện hội thoại mẫu</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {lines.map((line, idx) => {
+                    const isFirstSpeaker = idx % 2 === 0;
+                    const primaryTone = dlgIdx === 0
+                      ? (isFirstSpeaker ? 'bg-teal-50/50 border-teal-200/80' : 'bg-slate-50 border-slate-200/80')
+                      : (isFirstSpeaker ? 'bg-indigo-50/50 border-indigo-200/80' : 'bg-slate-50 border-slate-200/80');
+                    const badgeTone = dlgIdx === 0
+                      ? (isFirstSpeaker ? 'bg-teal-600 text-white' : 'bg-slate-800 text-white')
+                      : (isFirstSpeaker ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-white');
+                    return (
+                      <div key={idx} className={`p-3.5 sm:p-4 rounded-2xl border space-y-1 ${primaryTone}`}>
+                        <span className={`inline-block text-[11px] font-black px-2.5 py-0.5 rounded-lg ${badgeTone}`}>
+                          {line.speaker}
+                        </span>
+                        <p className={`font-bold text-slate-900 ${fontCfg.jaCls}`}>
+                          <RubyText text={line.ja} level="N4" enabled={showRuby} />
+                        </p>
+                        {showVi && line.vi && (
+                          <p className={`text-slate-600 font-medium ${fontCfg.viCls}`}>
+                            🇻🇳 {line.vi}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          );
+        })}
 
         {/* Hộp thoại XÁC NHẬN LẠI trước khi chỉnh sửa hội thoại mẫu */}
         {canEditKaiwa && pendingConfirmEdit && (
@@ -428,7 +458,7 @@ export function KaiwaLessonsSection({
                     <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
                       Xác nhận chỉnh sửa hội thoại mẫu
                     </h4>
-                    <p className="text-xs text-amber-700 font-semibold">{pendingConfirmEdit.code}</p>
+                    <p className="text-xs text-amber-700 font-semibold">{pendingConfirmEdit.lesson?.code || pendingConfirmEdit.code} • Hội thoại mẫu {(pendingConfirmEdit.dlgIdx ?? 0) + 1}</p>
                   </div>
                 </div>
                 <button
@@ -478,7 +508,7 @@ export function KaiwaLessonsSection({
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="text-lg">✍️</span>
                   <h4 className="font-black text-sm sm:text-base truncate">
-                    Chỉnh sửa hội thoại mẫu — {editDraft.code}
+                    Chỉnh sửa hội thoại mẫu {(editDraft.dlgIdx ?? 0) + 1} — {editDraft.code}
                   </h4>
                 </div>
                 <button
@@ -717,7 +747,7 @@ export function KaiwaLessonsSection({
             type="button"
             onClick={() => {
               setSelectedLessonId(lesson.id);
-              setShowDialogue(true);
+              setShowDialogues([true, true]);
             }}
             className="bg-white hover:border-teal-400 hover:shadow-md border border-slate-200 rounded-2xl p-4 text-left transition flex flex-col justify-between gap-2.5 group"
           >
