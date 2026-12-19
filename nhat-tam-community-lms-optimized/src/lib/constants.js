@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.65';
+export const APP_VERSION = 'Ver.sw01.69';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Đã fix các lỗi xuất hiện trong phiên bản cũ',
+  headline: 'Fix triệt để lỗi kẹt nâng cấp phiên bản khi tải đè nhiều đợt lên GitHub & tự đồng bộ phiên bản lúc build!',
   highlights: [
     {
-      icon: '🛠️',
-      title: 'Đã fix các lỗi xuất hiện trong phiên bản cũ',
-      desc: 'Khắc phục và ổn định lại các lỗi được ghi nhận từ phiên bản trước.'
+      icon: '🔒',
+      title: 'Chấm dứt hoàn toàn lỗi lệch phiên bản giữa version.json và mã nguồn khi upload nhiều đợt',
+      desc: 'Tích hợp plugin tự đồng bộ dist/version.json và dist/sw.js theo đúng APP_VERSION trong lúc build trên Vercel, cùng so sánh phiên bản tăng dần để không bao giờ lặp cập nhật.'
     },
     {
-      icon: '🔤',
-      title: 'Hiển thị đầy đủ nút “ふりがな (Ruby): Bật / Tắt” trong Giáo án bài giảng (Đọc hiểu N3)',
-      desc: 'Đặt ngay bên cạnh nút “Dịch tiếng Việt: Bật / Tắt”, áp dụng cho tiêu đề, bài đọc, câu hỏi, đáp án và câu ví dụ.'
+      icon: '🚀',
+      title: 'Tắt cache HTML trên mọi đường dẫn & chống kẹt màn hình nâng cấp',
+      desc: 'Cập nhật vercel.json, index.html và AppUpdateManager để tải ngay bản mới sau 1 lần bấm và luôn có nút thoát dự phòng sau 2.5 giây.'
     },
     {
-      icon: '✅',
-      title: 'Đồng bộ nút “ふりがな: Bật / Tắt” & “Dịch VI: Bật / Tắt” trên cả 3 phân hệ',
-      desc: 'Hoạt động thống nhất trên Giáo án bài giảng, Học cùng Nhất Tâm và Trung tâm luyện đề.'
+      icon: '💬',
+      title: 'Kế thừa trọn bộ 41 bài Kaiwa gốc (N3A • N3B • N3C), ⭕️/❌ 介護・社会, nút ✍️ và phát âm 🔊',
+      desc: 'Hoạt động đồng bộ trên cả Bản Test và Bản Chính (125/125 tệp — 0 lỗi).'
     }
   ]
 };
