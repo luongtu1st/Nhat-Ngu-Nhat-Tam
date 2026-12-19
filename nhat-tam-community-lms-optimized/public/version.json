@@ -1,22 +1,22 @@
 {
-  "version": "Ver.sw01.67",
-  "releasedAt": "2026-12-19T03:30:00.000Z",
-  "headline": "Đã rà soát và fix triệt để các lỗi trên toàn hệ thống!",
+  "version": "Ver.sw01.68",
+  "releasedAt": "2026-12-19T03:45:00.000Z",
+  "headline": "Fix triệt để lỗi kẹt cập nhật phiên bản mới & nạp trọn bộ 41 bài Kaiwa gốc (N3A • N3B • N3C) cập nhật thực tế Nhật Bản 2020–nay!",
   "highlights": [
     {
-      "icon": "🛠️",
-      "title": "Đã fix các lỗi xuất hiện trong phiên bản cũ",
-      "desc": "Khắc phục lỗi đảo đáp án ⭕️/❌ khi xáo trộn câu hỏi ở chế độ ôn câu sai, sửa nút Dịch VI: Tắt chưa ẩn nghĩa chính và dọn sạch ký tự OCR thừa trong kho N2."
+      "icon": "🚀",
+      "title": "Fix triệt để lỗi không thể cập nhật phiên bản mới để vào hệ thống",
+      "desc": "Gỡ Service Worker cũ & xóa cache có giới hạn thời gian (1.8 giây), thêm cơ chế chống lặp tải lại và nút “Tiếp tục vào hệ thống” dự phòng để không bao giờ bị kẹt màn hình."
     },
     {
-      "icon": "🔗",
-      "title": "Chuẩn hóa điều hướng Giáo án (Kaiwa & Đọc hiểu) và link chia sẻ",
-      "desc": "Tự động đóng màn hình bài giảng khi chuyển tab Giáo án/Kho tài liệu và hỗ trợ đầy đủ tham số ?learn_folder= và ?dokkai=."
+      "icon": "💬",
+      "title": "Cập nhật trọn bộ 41 bài học Kaiwa từ giáo trình gốc (Tuần 1–6: N3A • N3B • N3C)",
+      "desc": "Đầy đủ Ngữ pháp, Từ vựng, Tình huống đóng vai và Hội thoại mẫu được biên tập sát thực tế Nhật Bản từ 2020 đến nay (luật xe đạp mới, My Number, thanh toán số, nghỉ phép năm, Hybrid work...)."
     },
     {
-      "icon": "🔊",
-      "title": "Tự động ngắt âm thanh phát âm 🔊 khi chuyển bài & dọn sạch mã thừa",
-      "desc": "Đảm bảo âm thanh dừng gọn khi rời bài học và đạt 0 lỗi kiểm tra tĩnh trên toàn bộ 125 tệp."
+      "icon": "✍️",
+      "title": "Hỗ trợ đầy đủ Ẩn/Hiện hội thoại, chỉnh sửa ✍️ (có xác nhận lại), ふりがな & Dịch tiếng Việt",
+      "desc": "Thuận tiện cho giáo viên giảng dạy trực tiếp trên lớp và học viên tự luyện nói mỗi ngày."
     }
   ]
 }

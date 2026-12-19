@@ -1,9 +1,14 @@
-# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.67`)
+# Thiện Nguyện Nhật Ngữ Nhất Tâm — Cộng đồng (`Ver.sw01.68`)
 
 **Chia sẻ yêu thương - nâng tầm tri thức**
 
-## Rà soát & sửa lỗi toàn hệ thống phiên bản `Ver.sw01.67`
-1. **Chặn lỗi đảo đáp án `⭕️`/`❌` khi xáo trộn câu hỏi (`src/features/welfare/ExamRunner.jsx`):** giữ cố định thứ tự `⭕️`/`❌` và đối chiếu trực tiếp giá trị đáp án thực tế thay vì chỉ số cứng.
-2. **Sửa lỗi nút `Dịch VI: Tắt` chưa ẩn nghĩa tiếng Việt chính (`src/features/LearnWithNhatTamSection.jsx`):** áp dụng đồng bộ cho cả nghĩa chính lẫn dịch ví dụ trên cả Flashcard và Danh sách, đồng thời tự động dừng giọng đọc `speechSynthesis` khi đổi bài hoặc thoát bài.
-3. **Sửa điều hướng tab Giáo án bài giảng (`src/features/LessonsTab.jsx`) & link chia sẻ (`src/lib/appRouter.js`):** tự động đặt lại trạng thái `openKaiwa`/`openDokkaiN3` khi chuyển tab và hỗ trợ đầy đủ `?learn_folder=` cùng `?dokkai=`.
-4. **Dọn sạch 100% ký tự thoát OCR (`\~`, `\+`, `\-`, `\[`, `y^{\prime}`) trong kho N2** (`kanjiN2LessonsData.js`, `vocabN2LessonsData.js`, `grammarN2LessonsData.js`) và loại bỏ các import thừa trên toàn bộ 125 tệp.
+## Cập nhật phiên bản `Ver.sw01.68`
+1. **Fix triệt để lỗi không thể cập nhật lên phiên bản mới để vào hệ thống (`AppUpdateManager.jsx`, `public/sw.js`, `src/main.jsx`, `src/App.jsx`):**
+   - Gỡ đăng ký Service Worker cũ + xóa toàn bộ cache với giới hạn thời gian `1.8s` (tránh treo trên iOS Safari PWA / WebView).
+   - Dùng tham số `_v=<timestamp>` duy nhất tránh trình duyệt phục vụ lại `index.html` cũ từ HTTP cache.
+   - Thêm chốt chặn chống vòng lặp tải lại (`nt_update_attempt_v2`) và nút **“Tải lại ngay / Tiếp tục vào hệ thống”** dự phòng sau `3.5s` để người dùng không bao giờ bị kẹt ngoài màn hình cập nhật.
+   - Đăng ký `/sw.js` với `{ updateViaCache: 'none' }`.
+2. **Cập nhật trọn bộ 41 bài Kaiwa theo chủ đề từ giáo trình gốc `kaiwa (bản mới)` (`src/data/kaiwaLessonsData.js`, `src/features/KaiwaLessonsSection.jsx`, `src/features/LessonsTab.jsx`):**
+   - Chia đầy đủ 6 tuần: **N3A (Tuần 1–2: 14 bài)**, **N3B (Tuần 3–4: 13 bài)**, **N3C (Tuần 5–6: 14 bài)**.
+   - Biên tập sát thực tế Nhật Bản từ 2020 đến nay (My Number, thanh toán số/tự thanh toán, SmartEX, luật xe đạp mới 2024–2026, nghỉ phép năm 5 ngày, nghỉ thai sản cho bố 産後パパ育休, làm việc Hybrid, vật giá & ứng dụng siêu thị).
+   - Giữ trọn tính năng **Ẩn / Hiện hội thoại mẫu**, icon **`✍️` chỉnh sửa (có xác nhận lại)**, **ふりがな (Ruby) Bật/Tắt** và **Dịch tiếng Việt Bật/Tắt**.
