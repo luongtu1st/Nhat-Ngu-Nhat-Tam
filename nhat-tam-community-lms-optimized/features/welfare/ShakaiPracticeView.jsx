@@ -1,0 +1,228 @@
+import React, { useState, useMemo } from 'react';
+import {
+  GraduationCap, ArrowLeft, Award,
+  ChevronRight, CheckCircle2, Play, X
+} from 'lucide-react';
+import { getShakaiExamSets } from '../../data/shakaiExamBank';
+import { SHAKAI_KNOWLEDGE } from '../../data/welfareData';
+import { TranslatableText } from '../../components/TranslatableText';
+import { ExamRunner } from './ExamRunner';
+
+export function ShakaiPracticeView({
+  t,
+  currentUser = null,
+  showToast,
+  examScores,
+  onSaveScore,
+  onBackToHub,
+  onAskAiExplain,
+  onOpenReport
+}) {
+  const [viewMode, setViewMode] = useState('sets');
+  const [activeSetId, setActiveSetId] = useState(null);
+  const [pendingStartSet, setPendingStartSet] = useState(null);
+
+  const sets = useMemo(() => getShakaiExamSets(), []);
+  const activeSet = useMemo(
+    () => sets.find((s) => s.id === activeSetId) || null,
+    [sets, activeSetId]
+  );
+
+  const completedCount = sets.filter((s) => examScores[s.id]).length;
+
+  if (activeSet) {
+    return (
+      <div className="max-w-3xl mx-auto">
+        <ExamRunner
+          t={t}
+          currentUser={currentUser}
+          showToast={showToast}
+          examSet={activeSet}
+          trackLabel="社会福祉士"
+          accentColor="rose"
+          disableRandom
+          rubyLevel="N2"
+          onBackToSets={() => setActiveSetId(null)}
+          onSaveScore={onSaveScore}
+          onAskAiExplain={onAskAiExplain}
+          onOpenReport={onOpenReport}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-5">
+      <section className="bg-gradient-to-br from-rose-700 via-red-800 to-slate-900 text-white rounded-2xl p-5 shadow-md space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBackToHub}
+            className="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Chọn kỳ thi khác</span>
+          </button>
+          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-rose-100">
+            20 lĩnh vực (科目別 1〜20) • ⭕️ & ❌
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <GraduationCap className="w-6 h-6 text-rose-200" />
+          </div>
+          <h2 className="font-extrabold text-lg sm:text-xl">Luyện đề 社会福祉士</h2>
+        </div>
+      </section>
+
+      <div className="bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          <button
+            type="button"
+            onClick={() => setViewMode('sets')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+              viewMode === 'sets' ? 'bg-white text-rose-700 shadow-xs' : 'text-slate-600'
+            }`}
+          >
+            20 Lĩnh vực (科目別 1〜20)
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('knowledge')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+              viewMode === 'knowledge' ? 'bg-white text-rose-700 shadow-xs' : 'text-slate-600'
+            }`}
+          >
+            Kiến thức trọng tâm ({SHAKAI_KNOWLEDGE.length})
+          </button>
+        </div>
+
+        <span className="text-xs font-semibold text-slate-500">
+          Hoàn thành: <strong className="text-rose-700">{completedCount}/{sets.length}</strong> bộ đề
+        </span>
+      </div>
+
+      {viewMode === 'sets' ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {sets.map((s) => {
+            const record = examScores[s.id];
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setPendingStartSet(s)}
+                className="bg-white hover:border-rose-400 hover:shadow-md border border-slate-200 rounded-2xl p-4 text-left transition flex flex-col justify-between gap-3 group"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700">
+                      {s.questions.length} câu ⭕️/❌
+                    </span>
+                    {record && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>{record.best}/{record.total}</span>
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-rose-700 transition">
+                    {s.title}
+                  </h3>
+                  {s.subtitleVi && <p className="text-[11px] font-medium text-slate-500">{s.subtitleVi}</p>}
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-rose-700">
+                  <span>{record ? 'Luyện lại' : 'Bắt đầu'}</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {SHAKAI_KNOWLEDGE.map((item) => (
+            <article key={item.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+              <div>
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700">
+                  {item.subject}
+                </span>
+                <h3 className="font-bold text-slate-900 text-base mt-1.5">{item.titleJa}</h3>
+                <p className="text-xs font-semibold text-rose-700">{item.titleVi}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <TranslatableText text={item.summaryJa} t={t} defaultTarget="vi" hideTranslateControls className="text-sm text-slate-800" />
+              </div>
+              <p className="text-xs sm:text-sm text-slate-700"><strong>Tóm tắt:</strong> {item.summaryVi}</p>
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+                <Award className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span><strong>Điểm hay bẫy:</strong> {item.examTip}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {pendingStartSet && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Xác nhận bắt đầu làm đề"
+          className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-200 space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                  <Play className="w-5 h-5 fill-current" />
+                </div>
+                <div>
+                  <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                    Xác nhận bắt đầu làm đề
+                  </h4>
+                  <p className="text-xs text-rose-700 font-semibold">
+                    社会福祉士 • {pendingStartSet.title} • {pendingStartSet.questions.length} câu
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingStartSet(null)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <p className="font-bold text-slate-900">{pendingStartSet.title} ({pendingStartSet.questions.length} câu hỏi)</p>
+              <p className="text-xs text-slate-600 mt-1">Dạng câu hỏi ⭕️ & ❌ theo dữ liệu gốc 第36回・第37回・第38回 (kèm ふりがな N2+).</p>
+            </div>
+
+            <div className="flex gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingStartSet(null)}
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const chosenId = pendingStartSet.id;
+                  setPendingStartSet(null);
+                  setActiveSetId(chosenId);
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold transition"
+              >
+                Xác nhận bắt đầu
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
