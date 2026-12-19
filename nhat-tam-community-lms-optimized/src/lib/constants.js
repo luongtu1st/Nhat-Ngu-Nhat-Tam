@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.69';
+export const APP_VERSION = 'Ver.sw01.70';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Fix triệt để lỗi kẹt nâng cấp phiên bản khi tải đè nhiều đợt lên GitHub & tự đồng bộ phiên bản lúc build!',
+  headline: 'Tối ưu toàn diện giao diện Luyện đề (JLPT 20 câu không random, 0 đáp án tiếng Việt), Giáo án Kaiwa tiếng Nhật chuẩn & đồng bộ Ruby toàn hệ thống!',
   highlights: [
     {
-      icon: '🔒',
-      title: 'Chấm dứt hoàn toàn lỗi lệch phiên bản giữa version.json và mã nguồn khi upload nhiều đợt',
-      desc: 'Tích hợp plugin tự đồng bộ dist/version.json và dist/sw.js theo đúng APP_VERSION trong lúc build trên Vercel, cùng so sánh phiên bản tăng dần để không bao giờ lặp cập nhật.'
-    },
-    {
-      icon: '🚀',
-      title: 'Tắt cache HTML trên mọi đường dẫn & chống kẹt màn hình nâng cấp',
-      desc: 'Cập nhật vercel.json, index.html và AppUpdateManager để tải ngay bản mới sau 1 lần bấm và luôn có nút thoát dự phòng sau 2.5 giây.'
+      icon: '📝',
+      title: 'Luyện đề JLPT 20 câu/đề theo thứ tự (không random, 100% đáp án tiếng Nhật) & Ngữ pháp riêng từng cấp độ',
+      desc: 'Loại bỏ hoàn toàn câu hỏi đáp án tiếng Việt, lọc riêng Điểm ngữ pháp trọng tâm theo đúng cấp độ N5–N1, tinh gọn nhãn 13 lĩnh vực 介護 & 20 lĩnh vực 社会.'
     },
     {
       icon: '💬',
-      title: 'Kế thừa trọn bộ 41 bài Kaiwa gốc (N3A • N3B • N3C), ⭕️/❌ 介護・社会, nút ✍️ và phát âm 🔊',
-      desc: 'Hoạt động đồng bộ trên cả Bản Test và Bản Chính (125/125 tệp — 0 lỗi).'
+      title: 'Tinh gọn Giáo án Kaiwa & chuẩn hóa toàn bộ ロールプレイ sang tiếng Nhật gốc',
+      desc: 'Rút gọn các tiêu đề gọn gàng, toàn bộ tình huống đóng vai ロールプレイ bằng tiếng Nhật đã hiệu đính chính tả/ngữ pháp kèm ふりがな.'
+    },
+    {
+      icon: '🔤',
+      title: 'Đồng bộ ふりがな (Ruby) & nút Bật/Tắt toàn hệ thống (trừ mục Hán tự) + làm nổi bật nút ✍️ Sửa',
+      desc: 'Bật/Tắt Ruby đồng bộ tức thì ở mọi phân hệ, làm nổi bật nút ✍️ Sửa dễ nhận diện và đồng bộ đa ngôn ngữ JP/EN/ZH.'
     }
   ]
 };

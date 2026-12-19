@@ -6,6 +6,23 @@ import { useEffect } from 'react';
 // =============================================================================
 
 const EXACT_TRANSLATIONS = {
+  '13 lĩnh vực 介護': { jp: '介護福祉士 13科目別', en: '13 Kaigo Subjects', zh: '介护福祉士 13个科目' },
+  '20 lĩnh vực 社会 theo 新カリキュラム 19 môn': { jp: '社会福祉士 20科目別（新カリキュラム19科目対応）', en: '20 Shakai Subjects (New 19-Subject Curriculum)', zh: '社会福祉士 20个科目（新课程19科）' },
+  'Giáo án bài giảng Kaiwa': { jp: '会話授業案（Kaiwa）', en: 'Kaiwa Lesson Plans', zh: '会话教案（Kaiwa）' },
+  'Giáo án Kaiwa theo chủ đề': { jp: 'テーマ別 会話授業案', en: 'Topic-Based Kaiwa Lessons', zh: '按主题分类的会话教案' },
+  'Trọn bộ 6 tuần: N3A • N3B • N3C': { jp: '全6週間：N3A・N3B・N3C', en: 'Complete 6 Weeks: N3A • N3B • N3C', zh: '共6周：N3A • N3B • N3C' },
+  'Đoạn hội thoại mẫu': { jp: 'モデル会話', en: 'Sample Dialogue', zh: '示范对话' },
+  'Ẩn hội thoại': { jp: '会話を隠す', en: 'Hide Dialogue', zh: '隐藏对话' },
+  'Hiện hội thoại': { jp: '会話を表示', en: 'Show Dialogue', zh: '显示对话' },
+  'Hiện hội thoại mẫu': { jp: 'モデル会話を表示', en: 'Show Sample Dialogue', zh: '显示示范对话' },
+  'Sửa': { jp: '編集', en: 'Edit', zh: '编辑' },
+  'Xem kết quả': { jp: '結果を見る', en: 'View Results', zh: '查看结果' },
+  'Tình huống thực hành trên lớp (ロールプレイ)': { jp: 'クラス練習ロールプレイ', en: 'Class Roleplay Scenarios', zh: '课堂角色扮演练习' },
+  'Ngữ pháp trọng tâm (文法)': { jp: '重要文法', en: 'Key Grammar', zh: '重点语法' },
+  'Từ vựng gợi ý (言葉)': { jp: 'おすすめ語彙', en: 'Suggested Vocabulary', zh: '推荐词汇' },
+  'Mục tiêu bài giảng:': { jp: '授業の目標：', en: 'Lesson Goal:', zh: '教学目标：' },
+  'Điểm ngữ pháp trọng tâm': { jp: '重要文法ポイント', en: 'Core Grammar Points', zh: '重点语法解析' },
+
   // --- Chung & Điều hướng ---
   'Hủy': { jp: 'キャンセル', en: 'Cancel', zh: '取消' },
   'Đóng': { jp: '閉じる', en: 'Close', zh: '关闭' },

@@ -1,28 +1,27 @@
 // =============================================================================
-// GIÁO ÁN KAIWA THEO CHỦ ĐỀ — DỮ LIỆU GỐC `kaiwa (bản mới)` (41 BÀI: N3A • N3B • N3C)
-// Đã cập nhật sát tình hình thực tế Nhật Bản từ năm 2020 đến nay (2020–2026+)
+// GIÁO ÁN KAIWA THEO CHỦ ĐỀ (41 BÀI: N3A • N3B • N3C)
 // =============================================================================
 
 export const KAIWA_TIERS = [
   {
     "id": "ALL",
     "label": "Tất cả",
-    "subtitle": "Trọn bộ 41 bài Kaiwa (Tuần 1–6)"
+    "subtitle": "Trọn bộ 6 tuần: N3A • N3B • N3C"
   },
   {
     "id": "N3A",
     "label": "N3A (Tuần 1–2)",
-    "subtitle": "14 bài Kaiwa sơ trung cấp"
+    "subtitle": "14 bài Kaiwa"
   },
   {
     "id": "N3B",
     "label": "N3B (Tuần 3–4)",
-    "subtitle": "13 bài Kaiwa giao tiếp đời sống & công việc"
+    "subtitle": "13 bài Kaiwa"
   },
   {
     "id": "N3C",
     "label": "N3C (Tuần 5–6)",
-    "subtitle": "14 bài Kaiwa xử lý tình huống & thuyết trình"
+    "subtitle": "14 bài Kaiwa"
   }
 ];
 
@@ -42,14 +41,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách trình bày lý do sức khỏe hoặc việc cá nhân (chuyển nhà) để xin phép giáo viên/cửa hàng trưởng một cách lịch sự.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Bạn là học viên, từ hôm qua bị ốm đã đi khám (dùng thẻ bảo hiểm My Number) và uống thuốc nhưng chưa đỡ. Xin giáo viên nghỉ học hôm nay (hoặc xin nghe lại bản ghi/học online).",
-        "roleB": "Bạn là giáo viên. Lắng nghe tình hình sức khỏe của A, dặn nghỉ ngơi và hướng dẫn cách theo kịp bài."
+        "title": "ロールプレイ１",
+        "roleAJa": "あなたは学生です。昨日から体調が悪く、病院へ行って薬をもらいましたが、まだ良くなりません。今日の授業を休ませてほしいと先生にお願いしましょう。",
+        "roleBJa": "あなたは先生です。Aさんの体調を気遣い、ゆっくり休むように伝えて、課題や復習の方法を案内しましょう。",
+        "roleAVi": "Bạn là học viên, từ hôm qua bị ốm đã đi khám (dùng thẻ bảo hiểm My Number) và uống thuốc nhưng chưa đỡ. Xin giáo viên nghỉ học hôm nay (hoặc xin nghe lại bản ghi/học online).",
+        "roleBVi": "Bạn là giáo viên. Lắng nghe tình hình sức khỏe của A, dặn nghỉ ngơi và hướng dẫn cách theo kịp bài."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Bạn là học viên, thứ 7 tuần tới 16:00 có hẹn với bên vận chuyển chuyển nhà nhưng ca làm thêm đến 16:00 mới xong. Trao đổi với cửa hàng trưởng xin về sớm.",
-        "roleB": "Bạn là cửa hàng trưởng. Hỏi rõ giờ cần về, kiểm tra lịch ca làm và phản hồi cho A."
+        "title": "ロールプレイ２",
+        "roleAJa": "あなたはアルバイトの学生です。来週の土曜日16時に引っ越し業者が来ますが、シフトが16時まで入っています。店長に早退させてもらえるか相談しましょう。",
+        "roleBJa": "あなたは店長です。Aさんの事情を聞き、何時に帰りたいかを確認して、シフトを調整してあげましょう。",
+        "roleAVi": "Bạn là học viên, thứ 7 tuần tới 16:00 có hẹn với bên vận chuyển chuyển nhà nhưng ca làm thêm đến 16:00 mới xong. Trao đổi với cửa hàng trưởng xin về sớm.",
+        "roleBVi": "Bạn là cửa hàng trưởng. Hỏi rõ giờ cần về, kiểm tra lịch ca làm và phản hồi cho A."
       }
     ],
     "dialogue": [
@@ -90,14 +93,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng tự nhiên dạng rút gọn văn nói (〜ないと・〜ちゃう・〜とく) khi bàn bạc chuẩn bị đồ ăn cùng gia đình/người yêu.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Ngày mai đi picnic cùng bạn, muốn mang cơm hộp (bento) nên bàn với mẹ chuẩn bị nguyên liệu từ tối nay.",
-        "roleB": "Bạn là mẹ của A. Cùng A lên thực đơn, phân công việc cần chuẩn bị trước."
+        "title": "ロールプレイ１",
+        "roleAJa": "明日友達とピクニックへ行く予定です。お弁当を持って行きたいので、今夜のうちにお母さんと一緒に材料を準備しましょう。",
+        "roleBJa": "あなたはAさんのお母さんです。お弁当のメニューを相談し、今夜準備しておくことを一緒に決めましょう。",
+        "roleAVi": "Ngày mai đi picnic cùng bạn, muốn mang cơm hộp (bento) nên bàn với mẹ chuẩn bị nguyên liệu từ tối nay.",
+        "roleBVi": "Bạn là mẹ của A. Cùng A lên thực đơn, phân công việc cần chuẩn bị trước."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Hôm nay người yêu đến nhà chơi, hai người cùng làm món nem rán (揚げ春巻き).",
-        "roleB": "Bạn là người yêu của A, đã mua nguyên liệu (bánh tráng, thịt, miến) mang đến và hỏi cách phụ giúp."
+        "title": "ロールプレイ２",
+        "roleAJa": "今日は恋人が家に遊びに来ます。二人で一緒に揚げ春巻きを作りましょう。",
+        "roleBJa": "あなたはAさんの恋人です。ライスペーパーやひき肉などの材料を買って来ました。作り方や手伝うことを聞きましょう。",
+        "roleAVi": "Hôm nay người yêu đến nhà chơi, hai người cùng làm món nem rán (揚げ春巻き).",
+        "roleBVi": "Bạn là người yêu của A, đã mua nguyên liệu (bánh tráng, thịt, miến) mang đến và hỏi cách phụ giúp."
       }
     ],
     "dialogue": [
@@ -138,14 +145,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Vận dụng linh hoạt 〜みたい・〜らしい・〜っぽい để khen ngợi món ăn, hỏi công thức và chia sẻ món Nhật yêu thích.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Giờ nghỉ trưa ở công ty thấy hộp bento tự làm của đồng nghiệp vừa đẹp vừa ngon, hãy khen và hỏi cách làm tiết kiệm thời gian.",
-        "roleB": "Bạn là đồng nghiệp của A. Chia sẻ bí quyết tự nấu bento (自炊) vừa ngon vừa tiết kiệm trong thời kỳ vật giá tăng."
+        "title": "ロールプレイ１",
+        "roleAJa": "会社の昼休みに、同僚のBさんが作ったきれいなお弁当を見ました。感想を伝えて、作り方のコツを聞きましょう。",
+        "roleBJa": "あなたはAさんの同僚です。節約と健康のために自炊していることを話し、簡単な作り置きレシピを紹介しましょう。",
+        "roleAVi": "Giờ nghỉ trưa ở công ty thấy hộp bento tự làm của đồng nghiệp vừa đẹp vừa ngon, hãy khen và hỏi cách làm tiết kiệm thời gian.",
+        "roleBVi": "Bạn là đồng nghiệp của A. Chia sẻ bí quyết tự nấu bento (自炊) vừa ngon vừa tiết kiệm trong thời kỳ vật giá tăng."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Ngồi quán cà phê trò chuyện với bạn về món ăn Nhật bạn thích nhất (lý do, ăn cùng ai, ở đâu).",
-        "roleB": "Bạn là bạn của A. Đặt câu hỏi gợi mở và chia sẻ thêm quán ngon bạn biết."
+        "title": "ロールプレイ２",
+        "roleAJa": "カフェで友達のBさんと、一番好きな日本料理について話しましょう（好きな理由、よく食べるお店など）。",
+        "roleBJa": "あなたはAさんの友達です。Aさんの話を聞きながら質問したり、自分のおすすめのお店を紹介したりしましょう。",
+        "roleAVi": "Ngồi quán cà phê trò chuyện với bạn về món ăn Nhật bạn thích nhất (lý do, ăn cùng ai, ở đâu).",
+        "roleBVi": "Bạn là bạn của A. Đặt câu hỏi gợi mở và chia sẻ thêm quán ngon bạn biết."
       }
     ],
     "dialogue": [
@@ -186,14 +197,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Diễn đạt thói quen dọn dẹp gọn gàng (〜ようにする) và sự thay đổi thói quen (〜ようになった).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Đến nhà bạn chơi thấy phòng rất gọn gàng sạch sẽ, hỏi bí quyết dọn dẹp hằng ngày.",
-        "roleB": "Chia sẻ mẹo giữ phòng sạch (mỗi ngày dọn 10 phút, dùng robot hút bụi hoặc phân loại đồ dùng)."
+        "title": "ロールプレイ１",
+        "roleAJa": "友達のBさんの家に遊びに来ました。部屋がとてもきれいに片付いているので、毎日きれいに保つ秘訣を聞きましょう。",
+        "roleBJa": "あなたはBさんです。毎日10分だけ片付ける習慣や、ゴミ分別アプリの使い方などをアドバイスしましょう。",
+        "roleAVi": "Đến nhà bạn chơi thấy phòng rất gọn gàng sạch sẽ, hỏi bí quyết dọn dẹp hằng ngày.",
+        "roleBVi": "Chia sẻ mẹo giữ phòng sạch (mỗi ngày dọn 10 phút, dùng robot hút bụi hoặc phân loại đồ dùng)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Chủ nhật dọn nhà cùng anh/chị nhưng máy hút bụi không chạy, nhờ anh/chị kiểm tra sửa giúp.",
-        "roleB": "Kiểm tra nguồn/pin/bộ lọc máy hút bụi và hướng dẫn cùng dọn dẹp."
+        "title": "ロールプレイ２",
+        "roleAJa": "日曜日に兄（姉）と一緒に大掃除をしていますが、掃除機が動かなくなってしまいました。直してもらえるか頼みましょう。",
+        "roleBJa": "あなたはAさんの兄（姉）です。電源やフィルターを確認しながら、一緒に掃除を進めましょう。",
+        "roleAVi": "Chủ nhật dọn nhà cùng anh/chị nhưng máy hút bụi không chạy, nhờ anh/chị kiểm tra sửa giúp.",
+        "roleBVi": "Kiểm tra nguồn/pin/bộ lọc máy hút bụi và hướng dẫn cùng dọn dẹp."
       }
     ],
     "dialogue": [
@@ -234,14 +249,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách nhờ người thân xử lý việc gấp (thu đồ phơi khi trời mưa) và hỏi tiền bối về siêu thị, thanh toán tự động (セルフレジ).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Sáng nay phơi đồ trước khi đi học, trời bỗng đổ mưa rào (ゲリラ豪雨). Gọi điện/nhắn tin nhờ mẹ ở nhà thu giúp.",
-        "roleB": "Bạn là mẹ của A. Nghe điện thoại và trấn an A là sẽ thu đồ ngay."
+        "title": "ロールプレイ１",
+        "roleAJa": "朝、洗濯物を外に干して学校へ行きましたが、急に強い雨が降ってきました。家にいるお母さんに電話して取り込んでもらいましょう。",
+        "roleBJa": "あなたはAさんのお母さんです。電話に出て、すぐ洗濯物を取り込んでおくから安心するように伝えましょう。",
+        "roleAVi": "Sáng nay phơi đồ trước khi đi học, trời bỗng đổ mưa rào (ゲリラ豪雨). Gọi điện/nhắn tin nhờ mẹ ở nhà thu giúp.",
+        "roleBVi": "Bạn là mẹ của A. Nghe điện thoại và trấn an A là sẽ thu đồ ngay."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Mới sang Nhật làm việc/học tập, chưa rõ siêu thị gần nhà ở đâu và cách dùng quầy tự thanh toán (セルフレジ) + túi vải (エコバッグ).",
-        "roleB": "Bạn là tiền bối. Chỉ đường tới siêu thị giá tốt và hướng dẫn cách mua sắm, thanh toán không tiền mặt."
+        "title": "ロールプレイ２",
+        "roleAJa": "日本に来たばかりで、近くの安いスーパーやセルフレジの使い方がよく分かりません。先輩に教えてもらいましょう。",
+        "roleBJa": "あなたは先輩です。おすすめのスーパーの場所と、エコバッグやキャッシュレス決済について親切に説明しましょう。",
+        "roleAVi": "Mới sang Nhật làm việc/học tập, chưa rõ siêu thị gần nhà ở đâu và cách dùng quầy tự thanh toán (セルフレジ) + túi vải (エコバッグ).",
+        "roleBVi": "Bạn là tiền bối. Chỉ đường tới siêu thị giá tốt và hướng dẫn cách mua sắm, thanh toán không tiền mặt."
       }
     ],
     "dialogue": [
@@ -282,14 +301,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Thảo luận cởi mở về chia sẻ việc nhà, chăm sóc con cái (gắn với xu hướng nam giới Nhật nghỉ thai sản 産後パパ育休 từ 2022–2026).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Hai vợ chồng có 1 con nhỏ, bạn thấy chăm con và làm việc nhà rất vất vả, muốn bàn với chồng chia sẻ việc nhà.",
-        "roleB": "Bạn là chồng của A, công việc bận nhưng lắng nghe vợ và bàn cách sắp xếp thời gian (hoặc xin làm từ xa / chia việc cuối tuần)."
+        "title": "ロールプレイ１",
+        "roleAJa": "小さな子どもが1人いて、仕事と家事・育児の両立がとても大変です。配偶者に家事分担をお願いしましょう。",
+        "roleBJa": "あなたはAさんの配偶者です。仕事が忙しいですが、相手の大変さを受け止めて、自分にできる家事や送り迎えを相談しましょう。",
+        "roleAVi": "Hai vợ chồng có 1 con nhỏ, bạn thấy chăm con và làm việc nhà rất vất vả, muốn bàn với chồng chia sẻ việc nhà.",
+        "roleBVi": "Bạn là chồng của A, công việc bận nhưng lắng nghe vợ và bàn cách sắp xếp thời gian (hoặc xin làm từ xa / chia việc cuối tuần)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Tuần tới là sinh nhật bạn, hãy thuyết phục bố/mẹ mua món quà bạn mong muốn.",
-        "roleB": "Bạn là bố/mẹ của A. Hỏi lý do và đưa ra điều kiện/thỏa thuận hợp lý."
+        "title": "ロールプレイ２",
+        "roleAJa": "来週はあなたの誕生日です。ずっと欲しかったプレゼントを買ってもらえるように、お父さん（お母さん）にお願いしましょう。",
+        "roleBJa": "あなたはAさんの親です。なぜそれが欲しいのか理由を聞いて、条件を話し合いましょう。",
+        "roleAVi": "Tuần tới là sinh nhật bạn, hãy thuyết phục bố/mẹ mua món quà bạn mong muốn.",
+        "roleBVi": "Bạn là bố/mẹ của A. Hỏi lý do và đưa ra điều kiện/thỏa thuận hợp lý."
       }
     ],
     "dialogue": [
@@ -330,9 +353,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Rèn kỹ năng nói liên tục 2–3 phút giới thiệu món ăn yêu thích nhất (hương vị, lý do thích, kỷ niệm gắn bó).",
     "roleplays": [
       {
-        "title": "Chủ đề thuyết trình (発表会テーマ)",
-        "roleA": "Chuẩn bị 1 phút và trình bày 2–3 phút về món ăn bạn yêu thích nhất (món Việt hoặc món Nhật), nêu nguồn gốc, hương vị và gợi ý quán ngon.",
-        "roleB": "Cả lớp lắng nghe và đặt 1–2 câu hỏi giao lưu sau bài thuyết trình."
+        "title": "発表会テーマ",
+        "roleAJa": "「一番好きな食べ物」について2〜3分で発表しましょう（味の特徴、好きな理由、思い出など）。",
+        "roleBJa": "発表を聞いて、感想を伝えたり1〜2つ質問したりしましょう。",
+        "roleAVi": "Chuẩn bị 1 phút và trình bày 2–3 phút về món ăn bạn yêu thích nhất (món Việt hoặc món Nhật), nêu nguồn gốc, hương vị và gợi ý quán ngon.",
+        "roleBVi": "Cả lớp lắng nghe và đặt 1–2 câu hỏi giao lưu sau bài thuyết trình."
       }
     ],
     "dialogue": [
@@ -373,14 +398,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách bàn bạc phân công công việc, ngân sách và chốt lịch cho chuyến đi tập thể.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Tháng sau công ty tổ chức du lịch (社員旅行). Bạn và đồng nghiệp B phụ trách lên kế hoạch (địa điểm, phương tiện, ngân sách).",
-        "roleB": "Cùng A trao đổi phương án phù hợp với cả nhân viên trẻ và người lớn tuổi."
+        "title": "ロールプレイ１",
+        "roleAJa": "来月、社員旅行があります。同僚のBさんと一緒に、行き先・移動手段・予算などの計画を立てましょう。",
+        "roleBJa": "あなたは同僚です。若い社員からベテラン社員まで全員が楽しめるプランをAさんと相談しましょう。",
+        "roleAVi": "Tháng sau công ty tổ chức du lịch (社員旅行). Bạn và đồng nghiệp B phụ trách lên kế hoạch (địa điểm, phương tiện, ngân sách).",
+        "roleBVi": "Cùng A trao đổi phương án phù hợp với cả nhân viên trẻ và người lớn tuổi."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Chủ nhật tuần tới nhóm bạn tổ chức BBQ ngoài trời. Bàn với B xem cần chuẩn bị đồ ăn, dụng cụ và đặt chỗ.",
-        "roleB": "Phân công mua thực phẩm, kiểm tra quy định khu BBQ và cách chia tiền (割り勘)."
+        "title": "ロールプレイ２",
+        "roleAJa": "来週の日曜日に友達とBBQをします。買い出しの分担や集合時間、場所の予約についてBさんと話し合いましょう。",
+        "roleBJa": "あなたは友達です。食材・飲み物・道具の準備と割り勘の方法を一緒に決めましょう。",
+        "roleAVi": "Chủ nhật tuần tới nhóm bạn tổ chức BBQ ngoài trời. Bàn với B xem cần chuẩn bị đồ ăn, dụng cụ và đặt chỗ.",
+        "roleBVi": "Phân công mua thực phẩm, kiểm tra quy định khu BBQ và cách chia tiền (割り勘)."
       }
     ],
     "dialogue": [
@@ -421,14 +450,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Hỏi nhân viên ga về tình trạng tàu chạy khi mưa lớn (線状降水帯) và xin lời khuyên tiền bối về việc làm thêm.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Dự báo thời tiết ngày mai có mưa rất lớn (大雨・線状降水帯). Hỏi nhân viên ga xem tàu có nguy cơ ngừng chạy không và phương án thay thế.",
-        "roleB": "Bạn là nhân viên ga. Giải thích tùy lượng mưa tàu có thể tạm dừng, hướng dẫn xem app trạng thái tàu và tuyến xe buýt thay thế."
+        "title": "ロールプレイ１",
+        "roleAJa": "明日は大雨の予報が出ています。駅の係員に電車が止まる可能性があるかどうか、振替輸送があるか確認しましょう。",
+        "roleBJa": "あなたは駅員です。雨量によっては運転見合わせになる可能性があることを伝え、公式アプリでの確認方法を案内しましょう。",
+        "roleAVi": "Dự báo thời tiết ngày mai có mưa rất lớn (大雨・線状降水帯). Hỏi nhân viên ga xem tàu có nguy cơ ngừng chạy không và phương án thay thế.",
+        "roleBVi": "Bạn là nhân viên ga. Giải thích tùy lượng mưa tàu có thể tạm dừng, hướng dẫn xem app trạng thái tàu và tuyến xe buýt thay thế."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Du học sinh mới sang Nhật, băn khoăn có nên đi làm thêm ngay không (giới hạn 28 giờ/tuần).",
-        "roleB": "Tiền bối đã ở Nhật 2 năm, chia sẻ kinh nghiệm cân bằng việc học và làm thêm."
+        "title": "ロールプレイ２",
+        "roleAJa": "日本に来たばかりの留学生です。すぐにアルバイトを始めるべきか先輩に相談しましょう。",
+        "roleBJa": "あなたは日本生活2年目の先輩です。週28時間の制限や学業との両立についてアドバイスしましょう。",
+        "roleAVi": "Du học sinh mới sang Nhật, băn khoăn có nên đi làm thêm ngay không (giới hạn 28 giờ/tuần).",
+        "roleBVi": "Tiền bối đã ở Nhật 2 năm, chia sẻ kinh nghiệm cân bằng việc học và làm thêm."
       }
     ],
     "dialogue": [
@@ -469,14 +502,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Nhắc nhở lịch sự về phép lịch sự trên tàu và đặt/mua vé Shinkansen (quầy vé hoặc app SmartEX).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Bạn ngồi ở ghế ưu tiên (優先席) và mải xem điện thoại nên không thấy cụ ông đứng cạnh. Khi được B nhắc, hãy xin lỗi và nhường ghế ngay.",
-        "roleB": "Bạn đứng cạnh A, nhẹ nhàng nhắc A nhường ghế ưu tiên cho cụ ông."
+        "title": "ロールプレイ１",
+        "roleAJa": "電車の優先席に座ってスマホを見ていたため、近くに立っているお年寄りに気づきませんでした。Bさんに声をかけられたら謝って席を譲りましょう。",
+        "roleBJa": "あなたは近くに立っている乗客です。お年寄りのために、Aさんに優しく声をかけて席を譲るよう促しましょう。",
+        "roleAVi": "Bạn ngồi ở ghế ưu tiên (優先席) và mải xem điện thoại nên không thấy cụ ông đứng cạnh. Khi được B nhắc, hãy xin lỗi và nhường ghế ngay.",
+        "roleBVi": "Bạn đứng cạnh A, nhẹ nhàng nhắc A nhường ghế ưu tiên cho cụ ông."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Muốn mua vé Shinkansen từ Tokyo đi Osaka (chọn ghế đặt trước hay tự do, hành lý cỡ lớn cần đặt chỗ 特大荷物スペース).",
-        "roleB": "Bạn là nhân viên quầy vé. Xác nhận giờ tàu, loại ghế, hành lý và xuất vé."
+        "title": "ロールプレイ２",
+        "roleAJa": "東京から新大阪までの新幹線の切符を買いたいです。指定席か自由席か、大きな荷物の置き場について窓口で相談しましょう。",
+        "roleBJa": "あなたはみどりの窓口の係員です。出発時間・座席の種類・特大荷物スペース付き座席を確認して発券しましょう。",
+        "roleAVi": "Muốn mua vé Shinkansen từ Tokyo đi Osaka (chọn ghế đặt trước hay tự do, hành lý cỡ lớn cần đặt chỗ 特大荷物スペース).",
+        "roleBVi": "Bạn là nhân viên quầy vé. Xác nhận giờ tàu, loại ghế, hành lý và xuất vé."
       }
     ],
     "dialogue": [
@@ -517,14 +554,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Thương lượng đổi lịch hẹn cuối tuần và thảo luận chi phí mua xe hơi (so sánh mua xe vs thuê Car Sharing phổ biến hiện nay).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Thích lái xe đường cao tốc cuối tuần, rủ người yêu thứ 7 này lái xe đi Kyoto.",
-        "roleB": "Thứ 7 có lịch làm thêm đột xuất nên đề xuất dời sang Chủ nhật hoặc tuần sau."
+        "title": "ロールプレイ１",
+        "roleAJa": "今週の土曜日に車で京都へドライブに行こうと恋人を誘いましょう。",
+        "roleBJa": "あなたはAさんの恋人です。土曜日は急に仕事が入ったため、日曜日か来週に変更できないか提案しましょう。",
+        "roleAVi": "Thích lái xe đường cao tốc cuối tuần, rủ người yêu thứ 7 này lái xe đi Kyoto.",
+        "roleBVi": "Thứ 7 có lịch làm thêm đột xuất nên đề xuất dời sang Chủ nhật hoặc tuần sau."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Bàn với vợ/chồng về việc mua ô tô (đi làm, đi siêu thị tiện hơn).",
-        "roleB": "Cân nhắc chi phí bãi đỗ, bảo hiểm, đăng kiểm (車検) hoặc phương án xe cỡ nhỏ (軽自動車) / Car Sharing."
+        "title": "ロールプレイ２",
+        "roleAJa": "通勤や買い物に便利なので、車を買いたいと配偶者に相談しましょう。",
+        "roleBJa": "あなたは配偶者です。駐車場代・車検・保険などの維持費を心配し、軽自動車やカーシェアリングも検討しようと提案しましょう。",
+        "roleAVi": "Bàn với vợ/chồng về việc mua ô tô (đi làm, đi siêu thị tiện hơn).",
+        "roleBVi": "Cân nhắc chi phí bãi đỗ, bảo hiểm, đăng kiểm (車検) hoặc phương án xe cỡ nhỏ (軽自動車) / Car Sharing."
       }
     ],
     "dialogue": [
@@ -565,14 +606,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Dùng 〜というより・〜といっても diễn đạt sinh động tình huống tắc đường và hẹn giờ nhờ bạn đưa ra sân bay.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Sáng đi làm đường tắc nên đi đường vòng nhưng vẫn kẹt cứng, kể lại với đồng nghiệp.",
-        "roleB": "Lắng nghe và gợi ý dùng app dẫn đường cập nhật kẹt xe thời gian thực hoặc xuất phát sớm hơn 15 phút."
+        "title": "ロールプレイ１",
+        "roleAJa": "今朝、通勤途中にひどい渋滞に巻き込まれ、回り道をしても遅れそうになりました。その体験を同僚に話しましょう。",
+        "roleBJa": "あなたは同僚です。話を聞いて共感し、渋滞情報が分かるナビアプリや早めの出発を勧めましょう。",
+        "roleAVi": "Sáng đi làm đường tắc nên đi đường vòng nhưng vẫn kẹt cứng, kể lại với đồng nghiệp.",
+        "roleBVi": "Lắng nghe và gợi ý dùng app dẫn đường cập nhật kẹt xe thời gian thực hoặc xuất phát sớm hơn 15 phút."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Ngày mai bay về Việt Nam, hành lý nhiều nên nhờ bạn B có xe chở ra sân bay.",
-        "roleB": "Xác nhận giờ bay, giờ đón và số lượng va-li để sắp xếp cốp xe."
+        "title": "ロールプレイ２",
+        "roleAJa": "明日ベトナムへ一時帰国しますが、スーツケースが重くて大変です。車を持っている友達のBさんに空港まで送ってもらえるか頼みましょう。",
+        "roleBJa": "あなたは友達です。フライト時間・出発時刻・荷物の数を確認し、快く引き受けましょう。",
+        "roleAVi": "Ngày mai bay về Việt Nam, hành lý nhiều nên nhờ bạn B có xe chở ra sân bay.",
+        "roleBVi": "Xác nhận giờ bay, giờ đón và số lượng va-li để sắp xếp cốp xe."
       }
     ],
     "dialogue": [
@@ -613,14 +658,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Hướng dẫn bạn mới ăn món Nhật (sashimi) và từ chối rượu bia lịch sự theo văn hóa Nhật hiện đại (tôn trọng người không uống rượu — アルハラ防止).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Mới sang Nhật chưa từng ăn Sashimi, hỏi bạn Nhật cách ăn ngon với nước tương và wasabi.",
-        "roleB": "Giải thích nhẹ nhàng cách chấm Sashimi (không hòa tan hết wasabi vào nước tương nếu muốn giữ hương thơm)."
+        "title": "ロールプレイ１",
+        "roleAJa": "日本へ来て初めて刺身を食べます。わさびや醤油のおいしい食べ方を日本人の友達に聞きましょう。",
+        "roleBJa": "あなたは日本人の友達です。刺身にわさびを少し乗せて醤油をつけるなど、おいしく食べるコツを丁寧に教えましょう。",
+        "roleAVi": "Mới sang Nhật chưa từng ăn Sashimi, hỏi bạn Nhật cách ăn ngon với nước tương và wasabi.",
+        "roleBVi": "Giải thích nhẹ nhàng cách chấm Sashimi (không hòa tan hết wasabi vào nước tương nếu muốn giữ hương thơm)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Lâu ngày đi ăn cùng bạn B, B rủ uống rượu nhưng bạn không thích/không uống được rượu. Từ chối khéo léo.",
-        "roleB": "Rủ uống nhưng khi biết A không uống được thì vui vẻ gợi ý đồ uống không cồn (ノンアルコール・ソフトドリンク)."
+        "title": "ロールプレイ２",
+        "roleAJa": "久しぶりに友達とお酒の席に行きましたが、あなたはお酒が苦手です。相手の気分を害さずに上手に断りましょう。",
+        "roleBJa": "あなたは友達です。お酒を勧めますが、Aさんが苦手だと分かったらすぐノンアルコールやソフトドリンクを提案しましょう。",
+        "roleAVi": "Lâu ngày đi ăn cùng bạn B, B rủ uống rượu nhưng bạn không thích/không uống được rượu. Từ chối khéo léo.",
+        "roleBVi": "Rủ uống nhưng khi biết A không uống được thì vui vẻ gợi ý đồ uống không cồn (ノンアルコール・ソフトドリンク)."
       }
     ],
     "dialogue": [
@@ -661,9 +710,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Thuyết trình 2–3 phút giới thiệu quê hương Việt Nam với bạn bè/đồng nghiệp Nhật Bản.",
     "roleplays": [
       {
-        "title": "Chủ đề thuyết trình (発表会テーマ)",
-        "roleA": "Giới thiệu quê hương của bạn (vị trí địa lý, đặc sản, cảnh đẹp, thời điểm du lịch lý tưởng).",
-        "roleB": "Nghe và hỏi thêm về cách di chuyển hoặc món ăn nổi tiếng ở quê hương của A."
+        "title": "発表会テーマ",
+        "roleAJa": "「私の出身地」について2〜3分で発表しましょう（場所、名物料理、観光スポット、おすすめの季節など）。",
+        "roleBJa": "発表を聞いて、興味を持った点について質問しましょう。",
+        "roleAVi": "Giới thiệu quê hương của bạn (vị trí địa lý, đặc sản, cảnh đẹp, thời điểm du lịch lý tưởng).",
+        "roleBVi": "Nghe và hỏi thêm về cách di chuyển hoặc món ăn nổi tiếng ở quê hương của A."
       }
     ],
     "dialogue": [
@@ -704,9 +755,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Tâm sự tự nhiên về tiêu chuẩn bạn đời (chú trọng chia sẻ việc nhà, giá trị sống tương đồng — xu hướng hiện đại tại Nhật).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Cuối tuần mời bạn đến nhà ăn cơm, cả hai đều độc thân nên trò chuyện sôi nổi về mẫu người lý tưởng.",
-        "roleB": "Được mời đến nhà A chơi, vừa thưởng thức bữa ăn vừa chia sẻ quan điểm về tình yêu và hôn nhân."
+        "title": "ロールプレイ１",
+        "roleAJa": "週末に友達を家に招いて食事をしています。お互い独身なので、好きなタイプや理想の結婚相手について語り合いましょう。",
+        "roleBJa": "あなたは招かれた友達です。料理の感想を伝えながら、結婚観や共働き・家事分担についての考えを話しましょう。",
+        "roleAVi": "Cuối tuần mời bạn đến nhà ăn cơm, cả hai đều độc thân nên trò chuyện sôi nổi về mẫu người lý tưởng.",
+        "roleBVi": "Được mời đến nhà A chơi, vừa thưởng thức bữa ăn vừa chia sẻ quan điểm về tình yêu và hôn nhân."
       }
     ],
     "dialogue": [
@@ -747,9 +800,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Trao đổi lịch sinh hoạt/lịch làm việc (シフト) để hẹn giờ cùng ôn thi tiếng Nhật trực tiếp hoặc online.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Bạn là thực tập sinh/kỹ năng đặc định, muốn rủ bạn B (du học sinh) lập nhóm học tiếng Nhật cố định hằng tuần.",
-        "roleB": "Bạn là du học sinh, chia sẻ lịch học ở trường và lịch làm thêm để chọn khung giờ phù hợp (ví dụ 21:00 online)."
+        "title": "ロールプレイ１",
+        "roleAJa": "一人で日本語を勉強するとなかなか続かないので、友達のBさんを誘って毎週の勉強会を提案しましょう。",
+        "roleBJa": "あなたは留学生です。授業やアルバイトのシフトを伝えながら、オンラインやカフェで無理なく続けられる時間帯を決めましょう。",
+        "roleAVi": "Bạn là thực tập sinh/kỹ năng đặc định, muốn rủ bạn B (du học sinh) lập nhóm học tiếng Nhật cố định hằng tuần.",
+        "roleBVi": "Bạn là du học sinh, chia sẻ lịch học ở trường và lịch làm thêm để chọn khung giờ phù hợp (ví dụ 21:00 online)."
       }
     ],
     "dialogue": [
@@ -790,14 +845,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Tự tin trao đổi với nhân viên cửa hàng quần áo (UNIQLO, GU...) khi thử đồ và đổi size (cần giữ hóa đơn & mác áo).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Ở cửa hàng quần áo đang phân vân giữa nhiều kiểu áo khoác, nhờ nhân viên tư vấn.",
-        "roleB": "Bạn là nhân viên bán hàng. Hỏi nhu cầu (đi làm/đi chơi, màu sắc, ngân sách) và giới thiệu mẫu phù hợp."
+        "title": "ロールプレイ１",
+        "roleAJa": "洋服屋でコートを探していますが、種類が多くて迷っています。店員に予算や好みを伝えて相談しましょう。",
+        "roleBJa": "あなたは店員です。用途（仕事用か普段用か）や好みの色を伺い、おすすめの商品と試着を案内しましょう。",
+        "roleAVi": "Ở cửa hàng quần áo đang phân vân giữa nhiều kiểu áo khoác, nhờ nhân viên tư vấn.",
+        "roleBVi": "Bạn là nhân viên bán hàng. Hỏi nhu cầu (đi làm/đi chơi, màu sắc, ngân sách) và giới thiệu mẫu phù hợp."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Mua áo khoác không thử trước nên bị rộng quá, mang hóa đơn và áo còn nguyên mác đến nhờ đổi size.",
-        "roleB": "Kiểm tra hóa đơn/mác áo, tra tồn kho size nhỏ hơn và hỗ trợ đổi hàng chu đáo."
+        "title": "ロールプレイ２",
+        "roleAJa": "昨日買ったコートが家で着てみると大きすぎました。レシートとタグがついた商品を持ってサイズ交換をお願いしましょう。",
+        "roleBJa": "あなたは店員です。レシートとタグを確認し、在庫を調べて丁寧に対応しましょう。",
+        "roleAVi": "Mua áo khoác không thử trước nên bị rộng quá, mang hóa đơn và áo còn nguyên mác đến nhờ đổi size.",
+        "roleBVi": "Kiểm tra hóa đơn/mác áo, tra tồn kho size nhỏ hơn và hỗ trợ đổi hàng chu đáo."
       }
     ],
     "dialogue": [
@@ -838,14 +897,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Gọi điện đặt bàn nhà hàng chuẩn Nhật và giới thiệu ẩm thực Việt/Á có hỏi trước về dị ứng hoặc rau mùi (パクチー).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Gọi điện đặt bàn quán thịt nướng Yakiniku vào thứ 5 tuần sau (số người, giờ, phòng riêng/cấm hút thuốc).",
-        "roleB": "Bạn là nhân viên lễ tân nhà hàng. Xác nhận ngày giờ, số người, tên và số điện thoại liên hệ."
+        "title": "ロールプレイ１",
+        "roleAJa": "来週の木曜日に焼肉屋へ行くため、電話で4名の予約をしましょう（時間、コース、禁煙席など）。",
+        "roleBJa": "あなたはお店のスタッフです。日時・人数・お名前・お電話番号を確認して予約を承りましょう。",
+        "roleAVi": "Gọi điện đặt bàn quán thịt nướng Yakiniku vào thứ 5 tuần sau (số người, giờ, phòng riêng/cấm hút thuốc).",
+        "roleBVi": "Bạn là nhân viên lễ tân nhà hàng. Xác nhận ngày giờ, số người, tên và số điện thoại liên hệ."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Rủ bạn cùng lớp người Nhật đi ăn món Việt/châu Á, hỏi xem bạn có ăn được đồ cay hoặc rau mùi không.",
-        "roleB": "Chia sẻ sở thích ăn uống và rất hứng thú muốn thử món A giới thiệu."
+        "title": "ロールプレイ２",
+        "roleAJa": "日本人のクラスメートをベトナム料理店に誘い、辛いものやパクチーが大丈夫か聞きましょう。",
+        "roleBJa": "あなたはクラスメートです。自分の好みを伝え、食べてみたい料理について質問しましょう。",
+        "roleAVi": "Rủ bạn cùng lớp người Nhật đi ăn món Việt/châu Á, hỏi xem bạn có ăn được đồ cay hoặc rau mùi không.",
+        "roleBVi": "Chia sẻ sở thích ăn uống và rất hứng thú muốn thử món A giới thiệu."
       }
     ],
     "dialogue": [
@@ -886,14 +949,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách xử lý khủng hoảng khi lỡ lời lúc say ở tiệc công ty và mời đồng nghiệp dự tiệc chia tay trước khi về nước/chuyển việc.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Hôm qua ở tiệc công ty uống quá chén nên lỡ to tiếng với quản lý. Tâm sự lo lắng và xin lời khuyên bạn B.",
-        "roleB": "Khuyên A hôm nay đến công ty chủ động xin lỗi chân thành ngay từ đầu giờ và rút kinh nghiệm."
+        "title": "ロールプレイ１",
+        "roleAJa": "昨日の会社の飲み会で飲みすぎてしまい、上司に失礼なことを言ってしまいました。どうすべきか友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。今日出社したらすぐ誠実に謝罪するのが一番良いとアドバイスしましょう。",
+        "roleAVi": "Hôm qua ở tiệc công ty uống quá chén nên lỡ to tiếng với quản lý. Tâm sự lo lắng và xin lời khuyên bạn B.",
+        "roleBVi": "Khuyên A hôm nay đến công ty chủ động xin lỗi chân thành ngay từ đầu giờ và rút kinh nghiệm."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Tháng sau hoàn thành kỳ thực tập/công việc và chuẩn bị về nước (hoặc chuyển sang Kỹ năng đặc định ở tỉnh khác), mời đồng nghiệp dự tiệc chia tay.",
-        "roleB": "Vui vẻ nhận lời, hỏi thời gian địa điểm và gửi lời chúc tốt đẹp."
+        "title": "ロールプレイ２",
+        "roleAJa": "来月で今の職場を離れることになりました。お世話になった同僚を週末の送別会に誘いましょう。",
+        "roleBJa": "あなたは同僚です。寂しい気持ちと感謝を伝え、日時・場所を確認して参加を約束しましょう。",
+        "roleAVi": "Tháng sau hoàn thành kỳ thực tập/công việc và chuẩn bị về nước (hoặc chuyển sang Kỹ năng đặc định ở tỉnh khác), mời đồng nghiệp dự tiệc chia tay.",
+        "roleBVi": "Vui vẻ nhận lời, hỏi thời gian địa điểm và gửi lời chúc tốt đẹp."
       }
     ],
     "dialogue": [
@@ -934,14 +1001,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Hiểu phép lịch sự khi được cấp trên mời cơm và chia sẻ thực tế cuộc sống tại Nhật hiện nay (tỷ giá, vật giá, cơ hội làm việc).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Được quản lý mời ăn trưa, băn khoăn lúc tính tiền có nên lấy ví tỏ ý trả phần mình hay không. Hỏi ý kiến bạn B.",
-        "roleB": "Giải thích văn hóa ứng xử tinh tế tại Nhật: tỏ ý muốn trả một lần rồi cảm ơn lịch sự 「ごちそうさまでした」."
+        "title": "ロールプレイ１",
+        "roleAJa": "上司にランチをごちそうになることになりました。お会計のとき財布を出すべきか、日本のマナーを友達に聞きましょう。",
+        "roleBJa": "あなたは友達です。一度は支払う意思を見せ、ごちそうになった後は丁寧に「ごちそうさまでした」と感謝を伝えるマナーを教えましょう。",
+        "roleAVi": "Được quản lý mời ăn trưa, băn khoăn lúc tính tiền có nên lấy ví tỏ ý trả phần mình hay không. Hỏi ý kiến bạn B.",
+        "roleBVi": "Giải thích văn hóa ứng xử tinh tế tại Nhật: tỏ ý muốn trả một lần rồi cảm ơn lịch sự 「ごちそうさまでした」."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Bạn đang làm việc tại Nhật, bạn B ở Việt Nam muốn sang Nhật nên hỏi thực tế cuộc sống, lương và chi phí hiện nay.",
-        "roleB": "Hỏi về công việc, chi phí sinh hoạt, tiếng Nhật cần chuẩn bị trước khi sang."
+        "title": "ロールプレイ２",
+        "roleAJa": "日本で働いています。これから日本へ来たいと考えているベトナムの友達に、最近の物価や生活の実情を伝えましょう。",
+        "roleBJa": "あなたはベトナムにいる友達です。給料・生活費・来日前に準備すべき日本語力について質問しましょう。",
+        "roleAVi": "Bạn đang làm việc tại Nhật, bạn B ở Việt Nam muốn sang Nhật nên hỏi thực tế cuộc sống, lương và chi phí hiện nay.",
+        "roleBVi": "Hỏi về công việc, chi phí sinh hoạt, tiếng Nhật cần chuẩn bị trước khi sang."
       }
     ],
     "dialogue": [
@@ -982,14 +1053,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Trao đổi thẳng thắn về việc học, tỷ lệ chuyên cần (rất quan trọng khi gia hạn visa du học tại Nhật) và cân đối giờ làm thêm.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Học sinh hay bỏ tiết, cô giáo báo cho phụ huynh. Giải thích lý do với mẹ và hứa khắc phục.",
-        "roleB": "Bạn là mẹ. Hỏi rõ nguyên nhân con chán học để cùng tìm cách tháo gỡ thay vì chỉ mắng."
+        "title": "ロールプレイ１",
+        "roleAJa": "最近、授業を休みがちになり、先生から母親に連絡がいってしまいました。理由を説明して、これから頑張ることを約束しましょう。",
+        "roleBJa": "あなたはAさんの母親です。頭ごなしに叱るのではなく、理由を丁寧に聞いて一緒に解決策を考えましょう。",
+        "roleAVi": "Học sinh hay bỏ tiết, cô giáo báo cho phụ huynh. Giải thích lý do với mẹ và hứa khắc phục.",
+        "roleBVi": "Bạn là mẹ. Hỏi rõ nguyên nhân con chán học để cùng tìm cách tháo gỡ thay vì chỉ mắng."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Bạn là giáo viên, nhắc nhở học viên B dạo này mệt mỏi, không tập trung và điểm số giảm.",
-        "roleB": "Xin lỗi thầy/cô vì gần đây làm thêm nhiều ca tối quá sức, hứa giảm giờ làm để đảm bảo chuyên cần và học tập."
+        "title": "ロールプレイ２",
+        "roleAJa": "あなたは先生です。最近、授業中に眠そうで成績も下がっている留学生Bさんに声をかけて状況を聞きましょう。",
+        "roleBJa": "あなたは留学生です。夜のアルバイトを入れすぎたことを謝り、出席率と勉強を最優先にすると約束しましょう。",
+        "roleAVi": "Bạn là giáo viên, nhắc nhở học viên B dạo này mệt mỏi, không tập trung và điểm số giảm.",
+        "roleBVi": "Xin lỗi thầy/cô vì gần đây làm thêm nhiều ca tối quá sức, hứa giảm giờ làm để đảm bảo chuyên cần và học tập."
       }
     ],
     "dialogue": [
@@ -1030,14 +1105,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng chuẩn xác 〜おかげで (nhờ có) vs 〜せいで (tại vì) và đề xuất phương án thay thế (〜かわりに).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Vừa đỗ JLPT và nhận học bổng, muốn hẹn bạn đi ăn mừng và cảm ơn bạn đã giúp ôn thi.",
-        "roleB": "Chúc mừng A và cùng bàn ngày giờ, địa điểm tổ chức tiệc chúc mừng."
+        "title": "ロールプレイ１",
+        "roleAJa": "JLPTに合格し奨学金も決まりました。勉強を手伝ってくれた友達にお礼のお祝いランチを提案しましょう。",
+        "roleBJa": "あなたは友達です。合格を心から祝い、都合の良い日程とお店を一緒に決めましょう。",
+        "roleAVi": "Vừa đỗ JLPT và nhận học bổng, muốn hẹn bạn đi ăn mừng và cảm ơn bạn đã giúp ôn thi.",
+        "roleBVi": "Chúc mừng A và cùng bàn ngày giờ, địa điểm tổ chức tiệc chúc mừng."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Ngày mai hẹn đi công viên nhưng dự báo có mưa, bàn với người yêu đổi sang điểm trong nhà.",
-        "roleB": "Cùng A chọn phương án thay thế như thủy cung, bảo tàng hoặc trung tâm thương mại."
+        "title": "ロールプレイ２",
+        "roleAJa": "明日公園へデートに行く予定ですが、雨の予報になりました。代わりに屋内で楽しめる場所を恋人に提案しましょう。",
+        "roleBJa": "あなたは恋人です。水族館や駅ビルのカフェなど、雨でも楽しく過ごせるプランを一緒に決めましょう。",
+        "roleAVi": "Ngày mai hẹn đi công viên nhưng dự báo có mưa, bàn với người yêu đổi sang điểm trong nhà.",
+        "roleBVi": "Cùng A chọn phương án thay thế như thủy cung, bảo tàng hoặc trung tâm thương mại."
       }
     ],
     "dialogue": [
@@ -1078,14 +1157,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Trao đổi sửa bài viết/bài nói với giáo viên và động viên bạn cùng lớp vượt qua kết quả thi chưa như ý.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Tháng sau thi hùng biện tiếng Nhật, mang bài viết nhờ giáo viên góp ý ngữ pháp và cách diễn đạt tự nhiên.",
-        "roleB": "Bạn là giáo viên. Khen ý tưởng hay, chỉ ra chỗ cần sửa và hướng dẫn cách ngắt nghỉ khi nói."
+        "title": "ロールプレイ１",
+        "roleAJa": "来月のスピーチ大会に向けて原稿を書きました。不自然な表現や発音をチェックしてほしいと先生に頼みましょう。",
+        "roleBJa": "あなたは先生です。良い点を褒めつつ、より自然な言い回しと話すスピードについてアドバイスしましょう。",
+        "roleAVi": "Tháng sau thi hùng biện tiếng Nhật, mang bài viết nhờ giáo viên góp ý ngữ pháp và cách diễn đạt tự nhiên.",
+        "roleBVi": "Bạn là giáo viên. Khen ý tưởng hay, chỉ ra chỗ cần sửa và hướng dẫn cách ngắt nghỉ khi nói."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Hôm qua thi thử điểm không tốt nên buồn chán, tâm sự với bạn cùng lớp.",
-        "roleB": "Động viên A và rủ cùng ôn lại các dạng bài hay ra thi cho đợt tới."
+        "title": "ロールプレイ２",
+        "roleAJa": "昨日の模擬テストの結果が悪くて落ち込んでいます。クラスメートに気持ちを打ち明けましょう。",
+        "roleBJa": "あなたはクラスメートです。本番前に弱点が分かって良かったと励まし、一緒に復習しようと誘いましょう。",
+        "roleAVi": "Hôm qua thi thử điểm không tốt nên buồn chán, tâm sự với bạn cùng lớp.",
+        "roleBVi": "Động viên A và rủ cùng ôn lại các dạng bài hay ra thi cho đợt tới."
       }
     ],
     "dialogue": [
@@ -1126,14 +1209,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Trình bày rõ nguyện vọng nghề nghiệp với nhân viên môi giới (転職エージェント) và trao đổi văn minh khi xin nghỉ việc.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Đang tìm việc/chuyển việc tại Nhật, nêu rõ yêu cầu (ngành nghề, lương, thưởng, trợ cấp đi lại, chế độ nghỉ) với nhân viên giới thiệu việc làm.",
-        "roleB": "Bạn là nhân viên tư vấn (エージェント). Lắng nghe điều kiện, hỏi về bằng cấp JLPT/kinh nghiệm và đề xuất vị trí phù hợp."
+        "title": "ロールプレイ１",
+        "roleAJa": "日本で就職・転職活動中です。人材紹介会社の担当者に希望職種・給与・ボーナス・交通費などの条件を伝えましょう。",
+        "roleBJa": "あなたは転職エージェントです。Aさんの日本語レベルや経験を聞き、条件に合う求人を提案しましょう。",
+        "roleAVi": "Đang tìm việc/chuyển việc tại Nhật, nêu rõ yêu cầu (ngành nghề, lương, thưởng, trợ cấp đi lại, chế độ nghỉ) với nhân viên giới thiệu việc làm.",
+        "roleBVi": "Bạn là nhân viên tư vấn (エージェント). Lắng nghe điều kiện, hỏi về bằng cấp JLPT/kinh nghiệm và đề xuất vị trí phù hợp."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Bạn là nhân viên chính thức, vì lý do cá nhân/định hướng nghề nghiệp nên muốn báo cấp trên xin nghỉ việc vào tháng tới.",
-        "roleB": "Bạn là cấp trên. Hỏi lý do, trao đổi thời điểm bàn giao công việc (引き継ぎ) theo quy định."
+        "title": "ロールプレイ２",
+        "roleAJa": "キャリアアップのため、来月末で退職したいと考えています。上司に退職の意思と引き継ぎの計画を丁寧に伝えましょう。",
+        "roleBJa": "あなたは上司です。理由を確認し、退職日や後任への引き継ぎスケジュールを話し合いましょう。",
+        "roleAVi": "Bạn là nhân viên chính thức, vì lý do cá nhân/định hướng nghề nghiệp nên muốn báo cấp trên xin nghỉ việc vào tháng tới.",
+        "roleBVi": "Bạn là cấp trên. Hỏi lý do, trao đổi thời điểm bàn giao công việc (引き継ぎ) theo quy định."
       }
     ],
     "dialogue": [
@@ -1174,14 +1261,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng tự nhiên ngôn ngữ thân mật với bạn bè khi xin lời khuyên tình cảm hoặc từ chối cho mượn tiền mà vẫn giữ hòa khí.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Tuần sau định tỏ tình với người mình thích nhưng chưa có kinh nghiệm, nhờ bạn thân tư vấn.",
-        "roleB": "Động viên bạn lấy hết dũng khí và gợi ý địa điểm, cách nói chân thành."
+        "title": "ロールプレイ１",
+        "roleAJa": "来週、好きな人に告白しようと思っていますが、緊張して自信がありません。親友にアドバイスを求めましょう。",
+        "roleBJa": "あなたは親友です。勇気を出せるように応援し、場所や伝え方のアイデアを一緒に考えましょう。",
+        "roleAVi": "Tuần sau định tỏ tình với người mình thích nhưng chưa có kinh nghiệm, nhờ bạn thân tư vấn.",
+        "roleBVi": "Động viên bạn lấy hết dũng khí và gợi ý địa điểm, cách nói chân thành."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Du học sinh sắp đến hạn đóng học phí nhưng chưa tới ngày nhận lương làm thêm, hỏi mượn bạn B.",
-        "roleB": "Tháng này cũng phải gửi tiền về cho gia đình nên không thể cho mượn, từ chối khéo và gợi ý A xin trường gia hạn đóng học phí (分納・延納)."
+        "title": "ロールプレイ２",
+        "roleAJa": "学費の締め切りが近いのに給料日がまだで困っています。友達に少しお金を借りられないか相談しましょう。",
+        "roleBJa": "あなたは友達です。今月は仕送りしたばかりで余裕がないことを正直に謝り、学校の事務局に分納・延納を相談するよう勧めましょう。",
+        "roleAVi": "Du học sinh sắp đến hạn đóng học phí nhưng chưa tới ngày nhận lương làm thêm, hỏi mượn bạn B.",
+        "roleBVi": "Tháng này cũng phải gửi tiền về cho gia đình nên không thể cho mượn, từ chối khéo và gợi ý A xin trường gia hạn đóng học phí (分納・延納)."
       }
     ],
     "dialogue": [
@@ -1222,14 +1313,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Diễn đạt mạch lạc nguyên nhân – kết quả khi gặp sự cố sức khỏe hoặc tai nạn xe đạp (gắn với quy định bảo hiểm xe đạp bắt buộc tại hầu hết tỉnh thành Nhật Bản từ 2020–2026).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Mới sang Nhật bị đau răng khôn/sâu răng, tiếng Nhật chưa vững nên nhờ giám đốc/người phụ trách đưa đi nha khoa.",
-        "roleB": "Hỏi mức độ đau, dặn mang thẻ bảo hiểm và sắp xếp lịch đưa A đi khám."
+        "title": "ロールプレイ１",
+        "roleAJa": "日本に来たばかりで歯が激しく痛みます。日本語での説明が不安なので、会社の担当者に歯医者へ付き添ってもらえるか頼みましょう。",
+        "roleBJa": "あなたは会社の担当者です。痛みの程度を聞き、保険証の持参を確認して予約・付き添いの手配をしましょう。",
+        "roleAVi": "Mới sang Nhật bị đau răng khôn/sâu răng, tiếng Nhật chưa vững nên nhờ giám đốc/người phụ trách đưa đi nha khoa.",
+        "roleBVi": "Hỏi mức độ đau, dặn mang thẻ bảo hiểm và sắp xếp lịch đưa A đi khám."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Trên đường đạp xe đi làm xảy ra va chạm nhẹ với người đi bộ. Gọi điện báo ngay cho cấp trên.",
-        "roleB": "Hướng dẫn A bình tĩnh xử lý: kiểm tra tình trạng người bị thương, gọi cảnh sát (110) lập biên bản và kiểm tra bảo hiểm xe đạp (自転車保険)."
+        "title": "ロールプレイ２",
+        "roleAJa": "自転車で通勤中、歩行者と接触事故を起こしてしまいました。すぐ上司に電話して状況を報告し、指示を仰ぎましょう。",
+        "roleBJa": "あなたは上司です。相手とAさんの怪我の有無を確認し、警察（110番）への連絡と自転車保険の対応を指示しましょう。",
+        "roleAVi": "Trên đường đạp xe đi làm xảy ra va chạm nhẹ với người đi bộ. Gọi điện báo ngay cho cấp trên.",
+        "roleBVi": "Hướng dẫn A bình tĩnh xử lý: kiểm tra tình trạng người bị thương, gọi cảnh sát (110) lập biên bản và kiểm tra bảo hiểm xe đạp (自転車保険)."
       }
     ],
     "dialogue": [
@@ -1270,9 +1365,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Chia sẻ hành trình học tiếng Nhật, động lực vượt khó và phương pháp học hiệu quả (app, shadowing, luyện kaiwa cùng Nhất Tâm).",
     "roleplays": [
       {
-        "title": "Chủ đề thuyết trình (発表会テーマ)",
-        "roleA": "Trình bày lý do bạn kiên trì học tiếng Nhật và phương pháp học hiệu quả nhất của riêng bạn (2–3 phút).",
-        "roleB": "Nghe và hỏi thêm về cách duy trì động lực khi đi làm bận rộn."
+        "title": "発表会テーマ",
+        "roleAJa": "「日本語を学び続ける理由と自分の勉強法」について2〜3分で発表しましょう。",
+        "roleBJa": "発表を聞いて、参考になった勉強法について感想や質問を伝えましょう。",
+        "roleAVi": "Trình bày lý do bạn kiên trì học tiếng Nhật và phương pháp học hiệu quả nhất của riêng bạn (2–3 phút).",
+        "roleBVi": "Nghe và hỏi thêm về cách duy trì động lực khi đi làm bận rộn."
       }
     ],
     "dialogue": [
@@ -1313,14 +1410,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách đồng cảm, chia sẻ kinh nghiệm nuôi con và khuyên nhủ bạn bè khi gặp áp lực công việc.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Giờ nghỉ giải lao tâm sự với đồng nghiệp chuyện con nhỏ biếng ăn, không tăng cân.",
-        "roleB": "Chia sẻ kinh nghiệm thực tế (cùng con nấu ăn, trang trí món ăn thay vì ép ăn 「食べなさい」)."
+        "title": "ロールプレイ１",
+        "roleAJa": "休憩時間に、子どもがなかなかご飯を食べてくれず悩んでいることを同僚に相談しましょう。",
+        "roleBJa": "あなたは育児経験のある同僚です。無理に食べさせず、一緒に料理を楽しむ工夫などをアドバイスしましょう。",
+        "roleAVi": "Giờ nghỉ giải lao tâm sự với đồng nghiệp chuyện con nhỏ biếng ăn, không tăng cân.",
+        "roleBVi": "Chia sẻ kinh nghiệm thực tế (cùng con nấu ăn, trang trí món ăn thay vì ép ăn 「食べなさい」)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Ngồi quán cà phê tâm sự với bạn về áp lực công việc hiện tại (lương thấp, tăng ca không lương, quan hệ đồng nghiệp).",
-        "roleB": "Lắng nghe, phân tích xem nên trao đổi với cấp trên hay chuẩn bị kỹ năng để chuyển việc."
+        "title": "ロールプレイ２",
+        "roleAJa": "残業が多く人間関係もつらいため、転職すべきかカフェで友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。まず体調と心のケアを最優先にしつつ、焦らず条件を調べてみるよう助言しましょう。",
+        "roleAVi": "Ngồi quán cà phê tâm sự với bạn về áp lực công việc hiện tại (lương thấp, tăng ca không lương, quan hệ đồng nghiệp).",
+        "roleBVi": "Lắng nghe, phân tích xem nên trao đổi với cấp trên hay chuẩn bị kỹ năng để chuyển việc."
       }
     ],
     "dialogue": [
@@ -1361,14 +1462,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Xin nghỉ phép năm (有給休暇 — luật Nhật quy định bắt buộc cho nghỉ tối thiểu 5 ngày/năm) thật chuyên nghiệp và giới thiệu món Việt với cấp trên.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Gặp cấp trên xin nghỉ phép năm (về quê/việc gia đình/vợ sinh con), cam kết hoàn thành và bàn giao công việc trước khi nghỉ.",
-        "roleB": "Bạn là cấp trên. Kiểm tra lịch nhóm, nhắc hoàn thành bàn giao trước và vui vẻ duyệt phép."
+        "title": "ロールプレイ１",
+        "roleAJa": "家族の用事で来月3日間の有給休暇を取りたいです。業務を事前に終わらせ引き継ぎもすることを伝えて上司に申請しましょう。",
+        "roleBJa": "あなたは部長です。チームの予定を確認し、事前の引き継ぎを評価して有給休暇を承認しましょう。",
+        "roleAVi": "Gặp cấp trên xin nghỉ phép năm (về quê/việc gia đình/vợ sinh con), cam kết hoàn thành và bàn giao công việc trước khi nghỉ.",
+        "roleBVi": "Bạn là cấp trên. Kiểm tra lịch nhóm, nhắc hoàn thành bàn giao trước và vui vẻ duyệt phép."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Đi ăn nhà hàng Việt Nam cùng giám đốc, giới thiệu các món ngon vừa chế biến xong (作りたて・揚げたて).",
-        "roleB": "Bạn là giám đốc. Hỏi về hương vị, cách ăn và bày tỏ sự thích thú."
+        "title": "ロールプレイ２",
+        "roleAJa": "社長と一緒にベトナム料理レストランへ行きました。揚げたての料理やおすすめのメニューを紹介しましょう。",
+        "roleBJa": "あなたは社長です。料理の味や食べ方について興味を持って質問しましょう。",
+        "roleAVi": "Đi ăn nhà hàng Việt Nam cùng giám đốc, giới thiệu các món ngon vừa chế biến xong (作りたて・揚げたて).",
+        "roleBVi": "Bạn là giám đốc. Hỏi về hương vị, cách ăn và bày tỏ sự thích thú."
       }
     ],
     "dialogue": [
@@ -1409,14 +1514,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Bày tỏ mong ước nhẹ nhàng về tình cảm, giải tỏa áp lực bị gia đình giục cưới và trao đổi về hình thức kết nối hẹn hò hiện đại tại Nhật.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Tháng sau bạn kết hôn, trao thiệp mời cho bạn thân B (28 tuổi, đang bị gia đình giục) và muốn giới thiệu bạn độc thân của chồng/vợ tại đám cưới.",
-        "roleB": "Chia sẻ áp lực bị gia đình giục và nói rõ mẫu người mình muốn quen."
+        "title": "ロールプレイ１",
+        "roleAJa": "来月結婚するため、親友に招待状を渡します。独身の知人を紹介しようかと提案しましょう。",
+        "roleBJa": "あなたは28歳の親友です。親から結婚を急かされるプレッシャーを話し、理想の相手の条件を伝えましょう。",
+        "roleAVi": "Tháng sau bạn kết hôn, trao thiệp mời cho bạn thân B (28 tuổi, đang bị gia đình giục) và muốn giới thiệu bạn độc thân của chồng/vợ tại đám cưới.",
+        "roleBVi": "Chia sẻ áp lực bị gia đình giục và nói rõ mẫu người mình muốn quen."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "24 tuổi, ít cơ hội gặp gỡ nên đến trung tâm mai mối (結婚相談所) đăng ký, trả lời câu hỏi khảo sát.",
-        "roleB": "Nhân viên tư vấn, hỏi chi tiết tính cách, sở thích và điều kiện mong muốn của A."
+        "title": "ロールプレイ２",
+        "roleAJa": "出会いの機会が少ないため、結婚相談所に登録しに来ました。希望する相手の条件をカウンセラーに伝えましょう。",
+        "roleBJa": "あなたはカウンセラーです。性格・趣味・将来のライフスタイルなどを丁寧にヒアリングしましょう。",
+        "roleAVi": "24 tuổi, ít cơ hội gặp gỡ nên đến trung tâm mai mối (結婚相談所) đăng ký, trả lời câu hỏi khảo sát.",
+        "roleBVi": "Nhân viên tư vấn, hỏi chi tiết tính cách, sở thích và điều kiện mong muốn của A."
       }
     ],
     "dialogue": [
@@ -1457,14 +1566,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Mô tả chính xác triệu chứng bệnh với bác sĩ và báo nghỉ ốm chuẩn mực cho trưởng phòng.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Từ hôm qua đến sáng nay cơ thể mệt mỏi, sốt và đau họng, đến phòng khám mô tả triệu chứng cho bác sĩ.",
-        "roleB": "Bạn là bác sĩ. Hỏi kỹ triệu chứng, tiền sử dị ứng thuốc và kê đơn thuốc (処方箋)."
+        "title": "ロールプレイ１",
+        "roleAJa": "昨日の夜から今朝にかけて発熱と喉の痛みがあります。病院で医師に症状とアレルギーの有無を正確に伝えましょう。",
+        "roleBJa": "あなたは医師です。症状の経過や薬のアレルギーを確認し、検査と処方箋について説明しましょう。",
+        "roleAVi": "Từ hôm qua đến sáng nay cơ thể mệt mỏi, sốt và đau họng, đến phòng khám mô tả triệu chứng cho bác sĩ.",
+        "roleBVi": "Bạn là bác sĩ. Hỏi kỹ triệu chứng, tiền sử dị ứng thuốc và kê đơn thuốc (処方箋)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Từ đêm qua đến sáng nay đau bụng/sốt nên gọi điện cho trưởng phòng xin nghỉ phép hôm nay.",
-        "roleB": "Bạn là trưởng phòng. Hỏi thăm tình hình, xác nhận xem có cần hỗ trợ đi bệnh viện không và dặn nghỉ ngơi."
+        "title": "ロールプレイ２",
+        "roleAJa": "体調不良のため、今朝は会社を休むことにしました。部長に電話して症状と業務の連絡を伝えましょう。",
+        "roleBJa": "あなたは部長です。無理をせず病院へ行って休むように伝え、急ぎの業務がないか確認しましょう。",
+        "roleAVi": "Từ đêm qua đến sáng nay đau bụng/sốt nên gọi điện cho trưởng phòng xin nghỉ phép hôm nay.",
+        "roleBVi": "Bạn là trưởng phòng. Hỏi thăm tình hình, xác nhận xem có cần hỗ trợ đi bệnh viện không và dặn nghỉ ngơi."
       }
     ],
     "dialogue": [
@@ -1505,14 +1618,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Vận dụng các mẫu câu phỏng đoán và nhượng bộ (必ずしも〜とは限らない・たとえ〜ても) để trấn an bạn bè hoặc bàn chuyện giáo dục con.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Gần đây người yêu bận quá ít nhắn tin, bạn lo đối phương chán mình nên tâm sự với bạn thân.",
-        "roleB": "An ủi A rằng ít liên lạc không hẳn là hết yêu (必ずしも飽きたとは限らない), khuyên nên chia sẻ thẳng thắn."
+        "title": "ロールプレイ１",
+        "roleAJa": "最近恋人が忙しくて連絡が減り、飽きられたのではないかと不安です。親友に相談しましょう。",
+        "roleBJa": "あなたは親友です。連絡が少ないからといって必ずしも気持ちが冷めたとは限らないと励まし、素直に気持ちを伝えるよう勧めましょう。",
+        "roleAVi": "Gần đây người yêu bận quá ít nhắn tin, bạn lo đối phương chán mình nên tâm sự với bạn thân.",
+        "roleBVi": "An ủi A rằng ít liên lạc không hẳn là hết yêu (必ずしも飽きたとは限らない), khuyên nên chia sẻ thẳng thắn."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Mẹ có 2 con: bé đầu chăm học, bé thứ hai nghịch ngợm không thích học nên rất lo lắng, tâm sự với chồng.",
-        "roleB": "Bạn là chồng. Phân tích mỗi đứa trẻ có một cá tính/thế mạnh riêng, không nên so sánh 2 con."
+        "title": "ロールプレイ２",
+        "roleAJa": "2人の子どものうち下の子が勉強せずいたずらばかりで心配です。配偶者に悩みを話しましょう。",
+        "roleBJa": "あなたは配偶者です。子どもそれぞれの個性を大切にし、兄弟を比べずに長所を伸ばそうと話し合いましょう。",
+        "roleAVi": "Mẹ có 2 con: bé đầu chăm học, bé thứ hai nghịch ngợm không thích học nên rất lo lắng, tâm sự với chồng.",
+        "roleBVi": "Bạn là chồng. Phân tích mỗi đứa trẻ có một cá tính/thế mạnh riêng, không nên so sánh 2 con."
       }
     ],
     "dialogue": [
@@ -1553,14 +1670,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng mượt mà các liên từ nối câu khi tư vấn chế độ ăn uống – tập luyện lành mạnh và gợi ý quà Nhật mang về Việt Nam.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Dạo này tăng cân nhưng mê đồ ngọt không cưỡng lại được, muốn giảm cân mà chưa biết bắt đầu từ đâu.",
-        "roleB": "Khuyên A giảm từ từ bằng app tính calo, uống đủ nước, đi bộ/tập gym và tự nấu ăn thay vì nhịn ăn cực đoan."
+        "title": "ロールプレイ１",
+        "roleAJa": "最近太ってきたのでダイエットを始めたいですが、甘いものがやめられません。健康的な方法を友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。無理な食事制限はやめて、カロリー計算アプリや毎日のウォーキング、水分補給を勧めましょう。",
+        "roleAVi": "Dạo này tăng cân nhưng mê đồ ngọt không cưỡng lại được, muốn giảm cân mà chưa biết bắt đầu từ đâu.",
+        "roleBVi": "Khuyên A giảm từ từ bằng app tính calo, uống đủ nước, đi bộ/tập gym và tự nấu ăn thay vì nhịn ăn cực đoan."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Kỳ nghỉ lễ sắp về Việt Nam, băn khoăn nên mua quà gì ở Nhật cho bố mẹ và họ hàng.",
-        "roleB": "Gợi ý các món quà thiết thực được ưa chuộng (thực phẩm chức năng, trà xanh Matcha, bánh kẹo nội địa, mỹ phẩm)."
+        "title": "ロールプレイ２",
+        "roleAJa": "連休にベトナムへ一時帰国します。両親や親戚に喜ばれる日本のお土産について友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。抹茶のお菓子、サプリメント、化粧品など相手別におすすめのお土産を提案しましょう。",
+        "roleAVi": "Kỳ nghỉ lễ sắp về Việt Nam, băn khoăn nên mua quà gì ở Nhật cho bố mẹ và họ hàng.",
+        "roleBVi": "Gợi ý các món quà thiết thực được ưa chuộng (thực phẩm chức năng, trà xanh Matcha, bánh kẹo nội địa, mỹ phẩm)."
       }
     ],
     "dialogue": [
@@ -1601,9 +1722,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Phát biểu quan điểm cá nhân 2–3 phút về hạnh phúc và cách giữ tâm bình an trong thời đại mạng xã hội (SNS).",
     "roleplays": [
       {
-        "title": "Chủ đề thuyết trình (発表会テーマ)",
-        "roleA": "Trình bày suy nghĩ của bạn về câu 「足ることを知る者は幸福なり」(Người biết đủ là người hạnh phúc) gắn với cuộc sống hiện đại.",
-        "roleB": "Nghe và trao đổi 1 góc nhìn bổ sung hoặc đặt câu hỏi phản biện nhẹ nhàng."
+        "title": "発表会テーマ",
+        "roleAJa": "「足ることを知る者は幸福なり」という言葉に対する自分の考えを、現代のSNS社会と絡めて2〜3分で発表しましょう。",
+        "roleBJa": "発表を聞いて、共感した点や別の視点から質問しましょう。",
+        "roleAVi": "Trình bày suy nghĩ của bạn về câu 「足ることを知る者は幸福なり」(Người biết đủ là người hạnh phúc) gắn với cuộc sống hiện đại.",
+        "roleBVi": "Nghe và trao đổi 1 góc nhìn bổ sung hoặc đặt câu hỏi phản biện nhẹ nhàng."
       }
     ],
     "dialogue": [
@@ -1644,14 +1767,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Biết cách an ủi bạn khi gặp sự cố ngoài ý muốn ngày thi và gọi điện nhờ hỗ trợ khi xe đạp hỏng giữa đường.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Ôn thi JLPT rất chăm nhưng đúng ngày thi bị ốm nên làm bài không tốt, rất thất vọng.",
-        "roleB": "An ủi bạn rằng nỗ lực không bao giờ uổng phí, kỳ thi chỉ là điểm đi qua (通過点) để chuẩn bị tốt hơn cho kỳ tới."
+        "title": "ロールプレイ１",
+        "roleAJa": "JLPTに向けて毎日一生懸命勉強したのに、試験当日に体調を崩して実力を出せませんでした。悔しい気持ちを友達に話しましょう。",
+        "roleBJa": "あなたは友達です。努力は決して無駄にならないこと、試験は通過点であることを伝えて温かく励ましましょう。",
+        "roleAVi": "Ôn thi JLPT rất chăm nhưng đúng ngày thi bị ốm nên làm bài không tốt, rất thất vọng.",
+        "roleBVi": "An ủi bạn rằng nỗ lực không bao giờ uổng phí, kỳ thi chỉ là điểm đi qua (通過点) để chuẩn bị tốt hơn cho kỳ tới."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Đang đạp xe đi học thì bị thủng lốp (パンク) và ngã trầy nhẹ. Gọi điện nhờ bạn giúp.",
-        "roleB": "Hỏi xem A có bị đau không, chỉ tiệm sửa xe gần nhất hoặc chạy ra hỗ trợ."
+        "title": "ロールプレイ２",
+        "roleAJa": "自転車で通学中にタイヤがパンクして少し転んでしまいました。近くの友達に電話して助けを求めましょう。",
+        "roleBJa": "あなたは友達です。怪我がないか心配し、すぐ駆けつけるか近くの自転車屋を案内しましょう。",
+        "roleAVi": "Đang đạp xe đi học thì bị thủng lốp (パンク) và ngã trầy nhẹ. Gọi điện nhờ bạn giúp.",
+        "roleBVi": "Hỏi xem A có bị đau không, chỉ tiệm sửa xe gần nhất hoặc chạy ra hỗ trợ."
       }
     ],
     "dialogue": [
@@ -1692,14 +1819,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng tinh tế các câu nói động viên tự nhiên như người Nhật và phân tích lợi – hại khi được cấp trên đề nghị chuyển sang cơ sở mới.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Thi đại học 2 lần vẫn thiếu điểm nên ngại không dám đối diện bố mẹ.",
-        "roleB": "Lắng nghe, đồng cảm (「気持ちはすごくわかるよ」「一人じゃないよ」) và khuyên A nói thật nỗ lực của mình với bố mẹ."
+        "title": "ロールプレイ１",
+        "roleAJa": "大学入試に2回続けて落ちてしまい、両親に申し訳なくて顔向けできません。友達に悩みを相談しましょう。",
+        "roleBJa": "あなたは友達です。Aさんの努力を認め、「一人じゃないよ」と寄り添って両親に正直に話すよう勧めましょう。",
+        "roleAVi": "Thi đại học 2 lần vẫn thiếu điểm nên ngại không dám đối diện bố mẹ.",
+        "roleBVi": "Lắng nghe, đồng cảm (「気持ちはすごくわかるよ」「一人じゃないよ」) và khuyên A nói thật nỗ lực của mình với bố mẹ."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Công ty mở cơ sở mới, giám đốc muốn bạn làm người phụ trách vì có kinh nghiệm thực tế nhưng bạn ngại thay đổi. Hỏi ý kiến bạn B.",
-        "roleB": "Phân tích đây là cơ hội thể hiện năng lực/tăng thu nhập nhưng cũng khuyên A trao đổi rõ điều kiện hỗ trợ với giám đốc."
+        "title": "ロールプレイ２",
+        "roleAJa": "社長から新設施設の責任者を任されそうですが、今の仲間と離れることや責任の重さに迷っています。友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。評価されているチャンスであることを伝えつつ、サポート体制や待遇を社長に確認するよう勧めましょう。",
+        "roleAVi": "Công ty mở cơ sở mới, giám đốc muốn bạn làm người phụ trách vì có kinh nghiệm thực tế nhưng bạn ngại thay đổi. Hỏi ý kiến bạn B.",
+        "roleBVi": "Phân tích đây là cơ hội thể hiện năng lực/tăng thu nhập nhưng cũng khuyên A trao đổi rõ điều kiện hỗ trợ với giám đốc."
       }
     ],
     "dialogue": [
@@ -1740,14 +1871,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Kể chuyện sinh động với bạn bè và thực hiện chuẩn quy tắc xin lỗi, báo cáo (kèm giấy xác nhận tàu trễ 遅延証明書 trên web/ga) với cấp trên.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Sáng nay gặp chuyện dọc đường nên chạy vào lớp sát giờ (ギリギリ), kể lại cho bạn nghe.",
-        "roleB": "Hỏi chuyện gì xảy ra và rủ đi ăn trưa lấy lại sức."
+        "title": "ロールプレイ１",
+        "roleAJa": "今朝トラブルがあって授業にギリギリ間に合いました。何があったのか休み時間に友達へ話しましょう。",
+        "roleBJa": "あなたは友達です。大変だったねと労い、お昼ご飯に誘いましょう。",
+        "roleAVi": "Sáng nay gặp chuyện dọc đường nên chạy vào lớp sát giờ (ギリギリ), kể lại cho bạn nghe.",
+        "roleBVi": "Hỏi chuyện gì xảy ra và rủ đi ăn trưa lấy lại sức."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Hôm nay đi làm muộn (do tàu trễ hoặc ngủ quên). Xin lỗi cấp trên, giải thích ngắn gọn và báo phương án bù việc.",
-        "roleB": "Bạn là cấp trên. Hỏi lý do, nhắc nhớ nhắn tin báo sớm ngay khi biết sẽ muộn."
+        "title": "ロールプレイ２",
+        "roleAJa": "電車の遅延（または寝坊）で会社に遅刻してしまいました。上司に誠実に謝罪し、遅延証明書を提出しましょう。",
+        "roleBJa": "あなたは上司です。遅れると分かった時点で早めに連絡する大切さを伝え、すぐ業務に入るよう指示しましょう。",
+        "roleAVi": "Hôm nay đi làm muộn (do tàu trễ hoặc ngủ quên). Xin lỗi cấp trên, giải thích ngắn gọn và báo phương án bù việc.",
+        "roleBVi": "Bạn là cấp trên. Hỏi lý do, nhắc nhớ nhắn tin báo sớm ngay khi biết sẽ muộn."
       }
     ],
     "dialogue": [
@@ -1788,14 +1923,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Sử dụng tinh tế 〜わけではない (không hẳn là...) để từ chối tiệc nhậu mà không làm mất lòng đồng nghiệp theo văn hóa công sở Nhật sau 2020.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Tháng sau có tiệc tất niên (忘年会), phân vân có nên đi không nên hỏi ý kiến đồng nghiệp B.",
-        "roleB": "Trao đổi ưu/nhược điểm (dịp giao lưu nhưng giờ công ty cũng tôn trọng lựa chọn cá nhân, có thể chỉ dự tăng 1)."
+        "title": "ロールプレイ１",
+        "roleAJa": "来月の忘年会に参加するか迷っています。同僚のBさんに職場の雰囲気や参加予定を聞いてみましょう。",
+        "roleBJa": "あなたは同僚です。最近は一次会だけの参加や欠席も尊重される雰囲気だと伝え、無理のない参加を勧めましょう。",
+        "roleAVi": "Tháng sau có tiệc tất niên (忘年会), phân vân có nên đi không nên hỏi ý kiến đồng nghiệp B.",
+        "roleBVi": "Trao đổi ưu/nhược điểm (dịp giao lưu nhưng giờ công ty cũng tôn trọng lựa chọn cá nhân, có thể chỉ dự tăng 1)."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Hầu như ngày nào tan làm cũng bị rủ đi nhậu, bạn muốn về sớm học/nghỉ nhưng ngại từ chối. Nhờ B tư vấn.",
-        "roleB": "Gợi ý cách từ chối lịch sự (ví dụ có lịch học tiếng Nhật online, nấu ăn ở nhà...)."
+        "title": "ロールプレイ２",
+        "roleAJa": "仕事後に頻繁に飲み会へ誘われますが、勉強や休息の時間を確保したいです。角が立たない断り方を友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。資格勉強や家族の予定を理由に、笑顔で丁寧に断るフレーズを一緒に考えましょう。",
+        "roleAVi": "Hầu như ngày nào tan làm cũng bị rủ đi nhậu, bạn muốn về sớm học/nghỉ nhưng ngại từ chối. Nhờ B tư vấn.",
+        "roleBVi": "Gợi ý cách từ chối lịch sự (ví dụ có lịch học tiếng Nhật online, nấu ăn ở nhà...)."
       }
     ],
     "dialogue": [
@@ -1836,14 +1975,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Tư vấn cách tự tin giao tiếp tiếng Nhật và nắm vững luật giao thông xe đạp mới tại Nhật (đội mũ bảo hiểm, cấm dùng điện thoại/uống rượu khi đạp xe, chế độ phạt mới).",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Học tiếng Nhật mỗi ngày nhưng vẫn ngại nói với đồng nghiệp Nhật nên mất tự tin. Tâm sự với bạn B.",
-        "roleB": "Khuyên kết hợp nghe tin tức, tham gia lớp thiện nguyện, luyện hội thoại cùng bạn và động viên 「決してあきらめないで」."
+        "title": "ロールプレイ１",
+        "roleAJa": "毎日日本語を勉強しているのに、職場の日本人と話すときは緊張してうまく話せません。友達に相談しましょう。",
+        "roleBJa": "あなたは友達です。ニュースを聴いたりボランティア教室で練習したりするコツを伝え、「決して諦めないで」と応援しましょう。",
+        "roleAVi": "Học tiếng Nhật mỗi ngày nhưng vẫn ngại nói với đồng nghiệp Nhật nên mất tự tin. Tâm sự với bạn B.",
+        "roleBVi": "Khuyên kết hợp nghe tin tức, tham gia lớp thiện nguyện, luyện hội thoại cùng bạn và động viên 「決してあきらめないで」."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Mới sang Nhật mua xe đạp nhưng chưa rõ luật đi xe đạp tại Nhật nên đi sai làn/cầm điện thoại, được bạn B nhắc nhở.",
-        "roleB": "Giải thích rõ luật xe đạp Nhật Bản mới nhất (đi bên trái lòng đường, bật đèn ban đêm, cấm tuyệt đối xem điện thoại & uống rượu, khuyến khích đội mũ bảo hiểm)."
+        "title": "ロールプレイ２",
+        "roleAJa": "日本で買った自転車に乗っていたところ、日本の交通ルールを知らず注意されました。詳しいルールを教えてもらいましょう。",
+        "roleBJa": "あなたは日本生活が長い先輩です。車道左側通行・夜間ライト点灯・ながらスマホ禁止・飲酒運転禁止・ヘルメット着用努力義務を丁寧に教えましょう。",
+        "roleAVi": "Mới sang Nhật mua xe đạp nhưng chưa rõ luật đi xe đạp tại Nhật nên đi sai làn/cầm điện thoại, được bạn B nhắc nhở.",
+        "roleBVi": "Giải thích rõ luật xe đạp Nhật Bản mới nhất (đi bên trái lòng đường, bật đèn ban đêm, cấm tuyệt đối xem điện thoại & uống rượu, khuyến khích đội mũ bảo hiểm)."
       }
     ],
     "dialogue": [
@@ -1884,14 +2027,18 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Vận dụng tự nhiên các từ nối それと・あと・それとも・その上 khi hướng dẫn nấu ăn hoặc thuyết phục bạn chọn địa điểm du lịch.",
     "roleplays": [
       {
-        "title": "Tình huống 1 (ロールプレイ１)",
-        "roleA": "Mời bạn Nhật đến nhà cùng nấu món Việt bạn thích (Phở / Bún chả / Gỏi cuốn) và hướng dẫn nguyên liệu, gia vị.",
-        "roleB": "Hào hứng học cách nấu và hỏi xem gia vị Việt có mua được ở siêu thị Nhật không."
+        "title": "ロールプレイ１",
+        "roleAJa": "日本人の友達を家に招いて、一緒にベトナム料理（フォーや生春巻きなど）を作ります。材料や調味料の使い方を教えましょう。",
+        "roleBJa": "あなたは日本人の友達です。作り方を楽しく学びながら、日本のスーパーで調味料が買えるか質問しましょう。",
+        "roleAVi": "Mời bạn Nhật đến nhà cùng nấu món Việt bạn thích (Phở / Bún chả / Gỏi cuốn) và hướng dẫn nguyên liệu, gia vị.",
+        "roleBVi": "Hào hứng học cách nấu và hỏi xem gia vị Việt có mua được ở siêu thị Nhật không."
       },
       {
-        "title": "Tình huống 2 (ロールプレイ２)",
-        "roleA": "Lập kế hoạch du lịch 2 đêm 3 ngày nhưng bạn B chưa thích điểm bạn chọn. Nêu thêm ưu điểm (cảnh đẹp, ít đông đúc, đồ ăn ngon, giá hợp lý) để thuyết phục.",
-        "roleB": "Lắng nghe các lý do A đưa ra và cùng thống nhất lịch trình."
+        "title": "ロールプレイ２",
+        "roleAJa": "次の2泊3日の旅行先として金沢を提案していますが、友達はまだ迷っています。魅力を伝えて説得しましょう。",
+        "roleBJa": "あなたは友達です。距離や予算を気にしていますが、Aさんの話を聞いて納得したら一緒に計画を立てましょう。",
+        "roleAVi": "Lập kế hoạch du lịch 2 đêm 3 ngày nhưng bạn B chưa thích điểm bạn chọn. Nêu thêm ưu điểm (cảnh đẹp, ít đông đúc, đồ ăn ngon, giá hợp lý) để thuyết phục.",
+        "roleBVi": "Lắng nghe các lý do A đưa ra và cùng thống nhất lịch trình."
       }
     ],
     "dialogue": [
@@ -1932,9 +2079,11 @@ export const KAIWA_LESSONS_2026 = [
     "goalVi": "Tự tin giới thiệu nét đẹp văn hóa Tết cổ truyền Việt Nam với người Nhật (so sánh với Tết dương lịch お正月 của Nhật).",
     "roleplays": [
       {
-        "title": "Chủ đề thuyết trình (発表会テーマ)",
-        "roleA": "Giới thiệu Tết cổ truyền Việt Nam (thời gian, món ăn truyền thống như bánh chưng, phong tục chúc Tết – lì xì, không khí sum vầy).",
-        "roleB": "Lắng nghe và đặt câu hỏi so sánh với Tết Nhật Bản (お正月)."
+        "title": "発表会テーマ",
+        "roleAJa": "「ベトナムの旧正月（テト）」について、日本のお正月と比較しながら2〜3分で発表しましょう。",
+        "roleBJa": "発表を聞いて、伝統料理（バインチュン）や過ごし方について質問しましょう。",
+        "roleAVi": "Giới thiệu Tết cổ truyền Việt Nam (thời gian, món ăn truyền thống như bánh chưng, phong tục chúc Tết – lì xì, không khí sum vầy).",
+        "roleBVi": "Lắng nghe và đặt câu hỏi so sánh với Tết Nhật Bản (お正月)."
       }
     ],
     "dialogue": [
