@@ -24,7 +24,13 @@ import {
 import { buildLearnFolderPath, buildLearnLessonPath, buildLearnLevelPath, parseAppUrl, syncBrowserUrl } from '../lib/appRouter';
 import { copyTextSafely } from '../lib/deviceNotifications';
 import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
-import { normalizeJapaneseSpeechText, speakJapaneseWord, stopJapaneseSpeech } from '../lib/japaneseSpeech';
+import {
+  getSpeechVariants,
+  preloadJapaneseSpeech,
+  speakJapaneseWord,
+  stopJapaneseSpeech,
+  useSpeechRate
+} from '../lib/japaneseSpeech';
 import {
   getCachedLearnLessonOverrides,
   mergeLearnLessonWithOverride,
@@ -113,14 +119,36 @@ export function LearnWithNhatTamSection({
   const [showRuby, toggleRubyMode] = useRubyEnabled(true);
   const [showViTranslation, setShowViTranslation] = useState(true);
   const [speakingWordKey, setSpeakingWordKey] = useState('');
+  const [speechRate, setSpeechRate] = useSpeechRate(1.0);
 
-  const handleSpeakVocabWord = (wordObj) => {
+  useEffect(() => {
+    preloadJapaneseSpeech();
+  }, []);
+
+  const handleSpeakVocabWord = (wordObj, variant = 'primary') => {
     if (!wordObj) return;
-    const key = String(wordObj.id || wordObj.word || '');
-    const speakText = normalizeJapaneseSpeechText(wordObj.word, wordObj.reading);
+    const baseKey = String(wordObj.id || wordObj.word || '');
+    const playKey = variant === 'alt' ? `${baseKey}__alt` : baseKey;
+
+    // Bấm lại đúng từ đang phát -> dừng phát ngay cho gọn
+    if (speakingWordKey === playKey) {
+      stopJapaneseSpeech();
+      setSpeakingWordKey('');
+      return;
+    }
+
+    const { primary, alt } = getSpeechVariants(wordObj);
+    const speakText = variant === 'alt' ? alt : primary;
+    if (!speakText) return;
+
     const ok = speakJapaneseWord(speakText, {
-      onStart: () => setSpeakingWordKey(key),
-      onEnd: () => setSpeakingWordKey((prev) => (prev === key ? '' : prev))
+      audioUrl: variant === 'primary' ? wordObj.audioUrl || '' : '',
+      id: wordObj.id || '',
+      level: activeLesson?.level || '',
+      variant,
+      rate: speechRate,
+      onStart: () => setSpeakingWordKey(playKey),
+      onEnd: () => setSpeakingWordKey((prev) => (prev === playKey ? '' : prev))
     });
     if (!ok && showToast) {
       showToast('Trình duyệt hiện tại chưa hỗ trợ phát âm tiếng Nhật.');
@@ -569,7 +597,10 @@ export function LearnWithNhatTamSection({
         meaningText: getLocalizedLessonField(w.meaning, lang),
         exampleJa: w.exampleJa || '',
         exampleVi: w.exampleVi || '',
-        note: w.note || ''
+        note: w.note || '',
+        audioText: w.audioText || '',
+        audioAlt: w.audioAlt || '',
+        audioUrl: w.audioUrl || ''
       }))
     });
   };
@@ -682,7 +713,10 @@ export function LearnWithNhatTamSection({
           },
           exampleJa: w.exampleJa.trim(),
           exampleVi: w.exampleVi.trim(),
-          note: w.note.trim()
+          note: w.note.trim(),
+          ...(w.audioText ? { audioText: w.audioText.trim() } : {}),
+          ...(w.audioAlt ? { audioAlt: w.audioAlt.trim() } : {}),
+          ...(w.audioUrl ? { audioUrl: w.audioUrl.trim() } : {})
         };
       });
 
@@ -1368,6 +1402,26 @@ export function LearnWithNhatTamSection({
                 </button>
               </div>
 
+              {activeLesson?.category === 'vocab' && (
+                <div className="inline-flex items-center gap-1 bg-white/15 px-2 py-1 rounded-xl text-[11px]">
+                  <span className="font-bold text-white/95">Tốc độ:</span>
+                  {[1.0, 0.8].map((rVal) => (
+                    <button
+                      key={rVal}
+                      type="button"
+                      onClick={() => setSpeechRate(rVal)}
+                      className={`px-1.5 py-0.5 rounded-md font-extrabold transition ${
+                        speechRate === rVal
+                          ? 'bg-sky-300 text-slate-950'
+                          : 'text-white/80 hover:text-white'
+                      }`}
+                    >
+                      {rVal === 1.0 ? '1.0×' : '0.8×'}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">
                 ✓ {lt.masteredCountLabel || 'Đã thuộc'}: {masteredCount}/{words.length}
               </span>
@@ -1752,6 +1806,32 @@ export function LearnWithNhatTamSection({
                         🔊
                       </span>
                     )}
+                    {activeLesson?.category === 'vocab' && getSpeechVariants(currentCard).alt && (
+                      <span
+                        role="button"
+                        tabIndex={0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSpeakVocabWord(currentCard, 'alt');
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleSpeakVocabWord(currentCard, 'alt');
+                          }
+                        }}
+                        title={`Nghe cách đọc thứ 2: ${getSpeechVariants(currentCard).alt}`}
+                        aria-label={`Nghe cách đọc thứ 2: ${getSpeechVariants(currentCard).alt}`}
+                        className={`inline-flex items-center justify-center px-2 h-9 rounded-full border text-xs font-black cursor-pointer select-none transition active:scale-95 ${
+                          speakingWordKey === `${String(currentCard.id || currentCard.word || '')}__alt`
+                            ? 'bg-rose-100 border-rose-400 text-rose-800 ring-2 ring-rose-300 animate-pulse'
+                            : 'bg-white hover:bg-indigo-50 border-indigo-200 text-indigo-700'
+                        }`}
+                      >
+                        ②
+                      </span>
+                    )}
                   </div>
                   {currentCard.hanViet && (
                     <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
@@ -1888,6 +1968,21 @@ export function LearnWithNhatTamSection({
                           }`}
                         >
                           🔊
+                        </button>
+                      )}
+                      {activeLesson?.category === 'vocab' && getSpeechVariants(w).alt && (
+                        <button
+                          type="button"
+                          onClick={() => handleSpeakVocabWord(w, 'alt')}
+                          title={`Nghe cách đọc thứ 2: ${getSpeechVariants(w).alt}`}
+                          aria-label={`Nghe cách đọc thứ 2: ${getSpeechVariants(w).alt}`}
+                          className={`inline-flex items-center justify-center w-7 h-8 rounded-lg border text-[11px] font-black transition active:scale-95 ${
+                            speakingWordKey === `${String(w.id || w.word || '')}__alt`
+                              ? 'bg-rose-100 border-rose-400 text-rose-800 ring-2 ring-rose-300 animate-pulse'
+                              : 'bg-white hover:bg-indigo-50 border-indigo-200 text-indigo-700'
+                          }`}
+                        >
+                          ②
                         </button>
                       )}
                       <button
