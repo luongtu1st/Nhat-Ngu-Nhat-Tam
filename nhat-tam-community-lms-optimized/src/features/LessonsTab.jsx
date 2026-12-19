@@ -387,7 +387,7 @@ export function LessonsTab({
                   <div className="space-y-1">
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/20">
                       <span>💬</span>
-                      <span>KAIWA THEO CHỦ ĐỀ • 41 BÀI (N3A • N3B • N3C)</span>
+                      <span>KAIWA • N3A • N3B • N3C</span>
                     </div>
                     <h3 className="font-black text-base sm:text-lg">
                       Giáo án bài giảng Kaiwa

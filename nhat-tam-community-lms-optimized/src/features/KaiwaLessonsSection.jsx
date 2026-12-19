@@ -16,7 +16,7 @@ import {
   saveKaiwaOverride,
   subscribeKaiwaOverrides
 } from '../lib/contentTextOverridesService';
-import { RubyText, useRubyEnabled } from '../components/RubyText';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
 
 const FONT_STEPS = [
   { label: 'Nhỏ', jaCls: 'text-sm leading-8', viCls: 'text-xs leading-6' },
@@ -672,7 +672,8 @@ export function KaiwaLessonsSection({
         </div>
       </div>
 
-      {/* Bộ lọc N3A / N3B / N3C */}
+      {/* Bộ lọc N3A / N3B / N3C + Bật/Tắt Ruby */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap gap-1.5">
         {KAIWA_TIERS.map((tier) => {
           const count =
@@ -694,6 +695,8 @@ export function KaiwaLessonsSection({
             </button>
           );
         })}
+      </div>
+      <RubyToggleControl enabled={showRuby} onChange={toggleRubyMode} />
       </div>
 
       <div className="relative">
@@ -725,8 +728,8 @@ export function KaiwaLessonsSection({
                 </span>
                 <span className="text-[11px] font-semibold text-slate-500">{lesson.topic}</span>
               </div>
-              <h3 className="font-extrabold text-slate-900 text-sm group-hover:text-teal-700 transition">
-                {lesson.titleJa}
+              <h3 className="font-extrabold text-slate-900 text-sm leading-[1.9] group-hover:text-teal-700 transition">
+                <RubyText text={lesson.titleJa} level="N4" enabled={showRuby} />
               </h3>
               <p className="text-xs text-slate-600 line-clamp-2">{lesson.titleVi}</p>
             </div>

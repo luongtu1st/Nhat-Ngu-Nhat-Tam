@@ -1195,9 +1195,12 @@ export function LearnWithNhatTamSection({
               <button
                 type="button"
                 onClick={() => requestStartEditLesson(activeLesson)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold shadow-2xs transition"
+                title="Chỉnh sửa nội dung bài học"
+                aria-label="Chỉnh sửa nội dung bài học"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 border-2 border-amber-700/35 shadow-md ring-2 ring-amber-200/80 text-xs font-black transition active:scale-95"
               >
-                <span className="text-base leading-none" aria-hidden="true">✍️</span><span className="font-black">Sửa</span>
+                <span className="text-base leading-none" aria-hidden="true">✍️</span>
+                <span>Sửa</span>
               </button>
             )}
             <button
@@ -1724,8 +1727,8 @@ export function LearnWithNhatTamSection({
               {!cardFlipped ? (
                 <>
                   <div className="flex items-center justify-center gap-2.5 flex-wrap">
-                    <p className="font-black text-2xl sm:text-3xl text-slate-900 tracking-wide">
-                      {currentCard.word}
+                    <p className="font-black text-2xl sm:text-3xl text-slate-900 tracking-wide leading-[1.9]">
+                      <RubyText text={currentCard.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} />
                     </p>
                     {activeLesson?.category === 'vocab' && (
                       <span
@@ -1855,7 +1858,7 @@ export function LearnWithNhatTamSection({
                         <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
                           #{idx + 1}
                         </span>
-                        <span className="font-extrabold text-base text-slate-900">{w.word}</span>
+                        <span className="font-extrabold text-base text-slate-900 leading-[1.9]"><RubyText text={w.word} level="N4" enabled={showRuby && activeLesson?.category !== 'kanji'} /></span>
                         {!isGrammarLesson && w.reading && (
                           <span className="text-xs font-semibold text-indigo-700">{w.reading}</span>
                         )}
@@ -1952,7 +1955,7 @@ export function LearnWithNhatTamSection({
             <div className="space-y-1">
               <p className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                 <Lock className="w-4 h-4 text-rose-600 shrink-0" />
-                <span>{lt.guestUnlockTitle || 'Đăng nhập để mở khoá toàn bộ bài học & 120 bộ đề miễn phí'}</span>
+                <span>{lt.guestUnlockTitle || 'Đăng nhập để mở khoá toàn bộ bài học & bộ đề luyện thi miễn phí'}</span>
               </p>
               <p className="text-xs text-slate-600">
                 {lt.guestUnlockDesc ||
@@ -2200,7 +2203,7 @@ export function LearnWithNhatTamSection({
             <div className="space-y-1">
               <p className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                 <Lock className="w-4 h-4 text-rose-600 shrink-0" />
-                <span>{lt.guestUnlockTitle || 'Đăng nhập để mở khoá toàn bộ bài học & 120 bộ đề miễn phí'}</span>
+                <span>{lt.guestUnlockTitle || 'Đăng nhập để mở khoá toàn bộ bài học & bộ đề luyện thi miễn phí'}</span>
               </p>
               <p className="text-xs text-slate-600">
                 {lt.guestUnlockDesc ||

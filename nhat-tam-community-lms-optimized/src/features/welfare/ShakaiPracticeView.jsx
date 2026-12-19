@@ -5,7 +5,6 @@ import {
 } from 'lucide-react';
 import { getShakaiExamSets } from '../../data/shakaiExamBank';
 import { SHAKAI_KNOWLEDGE } from '../../data/welfareData';
-import { TranslatableText } from '../../components/TranslatableText';
 import { ExamRunner } from './ExamRunner';
 import { RubyText, RubyToggleControl, useRubyEnabled } from '../../components/RubyText';
 
@@ -20,6 +19,7 @@ export function ShakaiPracticeView({
   onOpenReport
 }) {
   const [viewMode, setViewMode] = useState('sets');
+  const [showRuby, setShowRuby] = useRubyEnabled(true);
   const [activeSetId, setActiveSetId] = useState(null);
   const [pendingStartSet, setPendingStartSet] = useState(null);
 
@@ -152,11 +152,11 @@ export function ShakaiPracticeView({
                 <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700">
                   {item.subject}
                 </span>
-                <h3 className="font-bold text-slate-900 text-base mt-1.5">{item.titleJa}</h3>
+                <h3 className="font-bold text-slate-900 text-base mt-1.5 leading-[1.9]"><RubyText text={item.titleJa} level="N2" enabled={showRuby} /></h3>
                 <p className="text-xs font-semibold text-rose-700">{item.titleVi}</p>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <TranslatableText text={item.summaryJa} t={t} defaultTarget="vi" hideTranslateControls className="text-sm text-slate-800" />
+                <p className="text-sm text-slate-800 whitespace-pre-line leading-[2.1]"><RubyText text={item.summaryJa} level="N2" enabled={showRuby} /></p>
               </div>
               <p className="text-xs sm:text-sm text-slate-700"><strong>Tóm tắt:</strong> {item.summaryVi}</p>
               <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
@@ -200,8 +200,8 @@ export function ShakaiPracticeView({
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
-              <p className="font-bold text-slate-900">{pendingStartSet.title} ({pendingStartSet.questions.length} câu hỏi)</p>
-              <p className="text-xs text-slate-600 mt-1">Dạng câu hỏi ⭕️ & ❌ theo dữ liệu gốc 第36回・第37回・第38回 (kèm ふりがな N2+).</p>
+              <p className="font-bold text-slate-900"><RubyText text={pendingStartSet.title} level="N2" enabled={showRuby} /> ({pendingStartSet.questions.length} câu hỏi)</p>
+              <p className="text-xs text-slate-600 mt-1">Dạng câu hỏi theo dữ liệu gốc 第36回・第37回・第38回 (kèm ふりがな N2+).</p>
             </div>
 
             <div className="flex gap-2.5 pt-1">

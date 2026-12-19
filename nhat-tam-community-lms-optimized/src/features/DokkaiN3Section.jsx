@@ -18,7 +18,7 @@ import {
   isSuperOrDeputy
 } from '../lib/constants';
 import { copyTextSafely } from '../lib/deviceNotifications';
-import { RubyText, useRubyEnabled } from '../components/RubyText';
+import { RubyText, RubyToggleControl, useRubyEnabled } from '../components/RubyText';
 import {
   getCachedDokkaiOverrides,
   mergeDokkaiLessonWithOverride,
@@ -1045,9 +1045,12 @@ export function DokkaiN3Section({
               </p>
             </div>
           </div>
-          <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-white/15 text-amber-200">
-            {DOKKAI_N3_LESSONS.length} bài đọc
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <RubyToggleControl enabled={showRuby} onChange={toggleRubyMode} variant="dark" />
+            <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-white/15 text-amber-200">
+              {DOKKAI_N3_LESSONS.length} bài đọc
+            </span>
+          </div>
         </div>
 
         {/* 3 nút chọn cấp độ N3A | N3B | N3C */}
@@ -1113,7 +1116,7 @@ export function DokkaiN3Section({
 
                 <div>
                   <h3 className="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">
-                    {lesson.titleJa}
+                    <RubyText text={lesson.titleJa} level="N3" enabled={showRuby} />
                   </h3>
                   <p className="text-xs text-slate-600 font-semibold mt-0.5">
                     {lesson.titleVi}

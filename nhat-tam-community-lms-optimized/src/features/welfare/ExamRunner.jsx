@@ -659,7 +659,7 @@ export function ExamRunner({
 
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80">
               <p className={`text-slate-900 font-bold whitespace-pre-line ${rubyLevel ? 'leading-[2.3]' : ''} ${fontCfg.qCls}`}>
-                <RubyText text={q.questionJa} level={rubyLevel || 'N4'} enabled={showRuby} skipBracketed={/漢字読み/.test(q.subject || '')} />
+                <RubyText text={q.questionJa} level={rubyLevel || 'N4'} enabled={showRuby} skipBracketed={/漢字読み|表記/.test(q.subject || '')} />
               </p>
             </div>
 
@@ -713,7 +713,7 @@ export function ExamRunner({
                     <span className="w-7 h-7 rounded-xl bg-slate-900/10 text-slate-900 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {optIdx + 1}
                     </span>
-                    <span className={`flex-1 whitespace-pre-line ${rubyLevel ? 'leading-[2.1]' : ''} ${fontCfg.optCls}`}><RubyText text={optText} level={rubyLevel || 'N4'} enabled={showRuby && !/漢字読み/.test(q.subject || '')} /></span>
+                    <span className={`flex-1 whitespace-pre-line ${rubyLevel ? 'leading-[2.1]' : ''} ${fontCfg.optCls}`}><RubyText text={optText} level={rubyLevel || 'N4'} enabled={showRuby && !/漢字読み|表記/.test(q.subject || '')} /></span>
                     {isChecked && isAns && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
                     {isChecked && picked && !isAns && <AlertCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />}
                   </button>
