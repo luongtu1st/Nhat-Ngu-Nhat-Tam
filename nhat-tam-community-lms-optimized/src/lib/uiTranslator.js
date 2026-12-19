@@ -6,6 +6,10 @@ import { useEffect } from 'react';
 // =============================================================================
 
 const EXACT_TRANSLATIONS = {
+  'Tốc độ:': { jp: '速度:', en: 'Speed:', zh: '语速:' },
+  '1.0×': { jp: '1.0×', en: '1.0×', zh: '1.0×' },
+  '0.8×': { jp: '0.8×', en: '0.8×', zh: '0.8×' },
+
   'Đoạn hội thoại mẫu 1': { jp: 'モデル会話 1', en: 'Sample Dialogue 1', zh: '示范对话 1' },
   'Đoạn hội thoại mẫu 2': { jp: 'モデル会話 2', en: 'Sample Dialogue 2', zh: '示范对话 2' },
   'Phát âm từ vựng (giọng nữ)': { jp: '発音を聞く（女性音声）', en: 'Pronounce (Female Voice)', zh: '朗读发音（女声）' },

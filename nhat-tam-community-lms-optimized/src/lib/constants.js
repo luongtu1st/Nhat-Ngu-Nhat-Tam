@@ -1,4 +1,4 @@
-export const APP_VERSION = 'Ver.sw01.72';
+export const APP_VERSION = 'Ver.sw01.73';
 
 // Chuẩn hóa tên phiên bản gốc Ver.sw01 (và các bản nâng cấp Ver.sw01.1, Ver.sw01.2...), loại bỏ hoàn toàn chữ "vsw01"
 export function formatAppVersion(version) {
@@ -11,22 +11,22 @@ export function formatAppVersion(version) {
 export const APP_SLOGAN = 'Chia sẻ yêu thương - nâng tầm tri thức';
 export const APP_RELEASE_NOTES = {
   version: APP_VERSION,
-  headline: 'Âm thanh giọng nữ mượt mà, mở rộng Ruby toàn hệ thống (2.858 từ, trừ mục Hán tự) & đủ 2 Đoạn hội thoại mẫu cho cả 41 bài Kaiwa!',
+  headline: 'Dọn sạch toàn bộ lỗi reading N3/N2 (1.868 từ) & nâng cấp phát âm MP3 ưu tiên + dự phòng giọng nữ mượt trên iOS, Android và PC!',
   highlights: [
     {
+      icon: '🧹',
+      title: 'Dọn sạch lỗi reading, OCR & thêm trường audioText riêng cho 1.868 từ vựng N3 & N2',
+      desc: 'Sửa sạch 321 mục từ N2 bị mất okurigana, dính chữ OCR/tiếng Việt, lỗi biến âm (返品, 分別, 従業員, 中小企業, 店舗, 審判, 罰金, 分類, 暗算, 技術的に, 犠牲にする...) và thêm đủ する cho động từ nhóm 3 cùng 75 cách đọc phụ audioAlt cho N3.'
+    },
+    {
       icon: '🔊',
-      title: 'Fix phát âm mượt mà & chỉ giữ giọng nữ tiếng Nhật',
-      desc: 'Loại bỏ hoàn toàn giọng nam, ưu tiên đọc đúng Kana, giữ tham chiếu bộ nhớ tránh cắt chữ giữa chừng và đệm 60ms khi chuyển từ để âm thanh trôi chảy trên mọi thiết bị.'
+      title: 'Kiến trúc phát âm lai MP3 ưu tiên + fallback giọng nữ mượt mà trên iOS, Android & PC',
+      desc: 'Tái sử dụng 1 HTMLAudioElement duy nhất giữ mở khóa trên iOS Safari, cache lỗi 404 tự chuyển tức thì về giọng nữ Web Speech API, sửa cleanSingleSegment() giữ nguyên (お)/(アルミ)/(洗濯用)... và bỏ trễ bất đồng bộ trên iOS.'
     },
     {
-      icon: '🔤',
-      title: 'Đồng bộ & mở rộng gấp đôi từ điển ふりがな (Ruby) toàn hệ thống (trừ mục Hán tự)',
-      desc: 'Mở rộng từ 1.400 lên 2.858 từ vựng N5–N1 (phủ sạch 電子レンジ, 残り物, 温める, 保険証, 早退, 体調, 引っ越し...), tinh chỉnh CSS gọn đẹp và đồng bộ nút Bật/Tắt Ruby trên Học cùng Nhất Tâm, Đọc hiểu, Kaiwa, Luyện đề, Sổ tay câu sai & Từ điển.'
-    },
-    {
-      icon: '💬',
-      title: 'Đủ 2 Tình huống & 2 Đoạn hội thoại mẫu cho tất cả 41 bài Kaiwa',
-      desc: 'Mỗi bài Kaiwa đều có Đoạn hội thoại mẫu 1 (ロールプレイ１) và Đoạn hội thoại mẫu 2 (ロールプレイ２) kèm nút Ẩn/Hiện và nút ✍️ Sửa riêng từng đoạn.'
+      icon: '🎚️',
+      title: 'Thêm nút chỉnh tốc độ 1.0× / 0.8× & nút nghe cách đọc phụ ② cho từ N3 có dấu ／',
+      desc: 'Lưu tùy chọn tốc độ đọc bền vững trên thiết bị và kèm sẵn script scripts/export-tts-manifest.mjs để xuất danh sách 1.943 clip MP3 khi cần tạo âm thanh phòng thu.'
     }
   ]
 };
