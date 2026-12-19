@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    overflow-anchor: auto;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
+  }
+
+  /* Tránh iOS Safari tự động phóng to màn hình khi chạm vào ô nhập liệu nhỏ hơn 16px */
+  @supports (-webkit-touch-callout: none) {
+    input[type='text'],
+    input[type='password'],
+    input[type='email'],
+    input[type='url'],
+    input[type='search'],
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+}
+
+@layer utilities {
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .min-h-dvh {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* 5 Chủ đề giao diện đồng bộ toàn hệ thống */
+.nt-theme-cute {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(244, 114, 182, 0.22) 0, transparent 34%),
+    radial-gradient(circle at 88% 80%, rgba(251, 146, 60, 0.18) 0, transparent 36%),
+    radial-gradient(circle at 50% 45%, rgba(251, 207, 232, 0.28) 0, transparent 48%);
+}
+
+.nt-theme-nature {
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.20) 0, transparent 34%),
+    radial-gradient(circle at 86% 74%, rgba(132, 204, 22, 0.20) 0, transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.14) 0, transparent 40%);
+}
+
+.nt-theme-focus {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.nt-theme-energy {
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(251, 191, 36, 0.28) 0, transparent 35%),
+    radial-gradient(circle at 90% 18%, rgba(249, 115, 22, 0.22) 0, transparent 32%),
+    radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.20) 0, transparent 42%);
+}
+
+.nt-theme-tet {
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(220, 38, 38, 0.20) 0, transparent 32%),
+    radial-gradient(circle at 92% 14%, rgba(245, 158, 11, 0.24) 0, transparent 35%),
+    radial-gradient(circle at 50% 95%, rgba(185, 28, 28, 0.14) 0, transparent 40%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Hiệu ứng tuyết rơi mỏng nhẹ định kỳ (mỗi 30 giây rơi liên tục 10 giây), không ảnh hưởng thao tác */
+@keyframes nt-snowfall-drift {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.48);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, -8px), 50dvh, 0) rotate(90deg);
+    opacity: var(--snow-opacity, 0.45);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.38);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 12px), 102dvh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.nt-snowflake {
+  position: fixed;
+  top: -18px;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.75);
+  will-change: transform, opacity;
+  animation: nt-snowfall-drift var(--snow-dur, 5.4s) linear var(--snow-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-snowflake {
+    display: none !important;
+  }
+}
+
+/* Hiệu ứng bật thả bay lên từ nút 🌐 Thông báo & 💬 Chat */
+@keyframes nt-fly-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(8px, 18px, 0) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nt-fly-up {
+  transform-origin: bottom right;
+  animation: nt-fly-up 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nt-toast-in-br {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 14px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nt-toast-in-br {
+  animation: nt-toast-in-br 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hiệu ứng bật thả bay lên từ góc dưới bên trái (nút ⭐️ / ☎️ / 🌐 / 💬) */
+@keyframes nt-fly-up-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-8px, 18px, 0) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nt-fly-up-left {
+  transform-origin: bottom left;
+  animation: nt-fly-up-left 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Hiệu ứng lắc nhẹ nhàng ngay tại chỗ khi có thông báo hỗ trợ cho Admin */
+@keyframes nt-gentle-shake {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  14% {
+    transform: rotate(-10deg) scale(1.04);
+  }
+  28% {
+    transform: rotate(10deg) scale(1.04);
+  }
+  42% {
+    transform: rotate(-7deg) scale(1.02);
+  }
+  56% {
+    transform: rotate(7deg) scale(1.02);
+  }
+  70% {
+    transform: rotate(-3deg) scale(1);
+  }
+  84% {
+    transform: rotate(3deg) scale(1);
+  }
+}
+
+.nt-gentle-shake {
+  transform-origin: center center;
+  animation: nt-gentle-shake 1.8s ease-in-out infinite;
+}
+
+/* Hiệu ứng xoay tròn bán nguyệt quanh nút ⭐ (từ phía trên -> bên phải -> xuống dưới) */
+.nt-star-orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -24px;
+  margin-left: -24px;
+  transform: rotate(-150deg) translateX(0px) rotate(150deg) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 400ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 220ms ease,
+    background-color 200ms ease;
+  will-change: transform, opacity;
+}
+
+.nt-star-orbit-item[data-open='true'] {
+  transform: rotate(var(--nt-orbit-angle, 0deg)) translateX(var(--nt-orbit-radius, 84px)) rotate(calc(-1 * var(--nt-orbit-angle, 0deg))) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nt-star-orbit-item[data-open='true']:hover .nt-star-orbit-emoji {
+  transform: scale(1.12);
+}
+
+.nt-star-orbit-item[data-open='true']:active .nt-star-orbit-emoji {
+  transform: scale(0.92);
+}
+
+/* Hiệu ứng lấp lánh nhẹ nhàng tại chỗ cho Huy hiệu ⭐ (GPU-only, không rung lag) */
+@keyframes nt-star-gentle-shimmer {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.nt-star-shimmer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: nt-star-gentle-shimmer 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-star-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Chặn sao chép văn bản im lặng cho User thường (Phó Super Admin & Super Admin được miễn trừ) */
+.nt-copy-protected,
+.nt-copy-protected * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+.nt-copy-protected input,
+.nt-copy-protected textarea,
+.nt-copy-protected [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+
+/* Hiệu ứng 3D nổi bật & rung lắc nhẹ nhàng liên tục trên TẤT CẢ thiết bị (PC, iOS, Android — GPU-only, 0 lag) */
+@-webkit-keyframes nt-star-3d-gentle-wobble {
+  0%, 100% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    -webkit-transform: translate3d(0, -2px, 0) rotate(-7deg) scale(1.04);
+    transform: translate3d(0, -2px, 0) rotate(-7deg) scale(1.04);
+  }
+  40% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(6.5deg) scale(1.03);
+    transform: translate3d(0, 0, 0) rotate(6.5deg) scale(1.03);
+  }
+  60% {
+    -webkit-transform: translate3d(0, -1.5px, 0) rotate(-4.5deg) scale(1.03);
+    transform: translate3d(0, -1.5px, 0) rotate(-4.5deg) scale(1.03);
+  }
+  80% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(4deg) scale(1.01);
+    transform: translate3d(0, 0, 0) rotate(4deg) scale(1.01);
+  }
+}
+
+@keyframes nt-star-3d-gentle-wobble {
+  0%, 100% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    -webkit-transform: translate3d(0, -2px, 0) rotate(-7deg) scale(1.04);
+    transform: translate3d(0, -2px, 0) rotate(-7deg) scale(1.04);
+  }
+  40% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(6.5deg) scale(1.03);
+    transform: translate3d(0, 0, 0) rotate(6.5deg) scale(1.03);
+  }
+  60% {
+    -webkit-transform: translate3d(0, -1.5px, 0) rotate(-4.5deg) scale(1.03);
+    transform: translate3d(0, -1.5px, 0) rotate(-4.5deg) scale(1.03);
+  }
+  80% {
+    -webkit-transform: translate3d(0, 0, 0) rotate(4deg) scale(1.01);
+    transform: translate3d(0, 0, 0) rotate(4deg) scale(1.01);
+  }
+}
+
+.nt-star-3d-orb {
+  box-shadow:
+    0 8px 20px -4px rgba(15, 23, 42, 0.36),
+    0 3px 8px -2px rgba(245, 158, 11, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.72),
+    inset 0 -4px 7px rgba(0, 0, 0, 0.24);
+  transform-origin: center center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  -webkit-animation: nt-star-3d-gentle-wobble 2.6s ease-in-out infinite !important;
+  animation: nt-star-3d-gentle-wobble 2.6s ease-in-out infinite !important;
+}
+
+.nt-star-3d-svg {
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.38));
+}
