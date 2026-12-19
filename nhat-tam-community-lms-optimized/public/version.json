@@ -1,22 +1,27 @@
 {
-  "version": "Ver.sw01.65",
-  "releasedAt": "2026-12-18T10:30:00.000Z",
-  "headline": "Đã fix các lỗi xuất hiện trong phiên bản cũ",
+  "version": "Ver.sw01.66",
+  "releasedAt": "2026-12-19T02:55:00.000Z",
+  "headline": "Tối giản đáp án ⭕️/❌ & giải thích kiến thức 介護/社会, thêm Giáo án Kaiwa 2026–2027, nút ✍️ đồng bộ & phát âm 🔊 Nữ/Nam tuần hoàn!",
   "highlights": [
     {
-      "icon": "🛠️",
-      "title": "Đã fix các lỗi xuất hiện trong phiên bản cũ",
-      "desc": "Khắc phục và ổn định lại các lỗi được ghi nhận từ phiên bản trước."
+      "icon": "⭕️",
+      "title": "Tối giản đáp án 介護福祉士 & 社会福祉士 chỉ còn ⭕️ / ❌ & giải thích kiến thức chuyên sâu",
+      "desc": "Xóa bỏ các câu “Trích từ...”, hiển thị “Đáp án đúng: ⭕️ / ❌” gọn gàng kèm giải thích kiến thức trọng tâm để ôn tập."
     },
     {
-      "icon": "🔤",
-      "title": "Hiển thị đầy đủ nút “ふりがな (Ruby): Bật / Tắt” trong Giáo án bài giảng (Đọc hiểu N3)",
-      "desc": "Đặt ngay bên cạnh nút “Dịch tiếng Việt: Bật / Tắt”, áp dụng cho tiêu đề, bài đọc, câu hỏi, đáp án và câu ví dụ."
+      "icon": "💬",
+      "title": "Thêm 10 bài giảng Kaiwa thực tế 2026–2027 trong Giáo án bài giảng (bỏ chữ (0))",
+      "desc": "Mỗi bài có 1 đoạn hội thoại mẫu sát thực tế kèm nút Ẩn / Hiện và nút ✍️ chỉnh sửa (có xác nhận lại) hỗ trợ giảng dạy."
     },
     {
-      "icon": "✅",
-      "title": "Đồng bộ nút “ふりがな: Bật / Tắt” & “Dịch VI: Bật / Tắt” trên cả 3 phân hệ",
-      "desc": "Hoạt động thống nhất trên Giáo án bài giảng, Học cùng Nhất Tâm và Trung tâm luyện đề."
+      "icon": "✍️",
+      "title": "Đồng bộ nút chỉnh sửa văn bản toàn hệ thống thành icon “✍️” có hộp thoại xác nhận lại",
+      "desc": "Gọn đẹp trên điện thoại lẫn máy tính ở Đọc hiểu, Kaiwa, Học cùng Nhất Tâm và Trung tâm luyện đề."
+    },
+    {
+      "icon": "🔊",
+      "title": "Thêm nút phát âm “🔊” cho Từ vựng trong Học cùng Nhất Tâm (Nữ → Nam tuần hoàn)",
+      "desc": "Nhấn lần đầu nghe giọng nữ, nhấn lần 2 nghe giọng nam thay đổi tuần hoàn chuẩn tiếng Nhật."
     }
   ]
 }
